@@ -303,7 +303,7 @@ def build_parser() -> argparse.ArgumentParser:
         action="append",
         required=True,
         help="agent spec, repeatable: bayes, static, anthropic:claude-sonnet-5-5, "
-        "openai:gpt-5.1, openai:MODEL@BASE_URL, claude-cli:haiku, ...; "
+        "openai:gpt-5.1, openai:MODEL@BASE_URL, claude-cli:haiku, agy-cli:MODEL, ...; "
         "baselines runs every reference baseline of the suite",
     )
     r.add_argument("--suite", default="core-v1", help="built-in suite name or TOML path")

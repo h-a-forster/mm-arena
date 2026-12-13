@@ -13,6 +13,8 @@ Spec grammar::
   ``openai:llama3.1@http://localhost:11434/v1`` (Ollama). OpenRouter URLs read
   ``OPENROUTER_API_KEY``; set ``api_key_env`` to use another variable.
 - ``claude-cli:MODEL`` - Claude Code in print mode with the local login, e.g. ``claude-cli:haiku``.
+- ``agy-cli:MODEL`` - Antigravity CLI in print mode with the local login, e.g.
+  ``agy-cli:gemini-4-neon-high``.
 - ``scripted:TEXT`` - offline fake model that always replies ``TEXT``, e.g.
   ``scripted:{"bid": 10, "ask": 12}``. No effort suffix is parsed.
 - A trailing ``@EFFORT`` (``low``, ``medium``, ``high``, ``xhigh``, ``max``) sets reasoning effort,
@@ -23,10 +25,11 @@ The agent name defaults to the canonical spec: ``PROVIDER:MODEL[@BASE_URL][@EFFO
 effort set through options shows up in the name as it would in the spec. ``name`` overrides it.
 
 Options (keyword arguments of ``make_agent_factory``; LLM options are ignored for baselines):
-``max_tokens`` (default 8192; not supported by claude-cli), ``effort``, ``cache`` (True/False or a
-directory; default True, ``.mmarena-cache/``), ``name``, ``repair_attempts`` (default 1),
-``timeout`` (seconds per call, default 600), ``retries`` (attempts on transient errors,
-default 4), ``api_key_env`` and ``base_url`` (anthropic/openai), ``executable`` (claude-cli).
+``max_tokens`` (default 8192; not supported by claude-cli or agy-cli), ``effort``, ``cache``
+(True/False or a directory; default True, ``.mmarena-cache/``), ``name``, ``repair_attempts``
+(default 1), ``timeout`` (seconds per call, default 600), ``retries`` (attempts on transient
+errors, default 4), ``api_key_env`` and ``base_url`` (anthropic/openai), ``executable``
+(claude-cli/agy-cli).
 """
 
 from __future__ import annotations
@@ -43,12 +46,13 @@ from mmarena.cache import DEFAULT_DIR, CachedProvider, ResponseCache
 from mmarena.providers.base import Provider
 
 EFFORTS = ("low", "medium", "high", "xhigh", "max")
-PROVIDERS = ("anthropic", "openai", "claude-cli", "scripted")
+PROVIDERS = ("anthropic", "openai", "claude-cli", "agy-cli", "scripted")
 _COMMON = {"max_tokens", "effort", "cache", "name", "repair_attempts", "timeout", "retries"}
 _EXTRA = {
     "anthropic": {"api_key_env"},
     "openai": {"api_key_env", "base_url"},
     "claude-cli": {"executable"},
+    "agy-cli": {"executable"},
     "scripted": set(),
 }
 
@@ -66,6 +70,7 @@ def list_agent_kinds(suite_format: int = 1) -> list[tuple[str, str]]:
         ("openai:MODEL", "OpenAI API, key from OPENAI_API_KEY"),
         ("openai:MODEL@BASE_URL", "OpenAI-compatible server (OpenRouter, vLLM, Ollama, LM Studio)"),
         ("claude-cli:MODEL", "Claude Code headless (claude -p), local login, no API key"),
+        ("agy-cli:MODEL", "Antigravity CLI headless (agy -p), local login, no API key"),
         ("scripted:TEXT", "offline fake model that always replies TEXT"),
         ("...@EFFORT", f"suffix: reasoning effort ({', '.join(EFFORTS)})"),
     ]
@@ -132,6 +137,11 @@ def make_provider(
 
         extra = {k: opts[k] for k in ("executable",) if opts.get(k) is not None}
         return ClaudeCLIProvider(model, effort=effort, **common, **extra)
+    if kind == "agy-cli":
+        from mmarena.providers.agy_cli import AgyCLIProvider
+
+        extra = {k: opts[k] for k in ("executable",) if opts.get(k) is not None}
+        return AgyCLIProvider(model, effort=effort, **common, **extra)
     if kind == "scripted":
         from mmarena.providers.scripted import ScriptedProvider
 

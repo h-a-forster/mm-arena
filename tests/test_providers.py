@@ -10,6 +10,8 @@ import pytest
 
 from mmarena.agents.base import InfraError
 from mmarena.cache import CachedProvider, ResponseCache
+from mmarena.providers.agy_cli import AgyCLIProvider
+from mmarena.providers.agy_cli import parse_cli_output as parse_agy_output
 from mmarena.providers.anthropic import AnthropicProvider, estimate_cost
 from mmarena.providers.base import (
     Completion,
@@ -514,3 +516,164 @@ def test_sdk_providers_report_package_version(monkeypatch):
     monkeypatch.setattr("mmarena.providers.openai.package_version", fake)
     assert AnthropicProvider.harness_version(object.__new__(AnthropicProvider)) == "anthropic 9.9"
     assert OpenAIProvider.harness_version(object.__new__(OpenAIProvider)) == "openai 9.9"
+
+
+# ----------------------------------------------------------------------------- agy-cli
+
+
+def _agy_json(**over) -> str:
+    obj = {
+        "conversation_id": "conv-123",
+        "status": "SUCCESS",
+        "response": 'ok {"bid": 9, "ask": 11}\n',
+        "duration_seconds": 3.1,
+        "num_turns": 1,
+        "usage": {
+            "input_tokens": 5343,
+            "output_tokens": 93,
+            "thinking_tokens": 79,
+            "cache_read_tokens": 1200,
+            "total_tokens": 5436,
+        },
+    }
+    obj.update(over)
+    return json.dumps(obj)
+
+
+def test_agy_parse_success():
+    comp = parse_agy_output("info line\n" + _agy_json(), "", 0, "gemini-4-neon-high")
+    assert comp.text == 'ok {"bid": 9, "ask": 11}\n'
+    assert comp.model == "gemini-4-neon-high"
+    assert comp.cost_usd is None
+    assert comp.usage == {
+        "input_tokens": 5343,
+        "output_tokens": 93,
+        "cache_read_tokens": 1200,
+        "cache_write_tokens": 0,
+        "reasoning_tokens": 79,
+    }
+
+
+@pytest.mark.parametrize(
+    "stdout,stderr,code,exc",
+    [
+        ("", "authentication required: please run agy login", 1, InfraError),
+        ("", "quota exceeded for Gemini Models", 1, InfraError),
+        ("", "HTTP 429 Too Many Requests", 1, InfraError),
+        ("", "transient socket reset", 1, TransientError),
+        (
+            _agy_json(status="ERROR", error="RESOURCE_EXHAUSTED: rate limit reached"),
+            "",
+            1,
+            InfraError,
+        ),
+        (
+            _agy_json(
+                status="ERROR",
+                error="invalid model selection: foo is not recognized as a known model",
+            ),
+            "",
+            1,
+            InfraError,
+        ),
+        (_agy_json(status="ERROR", error="401 Unauthorized"), "", 1, InfraError),
+        (_agy_json(status="CANCELED", error=""), "", 1, InfraError),
+        (_agy_json(status="ERROR", error="upstream 503 unavailable"), "", 1, TransientError),
+    ],
+)
+def test_agy_parse_failures(stdout, stderr, code, exc):
+    with pytest.raises(exc):
+        parse_agy_output(stdout, stderr, code, "gemini-4-neon-high")
+
+
+def test_agy_argv_and_effort_validation():
+    prov = AgyCLIProvider("gemini-4-neon-high")
+    argv = prov.argv("agy", "/tmp/settings.json", "prompt text")
+    assert "--output-format" in argv and argv[argv.index("--output-format") + 1] == "json"
+    assert "--model" in argv and argv[argv.index("--model") + 1] == "gemini-4-neon-high"
+    assert "--disable-slash-commands" in argv
+    assert "--settings" in argv and argv[argv.index("--settings") + 1] == "/tmp/settings.json"
+    assert "--agent" in argv and argv[argv.index("--agent") + 1] == "mm-arena"
+    assert "--effort" not in argv
+    assert argv[-1] == "-p=prompt text"
+
+    prov_eff = AgyCLIProvider("gemini-4-neon", effort="high")
+    argv_eff = prov_eff.argv("agy", "/tmp/settings.json", "p")
+    assert "--effort" in argv_eff and argv_eff[argv_eff.index("--effort") + 1] == "high"
+
+    with pytest.raises(ValueError, match="effort"):
+        AgyCLIProvider("gemini-4-neon", effort="turbo")
+
+
+def test_agy_complete_isolation_and_no_retry_on_quota(monkeypatch):
+    from pathlib import Path
+
+    from mmarena.providers import agy_cli
+
+    seen: dict[str, object] = {}
+
+    def fake_run(argv, **kw):
+        cwd = Path(kw["cwd"])
+        settings_path = Path(argv[argv.index("--settings") + 1])
+        agent_path = cwd / ".agents" / "agents" / "mm-arena" / "agent.md"
+        seen["argv"] = argv
+        seen["settings"] = json.loads(settings_path.read_text(encoding="utf-8"))
+        seen["agent_md"] = agent_path.read_text(encoding="utf-8")
+        return SimpleNamespace(returncode=0, stdout=_agy_json(), stderr="")
+
+    monkeypatch.setattr(agy_cli.subprocess, "run", fake_run)
+    monkeypatch.setattr(agy_cli.shutil, "which", lambda exe: "/opt/bin/agy")
+    prov = AgyCLIProvider("gemini-4-neon-high")
+    comp = prov.complete("SYS RULES", ["GAME", "STATE"], max_tokens=512)
+    assert comp.text == 'ok {"bid": 9, "ask": 11}\n'
+    assert comp.model == "gemini-4-neon-high"
+    assert seen["argv"][-1] == "-p=GAME\n\nSTATE"
+    settings = seen["settings"]
+    assert settings["disableSlashCommands"] is True
+    assert settings["useG1Credits"] is False
+    assert "command(*)" in settings["permissions"]["deny"]
+    assert "mcp(*)" in settings["permissions"]["deny"]
+    assert "tools: []" in seen["agent_md"]
+    assert "SYS RULES" in seen["agent_md"]
+
+    # Quota / rate-limit errors must stop immediately without retrying.
+    calls = 0
+
+    def quota_run(argv, **kw):
+        nonlocal calls
+        calls += 1
+        return SimpleNamespace(
+            returncode=1,
+            stdout=_agy_json(status="ERROR", error="429 rate limit exceeded"),
+            stderr="",
+        )
+
+    monkeypatch.setattr(agy_cli.subprocess, "run", quota_run)
+    prov_retry = AgyCLIProvider("gemini-4-neon-high", retries=4)
+    with pytest.raises(InfraError, match="429"):
+        prov_retry.complete("S", "U", max_tokens=10)
+    assert calls == 1
+
+
+def test_agy_missing_executable_and_version(monkeypatch):
+    from mmarena.providers import agy_cli
+
+    prov_missing = AgyCLIProvider("gemini-4-neon-high", executable="definitely-not-a-real-agy-bin")
+    assert prov_missing.harness_version() is None
+    with pytest.raises(InfraError, match="not found"):
+        prov_missing.complete("S", "U", max_tokens=10)
+
+    calls = []
+
+    def fake_ver(argv, **kw):
+        calls.append(argv)
+        return SimpleNamespace(returncode=0, stdout="1.5.29\n", stderr="")
+
+    agy_cli.cli_version.cache_clear()
+    monkeypatch.setattr(agy_cli.subprocess, "run", fake_ver)
+    monkeypatch.setattr(agy_cli.shutil, "which", lambda exe: "/opt/bin/agy")
+    prov = AgyCLIProvider("gemini-4-neon-high")
+    assert prov.harness_version() == "1.5.29"
+    assert prov.harness_version() == "1.5.29"
+    assert calls == [["/opt/bin/agy", "--version"]]
+    agy_cli.cli_version.cache_clear()
