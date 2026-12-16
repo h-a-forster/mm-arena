@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import re
 import sys
+from collections.abc import Sequence
 from pathlib import Path
 
 import numpy as np
@@ -141,6 +142,16 @@ MODEL_COLORS = {
     "fable 5.1": SERIES_2,
     "fable 5.2": "#a32d2d",
 }
+FALLBACK_COLORS = (
+    "#2a7f8e",
+    "#c97a2b",
+    "#6b8e23",
+    "#b04a7f",
+    "#4a6fa5",
+    "#8c564b",
+    "#5c7a7a",
+    "#9e7b2f",
+)
 # Label placement for the cost chart, per panel: (dx, dy in points, horizontal alignment).
 COST_OFFSETS = {
     "usd_1k": {
@@ -159,11 +170,23 @@ COST_OFFSETS = {
 
 
 def model_of(name: str) -> str:
-    """Model and version of an LLM agent, ``fable 5.2``; fails loudly for one with no color."""
-    model = short(name).partition("@")[0]
-    if model not in MODEL_COLORS:
-        raise ValueError(f"no color for model {model!r} ({name}); add it to MODEL_COLORS")
-    return model
+    """Model and version of an LLM agent, e.g. ``fable 5.2`` or ``openai:qwen3-14b-q4km``."""
+    return short(name).partition("@")[0]
+
+
+def model_colors(models: Sequence[str]) -> dict[str, str]:
+    """Color per model: ``MODEL_COLORS`` for known setups, deterministic fallbacks for others."""
+    colors: dict[str, str] = {}
+    extra = 0
+    for model in models:
+        if model in colors:
+            continue
+        if model in MODEL_COLORS:
+            colors[model] = MODEL_COLORS[model]
+        else:
+            colors[model] = FALLBACK_COLORS[extra % len(FALLBACK_COLORS)]
+            extra += 1
+    return colors
 
 
 def llm_costs(report, traces) -> list[dict]:
@@ -227,14 +250,22 @@ def plot_cost(rows: list[dict], static_edge: float, path: Path) -> None:
         ("usd_1k", "USD per 1,000 quotes at API list prices (log)"),
         ("sec", "seconds per quote (mean model latency)"),
     )
+    present = {r["model"] for r in rows}
+    ordered_models = [m for m in MODEL_COLORS if m in present] + sorted(present - set(MODEL_COLORS))
+    colors = model_colors(ordered_models)
     for ax, (key, xlabel) in zip(axes, panels, strict=True):
-        front = pareto(rows, key)
+        panel_rows = [r for r in rows if np.isfinite(r[key]) and (key != "usd_1k" or r[key] > 0)]
+        front = pareto(panel_rows, key)
         xs = [r[key] for r in front]
         ys = [r["edge"] for r in front]
-        ax.plot(xs, ys, drawstyle="steps-post", color=INK_2, linewidth=1, linestyle="--", zorder=2)
-        for model, color in MODEL_COLORS.items():
+        if xs:
+            ax.plot(
+                xs, ys, drawstyle="steps-post", color=INK_2, linewidth=1, linestyle="--", zorder=2
+            )
+        for model in ordered_models:
+            color = colors[model]
             pts = sorted(
-                (r for r in rows if r["model"] == model),
+                (r for r in panel_rows if r["model"] == model),
                 key=lambda r: EFFORTS.index(r["effort"]) if r["effort"] in EFFORTS else 9,
             )
             if not pts:
@@ -251,7 +282,7 @@ def plot_cost(rows: list[dict], static_edge: float, path: Path) -> None:
                     linewidth=1.6,
                     zorder=3,
                 )
-                label = f"{model} {r['effort']}"
+                label = f"{model} {r['effort']}".strip()
                 dx, dy, ha = COST_OFFSETS[key].get(label, (7, 4, "left"))
                 ax.annotate(
                     label,
@@ -321,9 +352,15 @@ def plot_effort(report, path: Path) -> None:
     pos = {e: i for i, e in enumerate(EFFORTS)}
     rows = {r["agent"]: r for r in report.leaderboard}
     reps = {s["setup"]: s["runs"] for s in (report.replicates or {}).get("setups", [])}
-    models = list(MODEL_COLORS)
+    present = {
+        model_of(name)
+        for name in rows
+        if not is_baseline(name) and short(name).partition("@")[2] in pos
+    }
+    models = list(MODEL_COLORS) + sorted(present - set(MODEL_COLORS))
+    colors = model_colors(models)
     for k, model in enumerate(models):
-        color = MODEL_COLORS[model]
+        color = colors[model]
         pts = []
         for name, row in rows.items():
             effort = short(name).partition("@")[2]

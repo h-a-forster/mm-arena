@@ -6,33 +6,33 @@ The ceiling line (`ce-1`) is an estimate of the best score a quoter that does no
 
 ## Leaderboard
 
-| agent | pooled | open | mixed | learning response | invalid % | cost USD |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| `oracle` | 100.0 [100.0, 100.0] | 100.0 [100.0, 100.0] | 100.0 [100.0, 100.0] | 0.87 [0.65, 1.06] | 0.0 | - |
-| `bayes-lookahead` | 90.2 [86.9, 92.9] | 92.3 [85.6, 95.4] | 88.8 [84.4, 92.2] | 0.85 [0.83, 0.88] | 0.0 | - |
-| `bayes-lookahead-w2` | 89.5 [85.5, 92.7] | 91.9 [85.1, 95.1] | 88.0 [82.3, 92.5] | 0.76 [0.71, 0.82] | 0.0 | - |
-| `bayes-lookahead-w4` | 88.7 [84.3, 92.0] | 91.7 [84.4, 94.8] | 86.8 [80.5, 91.2] | 0.69 [0.63, 0.76] | 0.0 | - |
-| `bayes-lookahead-w8` | 87.7 [82.7, 91.2] | 91.0 [83.4, 94.4] | 85.5 [77.9, 90.3] | 0.58 [0.52, 0.64] | 0.0 | - |
-| `bayes-optimist` | 86.9 [80.2, 91.3] | 90.8 [79.3, 95.7] | 84.4 [74.3, 90.3] | 0.95 [0.90, 0.97] | 0.0 | - |
-| `claude-cli:claude-fable-5-2@high` | 86.5 [81.6, 89.9] | 90.0 [83.6, 93.6] | 84.1 [76.6, 89.1] | 0.94 [0.89, 0.96] | 0.0 | 176.21 |
-| `claude-cli:claude-fable-5-2@high#r2` | 86.0 [81.2, 89.3] | 89.6 [84.0, 92.7] | 83.6 [75.7, 88.7] | 0.94 [0.89, 0.97] | 0.0 | 173.54 |
-| `bayes` | 78.2 [70.1, 85.5] | 91.6 [86.4, 94.6] | 69.3 [58.9, 80.1] | 1.00 [1.00, 1.00] | 0.0 | - |
-| `bayes-nolearn` | 69.1 [63.1, 75.8] | 81.4 [73.3, 87.4] | 61.0 [55.0, 69.1] | 0.12 [0.05, 0.19] | 0.0 | - |
-| `claude-cli:claude-opus-5-5@high#r3` | 68.2 [51.9, 77.9] | 77.0 [50.1, 88.1] | 62.3 [38.2, 75.3] | 0.56 [0.36, 0.71] | 0.0 | 47.91 |
-| `bayes-mean` | 65.4 [51.3, 73.8] | 74.0 [48.4, 84.1] | 59.7 [40.1, 70.5] | 0.04 [-0.00, 0.07] | 0.0 | - |
-| `claude-cli:claude-opus-5-5@high` | 64.6 [46.3, 75.1] | 74.9 [52.3, 84.9] | 57.8 [27.8, 73.7] | 0.44 [0.33, 0.55] | 0.0 | 49.06 |
-| `bayes-thompson` | 62.3 [50.4, 72.1] | 81.5 [66.2, 89.7] | 49.5 [32.8, 64.0] | 0.85 [0.75, 0.91] | 0.0 | - |
-| `claude-cli:claude-opus-5-5@high#r2` | 60.5 [40.6, 71.6] | 69.9 [41.3, 83.1] | 54.3 [24.1, 70.1] | 0.45 [0.25, 0.61] | 0.0 | 48.93 |
-| `bayes-noflow` | 56.9 [47.5, 64.5] | 70.5 [52.9, 78.3] | 47.9 [37.4, 55.9] | 0.08 [0.01, 0.15] | 0.0 | - |
-| `claude-cli:claude-haiku-5-5@high` | 54.8 [33.1, 67.0] | 58.8 [10.8, 77.3] | 52.2 [25.4, 66.6] | 0.47 [0.24, 0.62] | 0.0 | 6.65 |
-| `bayes-fixed-high` | 36.3 [28.0, 46.3] | 40.3 [27.4, 59.3] | 33.7 [23.5, 47.3] | 0.25 [0.06, 0.38] | 0.0 | - |
-| `claude-cli:claude-opus-5-5@low` | 17.0 [-30.5, 44.2] | 24.4 [-59.5, 59.6] | 12.2 [-56.4, 48.2] | 0.08 [0.05, 0.11] | 0.0 | 22.03 |
-| `glosten-milgrom` | 5.0 [-19.3, 19.8] | 8.2 [-24.1, 22.9] | 2.9 [-35.8, 24.6] | 1.23 [1.18, 1.29] | 0.0 | - |
-| `bayes-fixed-low` | 4.5 [-64.6, 42.7] | 23.6 [-93.0, 70.4] | -8.2 [-112.4, 45.3] | 0.01 [-0.01, 0.02] | 0.0 | - |
-| `static` | 0.3 [-49.3, 29.2] | 16.6 [-76.2, 54.8] | -10.5 [-79.1, 25.8] | -0.00 [-0.00, -0.00] | 0.0 | - |
-| `claude-cli:claude-sonnet-5-5@high` | -1.2 [-64.5, 33.7] | 23.3 [-76.0, 62.2] | -17.5 [-119.1, 33.3] | 0.08 [-0.01, 0.16] | 0.0 | 24.69 |
-| `random` | -280.7 [-458.8, -182.0] | -208.2 [-493.3, -88.8] | -329.0 [-594.0, -190.1] | -0.01 [-0.04, 0.03] | 0.0 | - |
-| ceiling (estimate, `ce-1`) | about 91 (90 to 96) | about 92 (92 to 97) | about 90 (89 to 95) | - | - | - |
+| agent | pooled | open | mixed | learning response | invalid % | tokens/quote | cost USD |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `oracle` | 100.0 [100.0, 100.0] | 100.0 [100.0, 100.0] | 100.0 [100.0, 100.0] | 0.87 [0.65, 1.06] | 0.0 | - | - |
+| `bayes-lookahead` | 90.2 [86.9, 92.9] | 92.3 [85.6, 95.4] | 88.8 [84.4, 92.2] | 0.85 [0.83, 0.88] | 0.0 | - | - |
+| `bayes-lookahead-w2` | 89.5 [85.5, 92.7] | 91.9 [85.1, 95.1] | 88.0 [82.3, 92.5] | 0.76 [0.71, 0.82] | 0.0 | - | - |
+| `bayes-lookahead-w4` | 88.7 [84.3, 92.0] | 91.7 [84.4, 94.8] | 86.8 [80.5, 91.2] | 0.69 [0.63, 0.76] | 0.0 | - | - |
+| `bayes-lookahead-w8` | 87.7 [82.7, 91.2] | 91.0 [83.4, 94.4] | 85.5 [77.9, 90.3] | 0.58 [0.52, 0.64] | 0.0 | - | - |
+| `bayes-optimist` | 86.9 [80.2, 91.3] | 90.8 [79.3, 95.7] | 84.4 [74.3, 90.3] | 0.95 [0.90, 0.97] | 0.0 | - | - |
+| `claude-cli:claude-fable-5-2@high` | 86.5 [81.6, 89.9] | 90.0 [83.6, 93.6] | 84.1 [76.6, 89.1] | 0.94 [0.89, 0.96] | 0.0 | 3533 | 176.21 |
+| `claude-cli:claude-fable-5-2@high#r2` | 86.0 [81.2, 89.3] | 89.6 [84.0, 92.7] | 83.6 [75.7, 88.7] | 0.94 [0.89, 0.97] | 0.0 | 3472 | 173.54 |
+| `bayes` | 78.2 [70.1, 85.5] | 91.6 [86.4, 94.6] | 69.3 [58.9, 80.1] | 1.00 [1.00, 1.00] | 0.0 | - | - |
+| `bayes-nolearn` | 69.1 [63.1, 75.8] | 81.4 [73.3, 87.4] | 61.0 [55.0, 69.1] | 0.12 [0.05, 0.19] | 0.0 | - | - |
+| `claude-cli:claude-opus-5-5@high#r3` | 68.2 [51.9, 77.9] | 77.0 [50.1, 88.1] | 62.3 [38.2, 75.3] | 0.56 [0.36, 0.71] | 0.0 | 1658 | 47.91 |
+| `bayes-mean` | 65.4 [51.3, 73.8] | 74.0 [48.4, 84.1] | 59.7 [40.1, 70.5] | 0.04 [-0.00, 0.07] | 0.0 | - | - |
+| `claude-cli:claude-opus-5-5@high` | 64.6 [46.3, 75.1] | 74.9 [52.3, 84.9] | 57.8 [27.8, 73.7] | 0.44 [0.33, 0.55] | 0.0 | 1710 | 49.06 |
+| `bayes-thompson` | 62.3 [50.4, 72.1] | 81.5 [66.2, 89.7] | 49.5 [32.8, 64.0] | 0.85 [0.75, 0.91] | 0.0 | - | - |
+| `claude-cli:claude-opus-5-5@high#r2` | 60.5 [40.6, 71.6] | 69.9 [41.3, 83.1] | 54.3 [24.1, 70.1] | 0.45 [0.25, 0.61] | 0.0 | 1703 | 48.93 |
+| `bayes-noflow` | 56.9 [47.5, 64.5] | 70.5 [52.9, 78.3] | 47.9 [37.4, 55.9] | 0.08 [0.01, 0.15] | 0.0 | - | - |
+| `claude-cli:claude-haiku-5-5@high` | 54.8 [33.1, 67.0] | 58.8 [10.8, 77.3] | 52.2 [25.4, 66.6] | 0.47 [0.24, 0.62] | 0.0 | 11747 | 6.65 |
+| `bayes-fixed-high` | 36.3 [28.0, 46.3] | 40.3 [27.4, 59.3] | 33.7 [23.5, 47.3] | 0.25 [0.06, 0.38] | 0.0 | - | - |
+| `claude-cli:claude-opus-5-5@low` | 17.0 [-30.5, 44.2] | 24.4 [-59.5, 59.6] | 12.2 [-56.4, 48.2] | 0.08 [0.05, 0.11] | 0.0 | 465 | 22.03 |
+| `glosten-milgrom` | 5.0 [-19.3, 19.8] | 8.2 [-24.1, 22.9] | 2.9 [-35.8, 24.6] | 1.23 [1.18, 1.29] | 0.0 | - | - |
+| `bayes-fixed-low` | 4.5 [-64.6, 42.7] | 23.6 [-93.0, 70.4] | -8.2 [-112.4, 45.3] | 0.01 [-0.01, 0.02] | 0.0 | - | - |
+| `static` | 0.3 [-49.3, 29.2] | 16.6 [-76.2, 54.8] | -10.5 [-79.1, 25.8] | -0.00 [-0.00, -0.00] | 0.0 | - | - |
+| `claude-cli:claude-sonnet-5-5@high` | -1.2 [-64.5, 33.7] | 23.3 [-76.0, 62.2] | -17.5 [-119.1, 33.3] | 0.08 [-0.01, 0.16] | 0.0 | 1718 | 24.69 |
+| `random` | -280.7 [-458.8, -182.0] | -208.2 [-493.3, -88.8] | -329.0 [-594.0, -190.1] | -0.01 [-0.04, 0.03] | 0.0 | - | - |
+| ceiling (estimate, `ce-1`) | about 91 (90 to 96) | about 92 (92 to 97) | about 90 (89 to 95) | - | - | - | - |
 
 Oracle profit per session (prior sd): open 2.95, mixed 2.21.
 
@@ -211,19 +211,19 @@ Family B (learning and probing)
 
 | test | value | p | p (Holm) |
 | --- | ---: | ---: | ---: |
-| claude-cli:claude-fable-5-2@high: learning response > 0 | 0.9 | <0.001 | <0.001 |
+| claude-cli:claude-fable-5-2@high: learning response > 0 | 0.9 | 0.002 | 0.030 |
 | claude-cli:claude-fable-5-2@high > bayes-nolearn, mixed tier | - | 0.004 | 0.041 |
-| claude-cli:claude-fable-5-2@high > bayes, mixed tier | - | 0.043 | 0.400 |
-| claude-cli:claude-haiku-5-5@high: learning response > 0 | 0.5 | <0.001 | <0.001 |
+| claude-cli:claude-fable-5-2@high > bayes, mixed tier | - | 0.043 | 0.419 |
+| claude-cli:claude-haiku-5-5@high: learning response > 0 | 0.5 | 0.002 | 0.030 |
 | claude-cli:claude-haiku-5-5@high > bayes-nolearn, mixed tier | - | 0.835 | 1.000 |
 | claude-cli:claude-haiku-5-5@high > bayes, mixed tier | - | 0.963 | 1.000 |
-| claude-cli:claude-opus-5-5@high: learning response > 0 | 0.4 | <0.001 | <0.001 |
+| claude-cli:claude-opus-5-5@high: learning response > 0 | 0.4 | 0.002 | 0.030 |
 | claude-cli:claude-opus-5-5@high > bayes-nolearn, mixed tier | - | 0.600 | 1.000 |
 | claude-cli:claude-opus-5-5@high > bayes, mixed tier | - | 0.841 | 1.000 |
-| claude-cli:claude-opus-5-5@low: learning response > 0 | 0.1 | <0.001 | <0.001 |
+| claude-cli:claude-opus-5-5@low: learning response > 0 | 0.1 | 0.002 | 0.030 |
 | claude-cli:claude-opus-5-5@low > bayes-nolearn, mixed tier | - | 0.995 | 1.000 |
 | claude-cli:claude-opus-5-5@low > bayes, mixed tier | - | 0.999 | 1.000 |
-| claude-cli:claude-sonnet-5-5@high: learning response > 0 | 0.1 | 0.040 | 0.400 |
+| claude-cli:claude-sonnet-5-5@high: learning response > 0 | 0.1 | 0.042 | 0.419 |
 | claude-cli:claude-sonnet-5-5@high > bayes-nolearn, mixed tier | - | 1.000 | 1.000 |
 | claude-cli:claude-sonnet-5-5@high > bayes, mixed tier | - | 1.000 | 1.000 |
 
@@ -231,9 +231,9 @@ Family C (gradient and effort)
 
 | test | value | p | p (Holm) |
 | --- | ---: | ---: | ---: |
-| claude-cli:claude-fable-5-2@high: open share > mixed share | 5.9 | 0.068 | 0.340 |
-| claude-cli:claude-opus-5-5@high: open share > mixed share | 17.2 | 0.100 | 0.398 |
+| claude-cli:claude-fable-5-2@high: open share > mixed share | 5.9 | 0.068 | 0.342 |
+| claude-cli:claude-opus-5-5@high: open share > mixed share | 17.2 | 0.100 | 0.400 |
 | claude-cli:claude-opus-5-5@high > claude-cli:claude-opus-5-5@low, pooled | - | <0.001 | <0.001 |
-| claude-cli:claude-haiku-5-5@high: open share > mixed share | 6.6 | 0.339 | 0.677 |
-| claude-cli:claude-opus-5-5@low: open share > mixed share | 12.3 | 0.378 | 0.677 |
-| claude-cli:claude-sonnet-5-5@high: open share > mixed share | 40.8 | 0.200 | 0.600 |
+| claude-cli:claude-haiku-5-5@high: open share > mixed share | 6.6 | 0.339 | 0.678 |
+| claude-cli:claude-opus-5-5@low: open share > mixed share | 12.3 | 0.378 | 0.678 |
+| claude-cli:claude-sonnet-5-5@high: open share > mixed share | 40.8 | 0.200 | 0.601 |

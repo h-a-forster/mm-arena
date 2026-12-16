@@ -128,3 +128,44 @@ def test_rebuild_check_catches_edits_and_replay_mismatches(run_dir, tmp_path):
     trace.write_text("\n".join([json.dumps(first), *lines[1:]]) + "\n", encoding="utf-8")
     build_report(tmp_path)
     assert readme_numbers.check_report(str(tmp_path)) == ["replay mismatches {'static': 1}"]
+
+
+def test_figures_fallback_colors_for_open_weight_models(run_dir, tmp_path):
+    pytest.importorskip("matplotlib")
+    spec = importlib.util.spec_from_file_location("figures", SCRIPTS / "figures.py")
+    figures = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(figures)
+
+    assert figures.model_of("openai:qwen3-14b-q4km") == "openai:qwen3-14b-q4km"
+    assert figures.model_of("agy-cli:gemini-4-neon@high") == "agy-cli:gemini-4-neon"
+    colors = figures.model_colors(
+        ["opus 5.5", "openai:qwen3-14b-q4km", "agy-cli:gemini-4-neon", "opus 5.5"]
+    )
+    assert colors["opus 5.5"] == figures.MODEL_COLORS["opus 5.5"]
+    assert colors["openai:qwen3-14b-q4km"] == figures.FALLBACK_COLORS[0]
+    assert colors["agy-cli:gemini-4-neon"] == figures.FALLBACK_COLORS[1]
+
+    # Build a small run containing bayes + an open-weight-style LLM trace with zero list cost.
+    sub = tmp_path / "open_weight_run"
+    sub.mkdir()
+    (sub / "bayes.jsonl").write_bytes((run_dir / "bayes.jsonl").read_bytes())
+    raw_lines = (run_dir / "static.jsonl").read_text(encoding="utf-8").splitlines()
+    ow_lines = []
+    for line in raw_lines:
+        tr = json.loads(line)
+        tr["agent"] = "openai:qwen3-14b-q4km@high"
+        for s in tr["steps"]:
+            s["info"] = {
+                "model": "qwen3-14b-q4km",
+                "usage": {"input_tokens": 500, "output_tokens": 900},
+                "cost_usd": None,
+                "provider_latency_s": 12.0,
+            }
+        ow_lines.append(json.dumps(tr))
+    (sub / "openai_qwen3-14b-q4km@high.jsonl").write_text(
+        "\n".join(ow_lines) + "\n", encoding="utf-8"
+    )
+    out = tmp_path / "figs"
+    figures.main(str(sub), str(out))
+    for stem in ("leaderboard", "spread", "effort", "cost"):
+        assert (out / f"{stem}.png").exists() and (out / f"{stem}.png").stat().st_size > 0

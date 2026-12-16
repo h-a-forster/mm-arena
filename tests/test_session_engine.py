@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import math
 from collections.abc import Callable
 from pathlib import Path
@@ -181,3 +182,136 @@ def test_realised_pnl_matches_both_expectations_for_a_public_quoter() -> None:
             d_alpha.append((tr["pnl"] - tr["xpnl_alpha"]) / sd)
     for d in (np.array(d_ev), np.array(d_alpha)):
         assert abs(d.mean()) < 4 * d.std(ddof=1) / math.sqrt(len(d))
+
+
+def test_mid_session_retry_checkpoint_replays_without_cache(tmp_path: Path) -> None:
+    """With --no-cache, retrying an errored session replays completed steps without re-calling."""
+    from mmarena.agents.llm import LLMAgent
+    from mmarena.agents.prompt_v2 import render_prompt_parts
+    from mmarena.providers.base import Completion
+
+    suite = load_suite("smoke-v2")
+    n_quotes = next(suite.sessions()).spec.n_quotes
+    assert n_quotes == 8
+
+    class _FlakyProvider:
+        name, model, options = "stub", "m1", {"effort": "high"}
+
+        def __init__(
+            self, fail_on_calls: set[int], invalid_on_calls: set[int] = frozenset()
+        ) -> None:
+            self.fail_on_calls = set(fail_on_calls)
+            self.invalid_on_calls = set(invalid_on_calls)
+            self.calls = 0
+
+        def complete(self, system, user, *, max_tokens):
+            self.calls += 1
+            if self.calls in self.fail_on_calls:
+                raise InfraError(f"boom on call {self.calls}")
+            if self.calls in self.invalid_on_calls:
+                return Completion(
+                    text="no json here",
+                    usage={"input_tokens": 100, "output_tokens": 50},
+                    cost_usd=0.001,
+                    model=self.model,
+                )
+            return Completion(
+                text='{"bid": 5, "ask": 15}',
+                usage={"input_tokens": 200, "output_tokens": 300},
+                cost_usd=0.002,
+                model=self.model,
+            )
+
+    # Run 1: fails on call 4 (step 2 of session 0) -> 2 completed steps saved in error trace.
+    # Run 2: resumes at step 2, fails on call 3 (step 5) -> 5 completed steps saved.
+    # Run 3: resumes at step 5, completes remaining 3 steps of session 0 + all of sessions 1 & 2.
+    out = tmp_path / "stub_m1@high_r2.jsonl"
+    one_session = next(suite.sessions())
+    p1 = _FlakyProvider({4}, invalid_on_calls={2})
+    t1 = run_session(
+        one_session,
+        LLMAgent(p1, name="stub:m1@high#r2", repair_attempts=0, renderer=render_prompt_parts),
+        0,
+    )
+    assert t1["status"] == "error" and len(t1["steps"]) == 3
+    assert t1["steps"][1]["invalid"] == "format"
+
+    # End-to-end via run_suite with 3 attempts on a 1-session trace file.
+    out.write_text(json.dumps(t1) + "\n", encoding="utf-8")
+    p2 = _FlakyProvider({3})  # step 3 ok, step 4 ok, step 5 fails
+    r2 = run_suite(
+        suite,
+        lambda: LLMAgent(
+            p2, name="stub:m1@high#r2", repair_attempts=0, renderer=render_prompt_parts
+        ),
+        out,
+        workers=1,
+    )
+    err_s0 = next(t for t in r2 if t["session"]["id"] == one_session.id)
+    assert err_s0["status"] == "error" and len(err_s0["steps"]) == 5
+
+    p3 = _FlakyProvider(set())
+    r3 = run_suite(
+        suite,
+        lambda: LLMAgent(
+            p3, name="stub:m1@high#r2", repair_attempts=0, renderer=render_prompt_parts
+        ),
+        out,
+        workers=1,
+    )
+    # Only session 0 remained; sessions 1 & 2 already succeeded in r2.
+    assert len(r3) == 1
+    ok = r3[0]
+    assert ok["status"] == "ok" and len(ok["steps"]) == n_quotes
+    # Only the 3 remaining steps (5, 6, 7) called the provider in run 3.
+    assert p3.calls == 3
+    assert ok["steps"][1]["invalid"] == "format"
+    assert ok["provenance"]["prompt_sha256"] == t1["provenance"]["prompt_sha256"]
+
+    # Matches a clean uninterrupted run step-for-step.
+    clean_p = _FlakyProvider(set(), invalid_on_calls={2})
+    clean = run_session(
+        one_session,
+        LLMAgent(clean_p, name="stub:m1@high#r2", repair_attempts=0, renderer=render_prompt_parts),
+        0,
+    )
+    assert ok["xpnl_alpha"] == pytest.approx(clean["xpnl_alpha"])
+    assert ok["pnl"] == pytest.approx(clean["pnl"])
+    assert [s["ev_alpha"] for s in ok["steps"]] == [s["ev_alpha"] for s in clean["steps"]]
+
+
+def test_mid_session_retry_checkpoint_skips_mismatched_model() -> None:
+    """A partial error trace from a different model or options is not replayed."""
+    from mmarena.agents.llm import LLMAgent
+    from mmarena.agents.prompt_v2 import render_prompt_parts
+    from mmarena.providers.base import Completion
+
+    class _Prov:
+        name = "stub"
+
+        def __init__(self, model: str, fail_at: int | None = None) -> None:
+            self.model = model
+            self.options = {}
+            self.fail_at = fail_at
+            self.calls = 0
+
+        def complete(self, system, user, *, max_tokens):
+            self.calls += 1
+            if self.fail_at == self.calls:
+                raise InfraError("fail")
+            return Completion(text='{"bid": 5, "ask": 15}', model=self.model)
+
+    sess = next(load_suite("smoke-v2").sessions())
+    p_old = _Prov("old-model", fail_at=4)
+    err = run_session(sess, LLMAgent(p_old, name="shared-name", renderer=render_prompt_parts), 0)
+    assert err["status"] == "error" and len(err["steps"]) == 3
+
+    p_new = _Prov("new-model")
+    ok = run_session(
+        sess,
+        LLMAgent(p_new, name="shared-name", renderer=render_prompt_parts),
+        0,
+        resume_trace=err,
+    )
+    assert ok["status"] == "ok"
+    assert p_new.calls == sess.spec.n_quotes  # no steps replayed from old-model

@@ -54,7 +54,7 @@ def run_suite(
             return trace_key(trace)
 
         def play_unit(unit: Any, seed: int) -> dict[str, Any]:
-            trace = run_session(unit, make_agent(), seed)
+            trace = run_session(unit, make_agent(), seed, resume_trace=partial.get((unit.id, seed)))
             trace["suite"] = suite.name
             trace["prompt_version"] = suite.prompt  # type: ignore[union-attr]
             return trace
@@ -71,8 +71,16 @@ def run_suite(
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     done: set[tuple[str, int]] = set()
+    partial: dict[tuple[str, int], dict[str, Any]] = {}
     if resume:
-        done = {unit_key(t) for t in read_traces(out) if t.get("status") == "ok"}
+        for t in read_traces(out):
+            k = unit_key(t)
+            if t.get("status") == "ok":
+                done.add(k)
+            elif t.get("status") == "error" and t.get("steps"):
+                prev = partial.get(k)
+                if prev is None or len(t["steps"]) >= len(prev["steps"]):
+                    partial[k] = t
     elif out.exists():
         out.unlink()
     if out.exists() and out.stat().st_size:
