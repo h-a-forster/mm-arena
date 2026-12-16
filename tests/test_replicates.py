@@ -222,10 +222,11 @@ def test_figures_keep_model_versions_apart(tmp_path, monkeypatch):
     figures.plot_effort(report, tmp_path / "effort")
     labels = [t.get_text() for t in figs[0].axes[0].get_legend().get_texts()]
     assert labels == ["fable 5.1", "fable 5.2"]
-    # A model with no assigned color fails loudly instead of dropping out of the figures.
+    # A model not in MODEL_COLORS gets a fallback color instead of dropping out of the figures.
     report.leaderboard.append({"agent": "claude-cli:claude-fable-6-0@low", **row})
-    with pytest.raises(ValueError, match="fable 6.0"):
-        figures.plot_effort(report, tmp_path / "effort")
+    figures.plot_effort(report, tmp_path / "effort")
+    labels = [t.get_text() for t in figs[1].axes[0].get_legend().get_texts()]
+    assert labels == ["fable 5.1", "fable 5.2", "fable 6.0"]
 
 
 def test_welch_matches_closed_forms():

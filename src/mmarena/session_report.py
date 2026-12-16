@@ -132,7 +132,8 @@ def _interval(value: float, draws: np.ndarray) -> dict[str, float]:
     if not len(draws) or not math.isfinite(value):
         return {"value": value, "lo": math.nan, "hi": math.nan, "p_le0": math.nan}
     lo, hi = np.quantile(draws, [0.025, 0.975])
-    return {"value": value, "lo": float(lo), "hi": float(hi), "p_le0": float(np.mean(draws <= 0))}
+    p_le0 = float((1 + int(np.sum(draws <= 0))) / (len(draws) + 1))
+    return {"value": value, "lo": float(lo), "hi": float(hi), "p_le0": p_le0}
 
 
 def learning_response(half: np.ndarray, bayes: np.ndarray, prior: np.ndarray) -> float:
@@ -442,19 +443,28 @@ def _csv(agents: Sequence[Mapping[str, Any]], tiers: Sequence[str]) -> str:
     head = ["agent", "pooled", "pooled_lo", "pooled_hi"]
     for t in tiers:
         head += [t, f"{t}_lo", f"{t}_hi"]
-    head += ["learning_response", "sessions", "quotes", "invalid_rate", "cost_usd"]
+    head += [
+        "learning_response",
+        "sessions",
+        "quotes",
+        "invalid_rate",
+        "output_tokens_per_quote",
+        "cost_usd",
+    ]
     w.writerow(head)
     for a in agents:
         row: list[Any] = [a["agent"]]
         for e in [a["pooled"], *(a["tiers"][t] for t in tiers)]:
             row += [f"{e['value']:.4f}", f"{e['lo']:.4f}", f"{e['hi']:.4f}"]
         lr = a["learning_response"]["value"]
+        tok = a.get("output_tokens_per_quote") or 0.0
         cost = a["cost_usd"]
         row += [
             f"{lr:.4f}" if math.isfinite(lr) else "",
             a["sessions"],
             a["quotes"],
             f"{a['invalid_rate']:.4f}",
+            f"{tok:.1f}" if a["llm"] and tok > 0 else "",
             "" if cost is None else f"{cost:.4f}",
         ]
         w.writerow(row)
@@ -513,14 +523,16 @@ def render(s: Mapping[str, Any]) -> str:
     lines += ["", "## Leaderboard", ""]
     head = ["agent", "pooled", *tiers]
     head += [f"{t}, % of {s['second_column']['tag']}" for t in second]
-    head += ["learning response", "invalid %", "cost USD"]
+    head += ["learning response", "invalid %", "tokens/quote", "cost USD"]
     rows = []
     for a in agents:
+        tok = a.get("output_tokens_per_quote") or 0.0
         r = [f"`{a['agent']}`", _e(a["pooled"]), *(_e(a["tiers"][t]) for t in tiers)]
         r += [_f(a.get("share_of_ref", {}).get(t), 1) for t in second]
         r += [
             _lr(a),
             _f(a["invalid_rate"], 1, pct=True),
+            "-" if not a["llm"] or tok <= 0 else f"{tok:.0f}",
             "-" if a["cost_usd"] is None or not a["llm"] else f"{a['cost_usd']:.2f}",
         ]
         rows.append(r)
@@ -529,7 +541,7 @@ def render(s: Mapping[str, Any]) -> str:
         _ceiling_cell(ceiling.get("pooled")),
         *(_ceiling_cell(ceiling.get(t)) for t in tiers),
     ]
-    ceil_row += ["-" for _ in second] + ["-", "-", "-"]
+    ceil_row += ["-" for _ in second] + ["-", "-", "-", "-"]
     rows.append(ceil_row)
     lines += _table(head, rows)
     lines += [

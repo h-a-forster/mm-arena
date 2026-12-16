@@ -22,12 +22,14 @@ from __future__ import annotations
 
 import math
 import time
+from collections.abc import Mapping
 from typing import Any
 
 import numpy as np
 
 from mmarena import joint
 from mmarena.agents.base import Agent, AgentError, InfraError
+from mmarena.agents.llm import LLMAgent, prompt_hash
 from mmarena.engine import _clean_side, _jsonable, _to_tick, provenance
 from mmarena.market import BUY, SELL
 from mmarena.sessions import Session, SessionObservation, session_rng
@@ -57,7 +59,40 @@ class _Stop(Exception):
     pass
 
 
-def run_session(session: Session, agent: Agent, seed: int) -> dict[str, Any]:
+def _compatible_resume(
+    session: Session, agent: Agent, seed: int, trace: Mapping[str, Any] | None
+) -> list[Mapping[str, Any]]:
+    """Completed steps from an earlier errored trace of the same stateless LLM run, or ``[]``."""
+    if not isinstance(agent, LLMAgent) or not isinstance(trace, Mapping):
+        return []
+    if trace.get("status") != "error":
+        return []
+    if trace.get("agent") != getattr(agent, "name", type(agent).__name__):
+        return []
+    sess = trace.get("session")
+    if not isinstance(sess, Mapping) or sess.get("id") != session.id:
+        return []
+    if int(trace.get("seed", -1)) != int(seed):
+        return []
+    prev_prov = trace.get("provenance")
+    cur_prov = agent.provenance()
+    if isinstance(prev_prov, Mapping):
+        for k in ("provider", "model", "options"):
+            if prev_prov.get(k) != cur_prov.get(k):
+                return []
+    prev_steps = trace.get("steps")
+    if not isinstance(prev_steps, list) or not prev_steps:
+        return []
+    return list(prev_steps)
+
+
+def run_session(
+    session: Session,
+    agent: Agent,
+    seed: int,
+    *,
+    resume_trace: Mapping[str, Any] | None = None,
+) -> dict[str, Any]:
     """Play one session and return its full trace (JSON-serialisable)."""
     spec, game = session.spec, session.game
     m, levels, k_true = game.market, game.levels, session.regime
@@ -72,6 +107,8 @@ def run_session(session: Session, agent: Agent, seed: int) -> dict[str, Any]:
     agent.reset(spec)  # type: ignore[arg-type]
     if getattr(agent, "privileged", False):
         agent.set_regime(k_true)  # type: ignore[attr-defined]
+    resume_steps = _compatible_resume(session, agent, seed, resume_trace)
+    replaying = bool(resume_steps)
 
     try:
         for r in range(spec.rounds):
@@ -107,25 +144,47 @@ def run_session(session: Session, agent: Agent, seed: int) -> dict[str, Any]:
                     ask_allowed=ask_allowed,
                     episode_seed=int(seed),
                 )
-                started = time.perf_counter()
                 invalid = None
                 info: dict[str, Any] = {}
-                try:
-                    q = agent.act(obs)  # type: ignore[arg-type]
-                    info = dict(q.info)
-                    bid_q, ask_q = _clean_side(q.bid), _clean_side(q.ask)
-                except InfraError as exc:
-                    status, error = "error", f"infra: {exc}"
-                    raise _Stop from exc
-                except AgentError as exc:
-                    bid_q = ask_q = None
-                    invalid = "format"
-                    info = {"error": str(exc), **getattr(exc, "info", {})}
-                except Exception as exc:  # noqa: BLE001 - an agent crash is the agent's fault
-                    bid_q = ask_q = None
-                    invalid = "exception"
-                    info = {"error": f"{type(exc).__name__}: {exc}"}
-                latency = time.perf_counter() - started
+                idx = len(steps)
+                if replaying and idx < len(resume_steps):
+                    prev = resume_steps[idx]
+                    if prev.get("round") == r and prev.get("step") == t:
+                        if idx == 0 and isinstance(agent, LLMAgent):
+                            digest = prompt_hash(*agent.renderer(obs))
+                            prev_hash = (prev.get("info") or {}).get("prompt_sha256")
+                            if prev_hash is not None and prev_hash != digest:
+                                replaying = False
+                            else:
+                                agent._first_prompt = digest
+                        if replaying:
+                            bid_q = _clean_side(prev.get("bid_quoted"))
+                            ask_q = _clean_side(prev.get("ask_quoted"))
+                            invalid = prev.get("invalid")
+                            info = dict(prev.get("info") or {})
+                            latency = float(prev.get("latency_s", 0.0))
+                    else:
+                        replaying = False
+                else:
+                    replaying = False
+                if not replaying:
+                    started = time.perf_counter()
+                    try:
+                        q = agent.act(obs)  # type: ignore[arg-type]
+                        info = dict(q.info)
+                        bid_q, ask_q = _clean_side(q.bid), _clean_side(q.ask)
+                    except InfraError as exc:
+                        status, error = "error", f"infra: {exc}"
+                        raise _Stop from exc
+                    except AgentError as exc:
+                        bid_q = ask_q = None
+                        invalid = "format"
+                        info = {"error": str(exc), **getattr(exc, "info", {})}
+                    except Exception as exc:  # noqa: BLE001 - an agent crash is the agent's fault
+                        bid_q = ask_q = None
+                        invalid = "exception"
+                        info = {"error": f"{type(exc).__name__}: {exc}"}
+                    latency = time.perf_counter() - started
 
                 bid = None if bid_q is None else _to_tick(bid_q, tick, up=False)
                 ask = None if ask_q is None else _to_tick(ask_q, tick, up=True)

@@ -182,3 +182,55 @@ def test_mid_error_is_finite_when_a_reveal_fixes_the_value() -> None:
     assert any(0 < x["sd"] < 1e-9 for x in trace["steps"])  # the value is known after the reveal
     m = session_metrics(trace)
     assert m.mid_err / m.n_mid < 10
+
+
+def test_bootstrap_p_le0_uses_plus_one_correction() -> None:
+    from mmarena.session_report import _interval
+
+    # Never 0.0 when no bootstrap draw is <= 0; equals 1.0 when every draw is <= 0.
+    assert _interval(1.0, np.array([1.0, 2.0, 3.0, 4.0]))["p_le0"] == pytest.approx(1 / 5)
+    assert _interval(0.0, np.array([0.0, 0.0, 0.0, 0.0]))["p_le0"] == pytest.approx(1.0)
+    assert _interval(0.5, np.array([-1.0, 0.0, 1.0, 2.0]))["p_le0"] == pytest.approx(3 / 5)
+
+
+def test_tokens_per_quote_in_report_and_csv(tmp_path: Path) -> None:
+    import csv
+
+    from mmarena.agents.llm import LLMAgent
+    from mmarena.agents.prompt_v2 import render_prompt_parts
+    from mmarena.providers.base import Completion
+
+    class _CountingProvider:
+        name, model, options = "stub", "m", {}
+
+        def complete(self, system, user, *, max_tokens):
+            return Completion(
+                text='{"bid": 1, "ask": 99}',
+                usage={"input_tokens": 400, "output_tokens": 1234},
+                cost_usd=0.01,
+                model="m",
+            )
+
+    suite = load_suite("smoke-v2")
+    run_suite(
+        suite,
+        lambda: LLMAgent(_CountingProvider(), name="stub:m@high", renderer=render_prompt_parts),
+        tmp_path / "stub_m@high.jsonl",
+    )
+    r = build_session_report(tmp_path)
+    llm = _agent(r, "stub:m@high")
+    assert llm["output_tokens_per_quote"] == pytest.approx(1234.0)
+
+    md = (tmp_path / "REPORT.md").read_text(encoding="utf-8")
+    assert "| tokens/quote |" in md
+    llm_row = next(ln for ln in md.splitlines() if ln.startswith("| `stub:m@high` |"))
+    oracle_row = next(ln for ln in md.splitlines() if ln.startswith("| `oracle` |"))
+    assert "| 1234 |" in llm_row
+    assert oracle_row.endswith("| - | - |")
+
+    rows = {
+        row["agent"]: row
+        for row in csv.DictReader((tmp_path / "leaderboard.csv").open(encoding="utf-8"))
+    }
+    assert rows["stub:m@high"]["output_tokens_per_quote"] == "1234.0"
+    assert rows["oracle"]["output_tokens_per_quote"] == ""

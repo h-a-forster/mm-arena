@@ -25,6 +25,8 @@ from mmarena.cache import CachedProvider
         ),
         ("claude-cli:haiku", ("claude-cli", "haiku", None, None)),
         ("claude-cli:sonnet@low", ("claude-cli", "sonnet", None, "low")),
+        ("agy-cli:gemini-4-neon-high", ("agy-cli", "gemini-4-neon-high", None, None)),
+        ("agy-cli:gemini-4-neon@high", ("agy-cli", "gemini-4-neon", None, "high")),
         ('scripted:{"bid": 1, "ask": 2}', ("scripted", '{"bid": 1, "ask": 2}', None, None)),
     ],
 )
@@ -33,7 +35,10 @@ def test_parse_spec(spec, expected):
     assert (p["kind"], p["model"], p["base_url"], p["effort"]) == expected
 
 
-@pytest.mark.parametrize("spec", ["gpt", "foo:bar", "anthropic:", "claude-cli:x@http://h/v1"])
+@pytest.mark.parametrize(
+    "spec",
+    ["gpt", "foo:bar", "anthropic:", "claude-cli:x@http://h/v1", "agy-cli:x@http://h/v1"],
+)
 def test_parse_spec_errors(spec):
     with pytest.raises(ValueError):
         parse_spec(spec)
@@ -55,6 +60,9 @@ def test_llm_factory_names_and_cache(tmp_path):
     assert a.provider is b.provider  # shared, thread-safe
     assert a.provider.inner.effort == "low"
     assert make_agent_factory("claude-cli:sonnet@low")().name == "claude-cli:sonnet@low"
+    agy_agent = make_agent_factory("agy-cli:gemini-4-neon-high", cache=False)()
+    assert agy_agent.name == "agy-cli:gemini-4-neon-high"
+    assert agy_agent.provider.name == "agy-cli"
     g = make_agent_factory("anthropic:claude-haiku-5-5", cache=False, name="h", max_tokens=99)()
     assert g.name == "h" and g.max_tokens == 99
     assert not isinstance(g.provider, CachedProvider)
@@ -84,4 +92,4 @@ def test_scripted_factory_runs():
 
 def test_list_agent_kinds():
     kinds = dict(list_agent_kinds())
-    assert "bayes" in kinds and "claude-cli:MODEL" in kinds
+    assert "bayes" in kinds and "claude-cli:MODEL" in kinds and "agy-cli:MODEL" in kinds
