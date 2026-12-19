@@ -234,3 +234,35 @@ def test_tokens_per_quote_in_report_and_csv(tmp_path: Path) -> None:
     }
     assert rows["stub:m@high"]["output_tokens_per_quote"] == "1234.0"
     assert rows["oracle"]["output_tokens_per_quote"] == ""
+
+
+def test_subscription_quota_table_rendered_when_quota_json_present(tmp_path: Path) -> None:
+    _run(tmp_path, {"agy-cli:gemini-4-hydrogen-high": 'scripted:{"bid": 1, "ask": 99}'})
+    quota = {
+        "agy-cli:gemini-4-hydrogen-high": {
+            "weekly_pct": 2.0,
+            "five_hour_pct": 10.0,
+            "median_s": 53.4,
+            "wall_min": 48.3,
+            "notes": "6 workers",
+        }
+    }
+    (tmp_path / "quota.json").write_text(json.dumps(quota), encoding="utf-8")
+    r = build_session_report(tmp_path)
+    assert len(r["quota"]) == 1
+    assert r["quota"][0]["weekly_pct"] == 2.0
+    md = (tmp_path / "REPORT.md").read_text(encoding="utf-8")
+    assert "## Subscription quota usage" in md
+    assert "| `agy-cli:gemini-4-hydrogen-high` |" in md
+    assert "| 2.0 | 10.0 | 48.3 | 6 workers |" in md
+
+
+def test_analysis_md_appended_to_report_when_present(tmp_path: Path) -> None:
+    _run(tmp_path, {"agy-cli:gemini-4-hydrogen-high": 'scripted:{"bid": 1, "ask": 99}'})
+    (tmp_path / "analysis.md").write_text(
+        "## Prior Expectations vs. Observed Results\n\nObserved detail.\n", encoding="utf-8"
+    )
+    build_session_report(tmp_path)
+    md = (tmp_path / "REPORT.md").read_text(encoding="utf-8")
+    assert "## Prior Expectations vs. Observed Results" in md
+    assert "Observed detail." in md

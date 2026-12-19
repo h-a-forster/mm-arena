@@ -175,6 +175,36 @@ def _two_sided_flip(d: Sequence[float], n_perm: int = N_PERM, seed: int = 0) -> 
     return min(1.0, 2 * min(_one_sided_flip(d, n_perm, seed), _one_sided_flip(-d, n_perm, seed)))
 
 
+def _load_quota(run_dir: Path, agents: Sequence[Mapping[str, Any]]) -> list[dict[str, Any]]:
+    """Optional measured subscription-quota records from ``run_dir/quota.json``."""
+    path = run_dir / "quota.json"
+    if not path.exists():
+        return []
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(raw, Mapping):
+        return []
+    by_agent = {a["agent"]: a for a in agents}
+    rows: list[dict[str, Any]] = []
+    for a in agents:
+        name = a["agent"]
+        rec = raw.get(name)
+        if not isinstance(rec, Mapping):
+            continue
+        rows.append(
+            {
+                "agent": name,
+                "pooled": by_agent[name]["pooled"]["value"],
+                "output_tokens_per_quote": by_agent[name].get("output_tokens_per_quote"),
+                "median_s": rec.get("median_s"),
+                "weekly_pct": rec.get("weekly_pct"),
+                "five_hour_pct": rec.get("five_hour_pct"),
+                "wall_min": rec.get("wall_min"),
+                "notes": rec.get("notes", ""),
+            }
+        )
+    return rows
+
+
 def build_session_report(
     run_dir: str | Path, out_dir: str | Path | None = None, n_boot: int = N_BOOT, seed: int = 0
 ) -> dict[str, Any]:
@@ -338,13 +368,23 @@ def build_session_report(
         "replicates": _replicates(agents),
         "tests": _tests(agents, runs, by_tier, keys, seed),
     }
+    quota = _load_quota(run_dir, agents)
+    if quota:
+        summary["quota"] = quota
     out = Path(out_dir) if out_dir else run_dir
     out.mkdir(parents=True, exist_ok=True)
     (out / "summary.json").write_text(
         json.dumps(_clean(summary), indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n"
     )
     (out / "leaderboard.csv").write_text(_csv(agents, tiers), encoding="utf-8", newline="\n")
-    (out / "REPORT.md").write_text(render(summary), encoding="utf-8", newline="\n")
+    analysis_path = run_dir / "analysis.md"
+    analysis_md = (
+        analysis_path.read_text(encoding="utf-8").strip() if analysis_path.exists() else ""
+    )
+    report_md = render(summary)
+    if analysis_md:
+        report_md = report_md.rstrip() + "\n\n" + analysis_md + "\n"
+    (out / "REPORT.md").write_text(report_md, encoding="utf-8", newline="\n")
     return summary
 
 
@@ -634,6 +674,48 @@ def render(s: Mapping[str, Any]) -> str:
         ],
         rows,
     )
+    quota = s.get("quota")
+    if quota:
+        lines += [
+            "",
+            "## Subscription quota usage",
+            "",
+            "Measured account-quota consumption for subscription-metered CLI runs "
+            "(not priced in USD).",
+            "",
+        ]
+        qrows = []
+        for q in quota:
+            tok = q.get("output_tokens_per_quote") or 0.0
+            qrows.append(
+                [
+                    f"`{q['agent']}`",
+                    _f(q.get("pooled"), 1),
+                    "-" if tok <= 0 else f"{tok:.0f}",
+                    _f(q.get("median_s"), 1),
+                    _f(q.get("weekly_pct"), 1)
+                    if isinstance(q.get("weekly_pct"), (int, float))
+                    else (q.get("weekly_pct") or "-"),
+                    _f(q.get("five_hour_pct"), 1)
+                    if isinstance(q.get("five_hour_pct"), (int, float))
+                    else (q.get("five_hour_pct") or "-"),
+                    _f(q.get("wall_min"), 1),
+                    str(q.get("notes") or "-"),
+                ]
+            )
+        lines += _table(
+            [
+                "agent",
+                "pooled",
+                "tokens/quote",
+                "median s/quote",
+                "weekly delta %",
+                "5h delta %",
+                "wall min",
+                "notes",
+            ],
+            qrows,
+        )
     rep = s["replicates"]
     if rep.get("setups"):
         lines += ["", "## Run-to-run variability", ""]

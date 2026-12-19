@@ -508,6 +508,175 @@
       "width_ratio": 0.9296467998228385
     },
     {
+      "agent": "agy-cli:gemini-4-neon-medium",
+      "alpha_mass": [
+        0.33333333333333337,
+        0.4854680450399081,
+        0.5580515391026931,
+        0.625207054955423,
+        0.6681981245247244,
+        0.7214425487961735
+      ],
+      "by_regime": {
+        "mixed": {
+          "0": {
+            "alpha": 0.05,
+            "per_session": 4.759934203819041,
+            "sessions": 10,
+            "share": 88.62318121431397
+          },
+          "1": {
+            "alpha": 0.5,
+            "per_session": 0.9514214200326278,
+            "sessions": 10,
+            "share": 86.99846236374874
+          },
+          "2": {
+            "alpha": 0.9,
+            "per_session": 0.03304851014519158,
+            "sessions": 10,
+            "share": 18.434508972636415
+          }
+        },
+        "open": {
+          "0": {
+            "alpha": 0.05,
+            "per_session": 6.101421407877797,
+            "sessions": 5,
+            "share": 95.36607918896867
+          },
+          "1": {
+            "alpha": 0.5,
+            "per_session": 2.0284760778303235,
+            "sessions": 5,
+            "share": 93.41101874951605
+          },
+          "2": {
+            "alpha": 0.9,
+            "per_session": 0.1742236718577661,
+            "sessions": 5,
+            "share": 65.60873899720735
+          }
+        }
+      },
+      "computed": false,
+      "cost_usd": null,
+      "gradient": {
+        "hi": 12.816398118710781,
+        "lo": 2.3725938321536146,
+        "p_le0": 0.0029985007496251873,
+        "value": 7.529337876913814
+      },
+      "invalid_rate": 0.0,
+      "learning_response": {
+        "hi": 0.9818400956765714,
+        "lo": 0.8552446892012368,
+        "p_le0": 0.001996007984031936,
+        "value": 0.9300036555121026
+      },
+      "llm": true,
+      "mid_error": 0.18593650545933177,
+      "no_quote_rate": 0.0,
+      "output_tokens_per_quote": 10164.928703703703,
+      "per_session": {
+        "cards-s00a01494/0": 6.00556919210827,
+        "cards-s02c40e85/0": 2.026454200298163,
+        "cards-s1af5a0b6/0": -0.1015970255892124,
+        "cards-s1e9c93a8/0": 0.11652986274805893,
+        "cards-s6d95d1de/0": 4.852924979711175,
+        "cards-s9a45264d/0": 0.09053755636810011,
+        "cards-sd1848fb8/0": 0.9126650847724206,
+        "cards-sd8bae405/0": 4.899387045210771,
+        "cards-se0594d19/0": 0.7999892604673865,
+        "coin-s2831744a/0": -0.05621415381003475,
+        "coin-s386c47ad/0": 4.059355957761162,
+        "coin-s405c7bc7/0": 1.3267912900841987,
+        "coin-s674071ba/0": 6.097615655951243,
+        "coin-s853044e6/0": 2.3950828604618737,
+        "coin-s884d2ddc/0": 0.13768550165553337,
+        "coin-sc87cc579/0": 1.229487068876291,
+        "coin-sd88995fe/0": 4.419235556946887,
+        "coin-sf915020d/0": -0.00743107106802603,
+        "dice-s0b689917/0": -0.060482799217436045,
+        "dice-s2c69ade9/0": -0.16162708609343152,
+        "dice-s368eb9f0/0": 5.968512802518724,
+        "dice-s4529b8f8/0": 0.3952194558445461,
+        "dice-s4cd36679/0": 4.8587997120960305,
+        "dice-s4f0baaab/0": 0.4824676130357745,
+        "dice-s63a29e02/0": 5.1126320651089605,
+        "dice-sa9da5cbb/0": 0.4197734538654343,
+        "dice-se21bb256/0": 1.8104737527268957,
+        "transform-s018a8bc0/0": 0.41516477979430677,
+        "transform-s136ddc8d/0": 0.3454138739720877,
+        "transform-s156859d7/0": 4.753966760504323,
+        "transform-s394cc800/0": 0.8570259763867443,
+        "transform-s47ea29de/0": 0.19201724494657615,
+        "transform-s4a0e1a5c/0": 1.9464142031662777,
+        "transform-s8d2a25b2/0": 6.205192784620859,
+        "transform-sd74e1acf/0": 4.703913378286114,
+        "transform-sde0e5385/0": 1.3990494480318918,
+        "urn-s1a338c29/0": 5.104256252073824,
+        "urn-s210d6220/0": 1.208598744060529,
+        "urn-s3ec2a850/0": 1.9639553724984062,
+        "urn-s42744d5a/0": 0.0004184147119534377,
+        "urn-s46f9da45/0": -0.03156021267596416,
+        "urn-s6378eff6/0": 6.230216604189888,
+        "urn-s69c85863/0": 4.834870330491168,
+        "urn-s77f6ec8d/0": -0.07247088084631141,
+        "urn-sf5abfde1/0": 0.878366260745606
+      },
+      "pooled": {
+        "hi": 92.30718549521315,
+        "lo": 85.91678166277605,
+        "p_le0": 0.0004997501249375312,
+        "value": 89.46874424104088
+      },
+      "probing_share": 0.3531073446327684,
+      "quotes": 1080,
+      "replicate": 1,
+      "sessions": 45,
+      "setup": "agy-cli:gemini-4-neon-medium",
+      "share_of_ref": {},
+      "shortfall": {
+        "mixed": {
+          "information": 12.797127940030784,
+          "path": 0.1505085926352162,
+          "pricing": 0.9009480194818886,
+          "residual": -0.31038850898514053,
+          "shortfall": 13.538196043162753
+        },
+        "open": {
+          "information": 6.453311419466997,
+          "path": -0.5735118385373146,
+          "pricing": 0.40362157679852595,
+          "residual": -0.27456299147925745,
+          "shortfall": 6.008858166248948
+        },
+        "pooled": {
+          "information": 10.263641229364197,
+          "path": -0.13863850591038981,
+          "pricing": 0.7023341520541131,
+          "residual": -0.29608111654879027,
+          "shortfall": 10.53125575895913
+        }
+      },
+      "tiers": {
+        "mixed": {
+          "hi": 90.44952594478626,
+          "lo": 81.38582224148982,
+          "p_le0": 0.0004997501249375312,
+          "value": 86.46180395683724
+        },
+        "open": {
+          "hi": 95.86258766289599,
+          "lo": 90.81916257535515,
+          "p_le0": 0.0004997501249375312,
+          "value": 93.99114183375106
+        }
+      },
+      "width_ratio": 0.9819487217037035
+    },
+    {
       "agent": "bayes-lookahead-w4",
       "alpha_mass": [
         0.33333333333333337,
@@ -675,6 +844,175 @@
         }
       },
       "width_ratio": 0.9164066445756494
+    },
+    {
+      "agent": "agy-cli:gemini-4-carbon-medium",
+      "alpha_mass": [
+        0.33333333333333337,
+        0.4963667728983331,
+        0.5563833092914404,
+        0.6125321537204051,
+        0.6449876661686298,
+        0.7089691817444735
+      ],
+      "by_regime": {
+        "mixed": {
+          "0": {
+            "alpha": 0.05,
+            "per_session": 4.7856368101294855,
+            "sessions": 10,
+            "share": 89.10172705952819
+          },
+          "1": {
+            "alpha": 0.5,
+            "per_session": 0.904331219412813,
+            "sessions": 10,
+            "share": 82.69251027977757
+          },
+          "2": {
+            "alpha": 0.9,
+            "per_session": 0.05020274636565144,
+            "sessions": 10,
+            "share": 28.003167896609185
+          }
+        },
+        "open": {
+          "0": {
+            "alpha": 0.05,
+            "per_session": 6.104326872698815,
+            "sessions": 5,
+            "share": 95.41149201487909
+          },
+          "1": {
+            "alpha": 0.5,
+            "per_session": 1.9323067514381578,
+            "sessions": 5,
+            "share": 88.982435711773
+          },
+          "2": {
+            "alpha": 0.9,
+            "per_session": 0.11165592325461451,
+            "sessions": 5,
+            "share": 42.04712395388351
+          }
+        }
+      },
+      "computed": false,
+      "cost_usd": null,
+      "gradient": {
+        "hi": 11.440385784460698,
+        "lo": -0.8209081779872601,
+        "p_le0": 0.03648175912043978,
+        "value": 5.829258354680277
+      },
+      "invalid_rate": 0.0,
+      "learning_response": {
+        "hi": 0.9862570216354329,
+        "lo": 0.9419853185808004,
+        "p_le0": 0.001996007984031936,
+        "value": 0.9596319101300566
+      },
+      "llm": true,
+      "mid_error": 0.20256579803702504,
+      "no_quote_rate": 0.0,
+      "output_tokens_per_quote": 11406.533333333333,
+      "per_session": {
+        "cards-s00a01494/0": 6.087504834003592,
+        "cards-s02c40e85/0": 2.0421072371905375,
+        "cards-s1af5a0b6/0": -0.052596377863183115,
+        "cards-s1e9c93a8/0": 0.12906126967337306,
+        "cards-s6d95d1de/0": 4.785171305423677,
+        "cards-s9a45264d/0": 0.07848127809306506,
+        "cards-sd1848fb8/0": 0.779704744762276,
+        "cards-sd8bae405/0": 4.902367458011039,
+        "cards-se0594d19/0": 0.8226560721978521,
+        "coin-s2831744a/0": -0.040705704336538195,
+        "coin-s386c47ad/0": 4.597987621825525,
+        "coin-s405c7bc7/0": 1.380422142721977,
+        "coin-s674071ba/0": 6.262031144235456,
+        "coin-s853044e6/0": 2.411167236543819,
+        "coin-s884d2ddc/0": 0.1679079105874653,
+        "coin-sc87cc579/0": 1.0088103099632875,
+        "coin-sd88995fe/0": 4.332739988415173,
+        "coin-sf915020d/0": 0.12890350247470359,
+        "dice-s0b689917/0": -0.05259868268270062,
+        "dice-s2c69ade9/0": -0.15931934231074799,
+        "dice-s368eb9f0/0": 5.951445208090741,
+        "dice-s4529b8f8/0": 0.07859710831092637,
+        "dice-s4cd36679/0": 4.839643562975843,
+        "dice-s4f0baaab/0": 0.4400789328932356,
+        "dice-s63a29e02/0": 5.088624857703881,
+        "dice-sa9da5cbb/0": 0.407614665133194,
+        "dice-se21bb256/0": 1.8238183847510585,
+        "transform-s018a8bc0/0": 0.415434512923294,
+        "transform-s136ddc8d/0": 0.34732303799399306,
+        "transform-s156859d7/0": 4.7132868596964315,
+        "transform-s394cc800/0": 0.7937831098682663,
+        "transform-s47ea29de/0": 0.17939484587970164,
+        "transform-s4a0e1a5c/0": 1.9503139130367189,
+        "transform-s8d2a25b2/0": 6.138540693175648,
+        "transform-sd74e1acf/0": 4.898799799277578,
+        "transform-sde0e5385/0": 1.3626964949707812,
+        "urn-s1a338c29/0": 4.887421898357639,
+        "urn-s210d6220/0": 1.1637564323413814,
+        "urn-s3ec2a850/0": 1.434126985668655,
+        "urn-s42744d5a/0": -0.024107570297982717,
+        "urn-s46f9da45/0": -0.0776362283583725,
+        "urn-s6378eff6/0": 6.082112483988639,
+        "urn-s69c85863/0": 4.810324749608072,
+        "urn-s77f6ec8d/0": -0.05783248015740997,
+        "urn-sf5abfde1/0": 0.8837892892758796
+      },
+      "pooled": {
+        "hi": 91.53646645825289,
+        "lo": 85.1011815289451,
+        "p_le0": 0.0004997501249375312,
+        "value": 88.72607676501549
+      },
+      "probing_share": 0.4245810055865922,
+      "quotes": 1080,
+      "replicate": 1,
+      "sessions": 45,
+      "setup": "agy-cli:gemini-4-carbon-medium",
+      "share_of_ref": {},
+      "shortfall": {
+        "mixed": {
+          "information": 12.17735082768403,
+          "path": 0.5751038526215257,
+          "pricing": 0.6045005985411036,
+          "residual": 0.24495908367949668,
+          "shortfall": 13.601914362526157
+        },
+        "open": {
+          "information": 8.952091119931463,
+          "path": -1.578816162871576,
+          "pricing": 0.23491716948327127,
+          "residual": 0.16446388130274314,
+          "shortfall": 7.772656007845903
+        },
+        "pooled": {
+          "information": 10.889300868869435,
+          "path": -0.28509248461516024,
+          "pricing": 0.45690258668728784,
+          "residual": 0.21281226404294787,
+          "shortfall": 11.273923234984512
+        }
+      },
+      "tiers": {
+        "mixed": {
+          "hi": 90.13808148738025,
+          "lo": 81.58134396718717,
+          "p_le0": 0.0004997501249375312,
+          "value": 86.39808563747383
+        },
+        "open": {
+          "hi": 95.00421315673744,
+          "lo": 86.46207974914645,
+          "p_le0": 0.0004997501249375312,
+          "value": 92.2273439921541
+        }
+      },
+      "width_ratio": 0.9800587737668414
     },
     {
       "agent": "bayes-lookahead-w8",
@@ -1351,6 +1689,175 @@
         }
       },
       "width_ratio": 0.9778188323725445
+    },
+    {
+      "agent": "agy-cli:gemini-4-hydrogen-high",
+      "alpha_mass": [
+        0.33333333333333337,
+        0.46412381372925476,
+        0.5360454607713518,
+        0.5841668341596316,
+        0.6217971238791191,
+        0.6707927070510079
+      ],
+      "by_regime": {
+        "mixed": {
+          "0": {
+            "alpha": 0.05,
+            "per_session": 4.088581803322354,
+            "sessions": 10,
+            "share": 76.12355771108444
+          },
+          "1": {
+            "alpha": 0.5,
+            "per_session": 1.0118476978182815,
+            "sessions": 10,
+            "share": 92.52387218008057
+          },
+          "2": {
+            "alpha": 0.9,
+            "per_session": 0.041100877262325565,
+            "sessions": 10,
+            "share": 22.926131536546954
+          }
+        },
+        "open": {
+          "0": {
+            "alpha": 0.05,
+            "per_session": 6.007886651849785,
+            "sessions": 5,
+            "share": 93.90411772884542
+          },
+          "1": {
+            "alpha": 0.5,
+            "per_session": 1.9585122043318766,
+            "sessions": 5,
+            "share": 90.18919288201924
+          },
+          "2": {
+            "alpha": 0.9,
+            "per_session": 0.15555309096096887,
+            "sessions": 5,
+            "share": 58.577815725286804
+          }
+        }
+      },
+      "computed": false,
+      "cost_usd": null,
+      "gradient": {
+        "hi": 26.40178996316308,
+        "lo": 3.069065247743179,
+        "p_le0": 0.0024987506246876563,
+        "value": 14.541579281070867
+      },
+      "invalid_rate": 0.0,
+      "learning_response": {
+        "hi": 0.9848134833015,
+        "lo": 0.870327504880177,
+        "p_le0": 0.001996007984031936,
+        "value": 0.9440896669533192
+      },
+      "llm": true,
+      "mid_error": 0.22779401465190124,
+      "no_quote_rate": 0.0,
+      "output_tokens_per_quote": 14857.774074074074,
+      "per_session": {
+        "cards-s00a01494/0": 6.053404678152871,
+        "cards-s02c40e85/0": 2.0761578464696804,
+        "cards-s1af5a0b6/0": -0.15048488725406248,
+        "cards-s1e9c93a8/0": 0.13787741949995289,
+        "cards-s6d95d1de/0": 4.854202661867917,
+        "cards-s9a45264d/0": 0.13235592749023403,
+        "cards-sd1848fb8/0": 1.2032229603394862,
+        "cards-sd8bae405/0": 4.959927750439897,
+        "cards-se0594d19/0": 0.8214578859948536,
+        "coin-s2831744a/0": -0.059419520066350644,
+        "coin-s386c47ad/0": 3.773458404411562,
+        "coin-s405c7bc7/0": 1.3797878655146394,
+        "coin-s674071ba/0": 6.099775927114389,
+        "coin-s853044e6/0": 2.448590051715862,
+        "coin-s884d2ddc/0": 0.1201819423662462,
+        "coin-sc87cc579/0": 1.244789146019029,
+        "coin-sd88995fe/0": 4.311527207813915,
+        "coin-sf915020d/0": 0.04954184594175781,
+        "dice-s0b689917/0": -0.021199160370654065,
+        "dice-s2c69ade9/0": -0.16489358998539758,
+        "dice-s368eb9f0/0": 5.6188518272781245,
+        "dice-s4529b8f8/0": 0.39284344766076634,
+        "dice-s4cd36679/0": 1.253324611298018,
+        "dice-s4f0baaab/0": 0.6534652718110253,
+        "dice-s63a29e02/0": 5.05253418171192,
+        "dice-sa9da5cbb/0": 0.38985203846931715,
+        "dice-se21bb256/0": 1.8169502734971408,
+        "transform-s018a8bc0/0": 0.3969363061770571,
+        "transform-s136ddc8d/0": 0.34736479489057503,
+        "transform-s156859d7/0": 3.718772453629898,
+        "transform-s394cc800/0": 1.025290113000537,
+        "transform-s47ea29de/0": 0.010582111077116853,
+        "transform-s4a0e1a5c/0": 1.9607946931404538,
+        "transform-s8d2a25b2/0": 6.164173362392184,
+        "transform-sd74e1acf/0": 4.618177814374161,
+        "transform-sde0e5385/0": 1.3629162849816217,
+        "urn-s1a338c29/0": 3.4933072543566066,
+        "urn-s210d6220/0": 1.1637564323413814,
+        "urn-s3ec2a850/0": 1.4900681568362462,
+        "urn-s42744d5a/0": -0.09047219846658147,
+        "urn-s46f9da45/0": 0.05761217251486348,
+        "urn-s6378eff6/0": 6.103227464311356,
+        "urn-s69c85863/0": 4.85058569331965,
+        "urn-s77f6ec8d/0": 0.02994761595257634,
+        "urn-sf5abfde1/0": 0.8739389797109249
+      },
+      "pooled": {
+        "hi": 89.6232899476657,
+        "lo": 75.52520869809014,
+        "p_le0": 0.0004997501249375312,
+        "value": 83.19503085966896
+      },
+      "probing_share": 0.18309859154929578,
+      "quotes": 1080,
+      "replicate": 1,
+      "sessions": 45,
+      "setup": "agy-cli:gemini-4-hydrogen-high",
+      "share_of_ref": {},
+      "shortfall": {
+        "mixed": {
+          "information": 21.42788561806202,
+          "path": 1.0764554087923142,
+          "pricing": 0.8455585659963644,
+          "residual": -0.7375591735307221,
+          "shortfall": 22.612340419319974
+        },
+        "open": {
+          "information": 6.920831150635972,
+          "path": 0.5223906818352694,
+          "pricing": 0.5132918656087818,
+          "residual": 0.11424744016910385,
+          "shortfall": 8.070761138249129
+        },
+        "pooled": {
+          "information": 15.63430227828505,
+          "path": 0.8551823599825681,
+          "pricing": 0.7128634814048943,
+          "residual": -0.39737897934146316,
+          "shortfall": 16.80496914033105
+        }
+      },
+      "tiers": {
+        "mixed": {
+          "hi": 87.40525269009137,
+          "lo": 65.81531919877006,
+          "p_le0": 0.0004997501249375312,
+          "value": 77.38765958068002
+        },
+        "open": {
+          "hi": 94.6933473342449,
+          "lo": 87.21949794243596,
+          "p_le0": 0.0004997501249375312,
+          "value": 91.92923886175089
+        }
+      },
+      "width_ratio": 0.9938845431324035
     },
     {
       "agent": "bayes",
@@ -4081,6 +4588,38 @@
     "mixed": 2.2146211279085097,
     "open": 2.945001339329752
   },
+  "quota": [
+    {
+      "agent": "agy-cli:gemini-4-neon-medium",
+      "five_hour_pct": "~31 (across 5h reset)",
+      "median_s": 62.7,
+      "notes": "6 workers (57->49% wk)",
+      "output_tokens_per_quote": 10164.928703703703,
+      "pooled": 89.46874424104088,
+      "wall_min": 200.6,
+      "weekly_pct": 8.0
+    },
+    {
+      "agent": "agy-cli:gemini-4-carbon-medium",
+      "five_hour_pct": "~143 (across 5h resets)",
+      "median_s": 92.2,
+      "notes": "6 workers, resumed across pauses (49->13% wk)",
+      "output_tokens_per_quote": 11406.533333333333,
+      "pooled": 88.72607676501549,
+      "wall_min": 327.0,
+      "weekly_pct": 36.0
+    },
+    {
+      "agent": "agy-cli:gemini-4-hydrogen-high",
+      "five_hour_pct": "~24 (across 5h reset)",
+      "median_s": 53.3,
+      "notes": "6 workers (60->57% wk)",
+      "output_tokens_per_quote": 14857.774074074074,
+      "pooled": 83.19503085966896,
+      "wall_min": 173.3,
+      "weekly_pct": 3.0
+    }
+  ],
   "replicates": {
     "pairs": [
       {
@@ -4125,76 +4664,214 @@
   "tests": {
     "A": [
       {
+        "p": 0.12398760123987601,
+        "p_holm": 0.3815618438156184,
+        "test": "agy-cli:gemini-4-carbon-medium vs agy-cli:gemini-4-hydrogen-high, pooled"
+      },
+      {
+        "p": 0.42455754424557546,
+        "p_holm": 0.8491150884911509,
+        "test": "agy-cli:gemini-4-carbon-medium vs agy-cli:gemini-4-neon-medium, pooled"
+      },
+      {
+        "p": 0.0221977802219778,
+        "p_holm": 0.1553844615538446,
+        "test": "agy-cli:gemini-4-carbon-medium vs claude-cli:claude-fable-5-2@high, pooled"
+      },
+      {
         "p": 0.00019998000199980003,
-        "p_holm": 0.001999800019998,
+        "p_holm": 0.005599440055994401,
+        "test": "agy-cli:gemini-4-carbon-medium vs claude-cli:claude-haiku-5-5@high, pooled"
+      },
+      {
+        "p": 0.00019998000199980003,
+        "p_holm": 0.005599440055994401,
+        "test": "agy-cli:gemini-4-carbon-medium vs claude-cli:claude-opus-5-5@high, pooled"
+      },
+      {
+        "p": 0.00019998000199980003,
+        "p_holm": 0.005599440055994401,
+        "test": "agy-cli:gemini-4-carbon-medium vs claude-cli:claude-opus-5-5@low, pooled"
+      },
+      {
+        "p": 0.00019998000199980003,
+        "p_holm": 0.005599440055994401,
+        "test": "agy-cli:gemini-4-carbon-medium vs claude-cli:claude-sonnet-5-5@high, pooled"
+      },
+      {
+        "p": 0.0575942405759424,
+        "p_holm": 0.287971202879712,
+        "test": "agy-cli:gemini-4-hydrogen-high vs agy-cli:gemini-4-neon-medium, pooled"
+      },
+      {
+        "p": 0.5089491050894911,
+        "p_holm": 0.8491150884911509,
+        "test": "agy-cli:gemini-4-hydrogen-high vs claude-cli:claude-fable-5-2@high, pooled"
+      },
+      {
+        "p": 0.00019998000199980003,
+        "p_holm": 0.005599440055994401,
+        "test": "agy-cli:gemini-4-hydrogen-high vs claude-cli:claude-haiku-5-5@high, pooled"
+      },
+      {
+        "p": 0.0013998600139986002,
+        "p_holm": 0.012598740125987402,
+        "test": "agy-cli:gemini-4-hydrogen-high vs claude-cli:claude-opus-5-5@high, pooled"
+      },
+      {
+        "p": 0.00019998000199980003,
+        "p_holm": 0.005599440055994401,
+        "test": "agy-cli:gemini-4-hydrogen-high vs claude-cli:claude-opus-5-5@low, pooled"
+      },
+      {
+        "p": 0.00019998000199980003,
+        "p_holm": 0.005599440055994401,
+        "test": "agy-cli:gemini-4-hydrogen-high vs claude-cli:claude-sonnet-5-5@high, pooled"
+      },
+      {
+        "p": 0.010998900109989001,
+        "p_holm": 0.08799120087991201,
+        "test": "agy-cli:gemini-4-neon-medium vs claude-cli:claude-fable-5-2@high, pooled"
+      },
+      {
+        "p": 0.00019998000199980003,
+        "p_holm": 0.005599440055994401,
+        "test": "agy-cli:gemini-4-neon-medium vs claude-cli:claude-haiku-5-5@high, pooled"
+      },
+      {
+        "p": 0.00019998000199980003,
+        "p_holm": 0.005599440055994401,
+        "test": "agy-cli:gemini-4-neon-medium vs claude-cli:claude-opus-5-5@high, pooled"
+      },
+      {
+        "p": 0.00019998000199980003,
+        "p_holm": 0.005599440055994401,
+        "test": "agy-cli:gemini-4-neon-medium vs claude-cli:claude-opus-5-5@low, pooled"
+      },
+      {
+        "p": 0.00019998000199980003,
+        "p_holm": 0.005599440055994401,
+        "test": "agy-cli:gemini-4-neon-medium vs claude-cli:claude-sonnet-5-5@high, pooled"
+      },
+      {
+        "p": 0.00019998000199980003,
+        "p_holm": 0.005599440055994401,
         "test": "claude-cli:claude-fable-5-2@high vs claude-cli:claude-haiku-5-5@high, pooled"
       },
       {
         "p": 0.00019998000199980003,
-        "p_holm": 0.001999800019998,
+        "p_holm": 0.005599440055994401,
         "test": "claude-cli:claude-fable-5-2@high vs claude-cli:claude-opus-5-5@high, pooled"
       },
       {
         "p": 0.00019998000199980003,
-        "p_holm": 0.001999800019998,
+        "p_holm": 0.005599440055994401,
         "test": "claude-cli:claude-fable-5-2@high vs claude-cli:claude-opus-5-5@low, pooled"
       },
       {
         "p": 0.00019998000199980003,
-        "p_holm": 0.001999800019998,
+        "p_holm": 0.005599440055994401,
         "test": "claude-cli:claude-fable-5-2@high vs claude-cli:claude-sonnet-5-5@high, pooled"
       },
       {
         "p": 0.043795620437956206,
-        "p_holm": 0.08759124087591241,
+        "p_holm": 0.26277372262773724,
         "test": "claude-cli:claude-haiku-5-5@high vs claude-cli:claude-opus-5-5@high, pooled"
       },
       {
         "p": 0.00019998000199980003,
-        "p_holm": 0.001999800019998,
+        "p_holm": 0.005599440055994401,
         "test": "claude-cli:claude-haiku-5-5@high vs claude-cli:claude-opus-5-5@low, pooled"
       },
       {
         "p": 0.00019998000199980003,
-        "p_holm": 0.001999800019998,
+        "p_holm": 0.005599440055994401,
         "test": "claude-cli:claude-haiku-5-5@high vs claude-cli:claude-sonnet-5-5@high, pooled"
       },
       {
         "p": 0.00019998000199980003,
-        "p_holm": 0.001999800019998,
+        "p_holm": 0.005599440055994401,
         "test": "claude-cli:claude-opus-5-5@high vs claude-cli:claude-opus-5-5@low, pooled"
       },
       {
         "p": 0.00019998000199980003,
-        "p_holm": 0.001999800019998,
+        "p_holm": 0.005599440055994401,
         "test": "claude-cli:claude-opus-5-5@high vs claude-cli:claude-sonnet-5-5@high, pooled"
       },
       {
         "p": 0.0953904609539046,
-        "p_holm": 0.0953904609539046,
+        "p_holm": 0.3815618438156184,
         "test": "claude-cli:claude-opus-5-5@low vs claude-cli:claude-sonnet-5-5@high, pooled"
       }
     ],
     "B": [
       {
         "p": 0.001996007984031936,
-        "p_holm": 0.02994011976047904,
+        "p_holm": 0.04391217564870259,
+        "test": "agy-cli:gemini-4-carbon-medium: learning response > 0",
+        "value": 0.9596319101300566
+      },
+      {
+        "p": 0.0010998900109989002,
+        "p_holm": 0.026397360263973605,
+        "test": "agy-cli:gemini-4-carbon-medium > bayes-nolearn, mixed tier"
+      },
+      {
+        "p": 0.012198780121987801,
+        "p_holm": 0.17078292170782922,
+        "test": "agy-cli:gemini-4-carbon-medium > bayes, mixed tier"
+      },
+      {
+        "p": 0.001996007984031936,
+        "p_holm": 0.04391217564870259,
+        "test": "agy-cli:gemini-4-hydrogen-high: learning response > 0",
+        "value": 0.9440896669533192
+      },
+      {
+        "p": 0.018998100189981004,
+        "p_holm": 0.22797720227977203,
+        "test": "agy-cli:gemini-4-hydrogen-high > bayes-nolearn, mixed tier"
+      },
+      {
+        "p": 0.06179382061793821,
+        "p_holm": 0.5561443855614439,
+        "test": "agy-cli:gemini-4-hydrogen-high > bayes, mixed tier"
+      },
+      {
+        "p": 0.001996007984031936,
+        "p_holm": 0.04391217564870259,
+        "test": "agy-cli:gemini-4-neon-medium: learning response > 0",
+        "value": 0.9300036555121026
+      },
+      {
+        "p": 0.0011998800119988001,
+        "p_holm": 0.027597240275972403,
+        "test": "agy-cli:gemini-4-neon-medium > bayes-nolearn, mixed tier"
+      },
+      {
+        "p": 0.0124987501249875,
+        "p_holm": 0.17078292170782922,
+        "test": "agy-cli:gemini-4-neon-medium > bayes, mixed tier"
+      },
+      {
+        "p": 0.001996007984031936,
+        "p_holm": 0.04391217564870259,
         "test": "claude-cli:claude-fable-5-2@high: learning response > 0",
         "value": 0.935143098172333
       },
       {
         "p": 0.0036996300369963003,
-        "p_holm": 0.040695930406959305,
+        "p_holm": 0.05549445055494451,
         "test": "claude-cli:claude-fable-5-2@high > bayes-nolearn, mixed tier"
       },
       {
         "p": 0.0425957404259574,
-        "p_holm": 0.41916167664670656,
+        "p_holm": 0.4610778443113772,
         "test": "claude-cli:claude-fable-5-2@high > bayes, mixed tier"
       },
       {
         "p": 0.001996007984031936,
-        "p_holm": 0.02994011976047904,
+        "p_holm": 0.04391217564870259,
         "test": "claude-cli:claude-haiku-5-5@high: learning response > 0",
         "value": 0.4660653734201695
       },
@@ -4210,7 +4887,7 @@
       },
       {
         "p": 0.001996007984031936,
-        "p_holm": 0.02994011976047904,
+        "p_holm": 0.04391217564870259,
         "test": "claude-cli:claude-opus-5-5@high: learning response > 0",
         "value": 0.4377222272575923
       },
@@ -4226,7 +4903,7 @@
       },
       {
         "p": 0.001996007984031936,
-        "p_holm": 0.02994011976047904,
+        "p_holm": 0.04391217564870259,
         "test": "claude-cli:claude-opus-5-5@low: learning response > 0",
         "value": 0.0801831149314153
       },
@@ -4242,7 +4919,7 @@
       },
       {
         "p": 0.041916167664670656,
-        "p_holm": 0.41916167664670656,
+        "p_holm": 0.4610778443113772,
         "test": "claude-cli:claude-sonnet-5-5@high: learning response > 0",
         "value": 0.07765676621325107
       },
@@ -4259,10 +4936,28 @@
     ],
     "C": [
       {
+        "p": 0.0029985007496251873,
+        "p_holm": 0.020989505247376312,
+        "test": "agy-cli:gemini-4-neon-medium: open share > mixed share",
+        "value": 7.529337876913814
+      },
+      {
+        "p": 0.03648175912043978,
+        "p_holm": 0.21889055472263869,
+        "test": "agy-cli:gemini-4-carbon-medium: open share > mixed share",
+        "value": 5.829258354680277
+      },
+      {
         "p": 0.06846576711644178,
         "p_holm": 0.34232883558220895,
         "test": "claude-cli:claude-fable-5-2@high: open share > mixed share",
         "value": 5.852229311961452
+      },
+      {
+        "p": 0.0024987506246876563,
+        "p_holm": 0.01999000499750125,
+        "test": "agy-cli:gemini-4-hydrogen-high: open share > mixed share",
+        "value": 14.541579281070867
       },
       {
         "p": 0.09995002498750624,
@@ -4272,7 +4967,7 @@
       },
       {
         "p": 9.999000099990002e-05,
-        "p_holm": 0.0005999400059994001,
+        "p_holm": 0.0008999100089991002,
         "test": "claude-cli:claude-opus-5-5@high > claude-cli:claude-opus-5-5@low, pooled"
       },
       {

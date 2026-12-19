@@ -545,6 +545,142 @@
       "width_ratio": 0.9216326983647016
     },
     {
+      "agent": "agy-cli:gemini-4-carbon-medium",
+      "alpha_mass": [
+        0.3333333333333333,
+        0.5430571612874214,
+        0.5679709205641932,
+        0.6398665428177893,
+        0.7304120578071264,
+        0.7287391898685217
+      ],
+      "by_regime": {
+        "mixed": {
+          "0": {
+            "alpha": 0.05,
+            "per_session": 4.864607586180744,
+            "sessions": 2,
+            "share": 93.12677671948715
+          },
+          "1": {
+            "alpha": 0.5,
+            "per_session": 1.4210740718668948,
+            "sessions": 2,
+            "share": 98.25982308061525
+          },
+          "2": {
+            "alpha": 0.9,
+            "per_session": -0.07056815191696325,
+            "sessions": 2,
+            "share": -53.91658918760789
+          }
+        },
+        "open": {
+          "0": {
+            "alpha": 0.05,
+            "per_session": 5.896373291467709,
+            "sessions": 2,
+            "share": 93.08963557772321
+          },
+          "1": {
+            "alpha": 0.5,
+            "per_session": 1.9140164025806063,
+            "sessions": 2,
+            "share": 94.14072146627501
+          },
+          "2": {
+            "alpha": 0.9,
+            "per_session": 0.14572451818415022,
+            "sessions": 2,
+            "share": 58.686241216903205
+          }
+        }
+      },
+      "computed": false,
+      "cost_usd": null,
+      "gradient": {
+        "hi": 14.489596431239322,
+        "lo": -6.049604912164839,
+        "p_le0": 0.4112943528235882,
+        "value": 0.9576810390973236
+      },
+      "invalid_rate": 0.0,
+      "learning_response": {
+        "hi": 0.983558510083133,
+        "lo": 0.9373000255839743,
+        "p_le0": 0.001996007984031936,
+        "value": 0.9486112092938794
+      },
+      "llm": true,
+      "mid_error": 0.1380017647902368,
+      "no_quote_rate": 0.0,
+      "output_tokens_per_quote": 11139.420138888889,
+      "per_session": {
+        "cards-s6ab9bcb1/0": 0.05944719802291335,
+        "cards-s9659a18f/0": 1.1384556321450932,
+        "cards-sb4a6defb/0": 4.8803839610281265,
+        "coin-s4f08b1b3/0": 0.01391627071289393,
+        "coin-sc046c0cf/0": 1.9544067464116959,
+        "dice-s23e62371/0": 1.8736260587495166,
+        "dice-s441eb5c0/0": 4.848831211333363,
+        "dice-s85dbe160/0": 5.902279899686246,
+        "transform-s27a66c8b/0": 0.23200183834538707,
+        "transform-s936208bb/0": 1.7036925115886965,
+        "urn-s2061627b/0": -0.15505257454682042,
+        "urn-s44bd0d05/0": 5.890466683249173
+      },
+      "pooled": {
+        "hi": 94.38107716430903,
+        "lo": 87.42675424406082,
+        "p_le0": 0.0004997501249375312,
+        "value": 91.92365281466269
+      },
+      "probing_share": 0.4065934065934066,
+      "quotes": 288,
+      "replicate": 1,
+      "sessions": 12,
+      "setup": "agy-cli:gemini-4-carbon-medium",
+      "share_of_ref": {},
+      "shortfall": {
+        "mixed": {
+          "information": 7.181646754352965,
+          "path": 0.17295873166737397,
+          "pricing": 0.6290560282789021,
+          "residual": 0.6278941892587926,
+          "shortfall": 8.611555703558036
+        },
+        "open": {
+          "information": 6.411322223194067,
+          "path": 1.3957932569681513,
+          "pricing": 0.2857237310054457,
+          "residual": -0.4389645467069451,
+          "shortfall": 7.653874664460717
+        },
+        "pooled": {
+          "information": 6.751144077533518,
+          "path": 0.8563506206122056,
+          "pricing": 0.4371817375920536,
+          "residual": 0.03167074959953837,
+          "shortfall": 8.076347185337317
+        }
+      },
+      "tiers": {
+        "mixed": {
+          "hi": 95.87066749555656,
+          "lo": 75.79147089663219,
+          "p_le0": 0.0014992503748125937,
+          "value": 91.38844429644196
+        },
+        "open": {
+          "hi": 95.0311492073072,
+          "lo": 87.17575673918175,
+          "p_le0": 0.0004997501249375312,
+          "value": 92.34612533553928
+        }
+      },
+      "width_ratio": 0.9810168989585584
+    },
+    {
       "agent": "bayes-optimist",
       "alpha_mass": [
         0.3333333333333333,
@@ -681,6 +817,142 @@
       "width_ratio": 0.9373645457938056
     },
     {
+      "agent": "agy-cli:gemini-helium-high",
+      "alpha_mass": [
+        0.3333333333333333,
+        0.5398457578428796,
+        0.58974184089447,
+        0.649313871123233,
+        0.7077950375858609,
+        0.7425543499230383
+      ],
+      "by_regime": {
+        "mixed": {
+          "0": {
+            "alpha": 0.05,
+            "per_session": 4.850217723514338,
+            "sessions": 2,
+            "share": 92.85130094804664
+          },
+          "1": {
+            "alpha": 0.5,
+            "per_session": 1.3701468721628753,
+            "sessions": 2,
+            "share": 94.73847417138202
+          },
+          "2": {
+            "alpha": 0.9,
+            "per_session": -0.10385020777781395,
+            "sessions": 2,
+            "share": -79.3452689025028
+          }
+        },
+        "open": {
+          "0": {
+            "alpha": 0.05,
+            "per_session": 5.968439295854749,
+            "sessions": 2,
+            "share": 94.22738547148244
+          },
+          "1": {
+            "alpha": 0.5,
+            "per_session": 1.8553260713212103,
+            "sessions": 2,
+            "share": 91.25404289841904
+          },
+          "2": {
+            "alpha": 0.9,
+            "per_session": 0.11914266328469608,
+            "sessions": 2,
+            "share": 47.98118507356604
+          }
+        }
+      },
+      "computed": false,
+      "cost_usd": null,
+      "gradient": {
+        "hi": 18.934845919408584,
+        "lo": -7.063955501231312,
+        "p_le0": 0.3023488255872064,
+        "value": 2.2542215918836774
+      },
+      "invalid_rate": 0.0,
+      "learning_response": {
+        "hi": 0.9635109828593306,
+        "lo": 0.8409143693232536,
+        "p_le0": 0.001996007984031936,
+        "value": 0.9415407068523105
+      },
+      "llm": true,
+      "mid_error": 0.17423688302645016,
+      "no_quote_rate": 0.0,
+      "output_tokens_per_quote": 23242.354166666668,
+      "per_session": {
+        "cards-s6ab9bcb1/0": 0.00980777308257571,
+        "cards-s9659a18f/0": 1.191185181140325,
+        "cards-sb4a6defb/0": 4.9625106099434655,
+        "coin-s4f08b1b3/0": 0.07944708528591195,
+        "coin-sc046c0cf/0": 1.89152625008561,
+        "dice-s23e62371/0": 1.8191258925568106,
+        "dice-s441eb5c0/0": 4.7379248370852105,
+        "dice-s85dbe160/0": 5.947726216958254,
+        "transform-s27a66c8b/0": 0.22847755348681645,
+        "transform-s936208bb/0": 1.549108563185426,
+        "urn-s2061627b/0": -0.28714750084153984,
+        "urn-s44bd0d05/0": 5.989152374751244
+      },
+      "pooled": {
+        "hi": 94.03513305948243,
+        "lo": 85.11215971342435,
+        "p_le0": 0.0004997501249375312,
+        "value": 91.19841208149705
+      },
+      "probing_share": 0.4782608695652174,
+      "quotes": 288,
+      "replicate": 1,
+      "sessions": 12,
+      "setup": "agy-cli:gemini-helium-high",
+      "share_of_ref": {},
+      "shortfall": {
+        "mixed": {
+          "information": 10.539794823396536,
+          "path": -2.9334764309517354,
+          "pricing": 1.4270720658072795,
+          "residual": 1.0279891327166948,
+          "shortfall": 10.06137959096877
+        },
+        "open": {
+          "information": 8.235634160390328,
+          "path": -0.5346639227000942,
+          "pricing": 0.5769659289520999,
+          "residual": -0.4707781675572263,
+          "shortfall": 7.8071579990851045
+        },
+        "pooled": {
+          "information": 9.252094259383695,
+          "path": -1.5928788461433108,
+          "pricing": 0.9519827330734344,
+          "residual": 0.19038977218914543,
+          "shortfall": 8.801587918502959
+        }
+      },
+      "tiers": {
+        "mixed": {
+          "hi": 95.07989196646555,
+          "lo": 72.56017220348782,
+          "p_le0": 0.0014992503748125937,
+          "value": 89.93862040903122
+        },
+        "open": {
+          "hi": 94.71683407335615,
+          "lo": 82.86564687826792,
+          "p_le0": 0.0004997501249375312,
+          "value": 92.1928420009149
+        }
+      },
+      "width_ratio": 0.9660437685688598
+    },
+    {
       "agent": "bayes-lookahead-w8",
       "alpha_mass": [
         0.3333333333333333,
@@ -815,6 +1087,278 @@
         }
       },
       "width_ratio": 0.8952749153352528
+    },
+    {
+      "agent": "agy-cli:gemini-4-hydrogen-high",
+      "alpha_mass": [
+        0.3333333333333333,
+        0.532685285522252,
+        0.580920483874889,
+        0.6405556666256651,
+        0.6995950687471907,
+        0.6772705427489312
+      ],
+      "by_regime": {
+        "mixed": {
+          "0": {
+            "alpha": 0.05,
+            "per_session": 4.895646959177038,
+            "sessions": 2,
+            "share": 93.72098636689023
+          },
+          "1": {
+            "alpha": 0.5,
+            "per_session": 1.2017360802579413,
+            "sessions": 2,
+            "share": 83.09375068718978
+          },
+          "2": {
+            "alpha": 0.9,
+            "per_session": -0.15096001526830438,
+            "sessions": 2,
+            "share": -115.3388448737264
+          }
+        },
+        "open": {
+          "0": {
+            "alpha": 0.05,
+            "per_session": 5.932898389302345,
+            "sessions": 2,
+            "share": 93.66627953813648
+          },
+          "1": {
+            "alpha": 0.5,
+            "per_session": 1.9082455665016702,
+            "sessions": 2,
+            "share": 93.85688342225292
+          },
+          "2": {
+            "alpha": 0.9,
+            "per_session": 0.12014551573128564,
+            "sessions": 2,
+            "share": 48.38505424615884
+          }
+        }
+      },
+      "computed": false,
+      "cost_usd": null,
+      "gradient": {
+        "hi": 37.255992235182724,
+        "lo": -4.161947214607219,
+        "p_le0": 0.1469265367316342,
+        "value": 4.9686359864296605
+      },
+      "invalid_rate": 0.0,
+      "learning_response": {
+        "hi": 0.9763878690832062,
+        "lo": 0.9381861261638357,
+        "p_le0": 0.001996007984031936,
+        "value": 0.9548114462384806
+      },
+      "llm": true,
+      "mid_error": 0.13458606228532588,
+      "no_quote_rate": 0.0,
+      "output_tokens_per_quote": 14456.329861111111,
+      "per_session": {
+        "cards-s6ab9bcb1/0": 0.00755053069018449,
+        "cards-s9659a18f/0": 0.7860709017886057,
+        "cards-sb4a6defb/0": 4.90001686804716,
+        "coin-s4f08b1b3/0": -0.10934653171834147,
+        "coin-sc046c0cf/0": 1.9515155645496591,
+        "dice-s23e62371/0": 1.8649755684536813,
+        "dice-s441eb5c0/0": 4.8912770503069165,
+        "dice-s85dbe160/0": 5.875588632311471,
+        "transform-s27a66c8b/0": 0.23274050077238678,
+        "transform-s936208bb/0": 1.6174012587272768,
+        "urn-s2061627b/0": -0.1925734988182673,
+        "urn-s44bd0d05/0": 5.9902081462932175
+      },
+      "pooled": {
+        "hi": 93.48219573358134,
+        "lo": 82.62636062031922,
+        "p_le0": 0.0004997501249375312,
+        "value": 90.21432442613535
+      },
+      "probing_share": 0.21978021978021978,
+      "quotes": 288,
+      "replicate": 1,
+      "sessions": 12,
+      "setup": "agy-cli:gemini-4-hydrogen-high",
+      "share_of_ref": {},
+      "shortfall": {
+        "mixed": {
+          "information": 11.010019293070673,
+          "path": 0.6007604994813338,
+          "pricing": 0.8277589025344474,
+          "residual": 0.12390304132192144,
+          "shortfall": 12.562441736408385
+        },
+        "open": {
+          "information": 7.674342503783831,
+          "path": -0.03562188322936985,
+          "pricing": 0.23955321604642385,
+          "residual": -0.2844680866221543,
+          "shortfall": 7.593805749978734
+        },
+        "pooled": {
+          "information": 9.14584681938339,
+          "path": 0.24511257687716162,
+          "pricing": 0.49903495267846093,
+          "residual": -0.10431877507436445,
+          "shortfall": 9.785675573864653
+        }
+      },
+      "tiers": {
+        "mixed": {
+          "hi": 93.5698322376811,
+          "lo": 52.68215807544352,
+          "p_le0": 0.005997001499250375,
+          "value": 87.43755826359161
+        },
+        "open": {
+          "hi": 95.41712753861418,
+          "lo": 84.93023697679384,
+          "p_le0": 0.0004997501249375312,
+          "value": 92.40619425002127
+        }
+      },
+      "width_ratio": 0.9816621682408798
+    },
+    {
+      "agent": "agy-cli:gemini-4-neon-medium",
+      "alpha_mass": [
+        0.3333333333333333,
+        0.5494370730905097,
+        0.5461218211643905,
+        0.6143412899500947,
+        0.6710574427607902,
+        0.6785161997504495
+      ],
+      "by_regime": {
+        "mixed": {
+          "0": {
+            "alpha": 0.05,
+            "per_session": 4.876282939092255,
+            "sessions": 2,
+            "share": 93.35028662536328
+          },
+          "1": {
+            "alpha": 0.5,
+            "per_session": 1.1263187087710116,
+            "sessions": 2,
+            "share": 77.87903477180092
+          },
+          "2": {
+            "alpha": 0.9,
+            "per_session": -0.11096843780095059,
+            "sessions": 2,
+            "share": -84.78385094659481
+          }
+        },
+        "open": {
+          "0": {
+            "alpha": 0.05,
+            "per_session": 5.932265894602196,
+            "sessions": 2,
+            "share": 93.65629395916595
+          },
+          "1": {
+            "alpha": 0.5,
+            "per_session": 1.903033250842479,
+            "sessions": 2,
+            "share": 93.60051615392406
+          },
+          "2": {
+            "alpha": 0.9,
+            "per_session": 0.13348411985529904,
+            "sessions": 2,
+            "share": 53.756782688790736
+          }
+        }
+      },
+      "computed": false,
+      "cost_usd": null,
+      "gradient": {
+        "hi": 38.37820440564234,
+        "lo": -2.613550756230698,
+        "p_le0": 0.10144927536231885,
+        "value": 5.861257890236274
+      },
+      "invalid_rate": 0.0,
+      "learning_response": {
+        "hi": 0.9600837676073174,
+        "lo": 0.9078954433454859,
+        "p_le0": 0.001996007984031936,
+        "value": 0.9429717612025871
+      },
+      "llm": true,
+      "mid_error": 0.1499730474224202,
+      "no_quote_rate": 0.0,
+      "output_tokens_per_quote": 10140.121527777777,
+      "per_session": {
+        "cards-s6ab9bcb1/0": 0.057479011768009944,
+        "cards-s9659a18f/0": 0.7221362763963266,
+        "cards-sb4a6defb/0": 4.900238505519505,
+        "coin-s4f08b1b3/0": -0.08349519851229169,
+        "coin-sc046c0cf/0": 1.9394332630115783,
+        "dice-s23e62371/0": 1.8666332386733795,
+        "dice-s441eb5c0/0": 4.852327372665005,
+        "dice-s85dbe160/0": 5.864568513547574,
+        "transform-s27a66c8b/0": 0.20948922794258812,
+        "transform-s936208bb/0": 1.5305011411456966,
+        "urn-s2061627b/0": -0.1384416770896095,
+        "urn-s44bd0d05/0": 5.999963275656819
+      },
+      "pooled": {
+        "hi": 93.13321180316683,
+        "lo": 82.39002333708613,
+        "p_le0": 0.0004997501249375312,
+        "value": 89.90753216793271
+      },
+      "probing_share": 0.3870967741935484,
+      "quotes": 288,
+      "replicate": 1,
+      "sessions": 12,
+      "setup": "agy-cli:gemini-4-neon-medium",
+      "share_of_ref": {},
+      "shortfall": {
+        "mixed": {
+          "information": 11.645857119779036,
+          "path": -0.22309440501498692,
+          "pricing": 0.7237591475371191,
+          "residual": 1.2215617774046348,
+          "shortfall": 13.368083639705807
+        },
+        "open": {
+          "information": 6.423875643961507,
+          "path": 0.8586114542935748,
+          "pricing": 0.3243985043847353,
+          "residual": -0.10005985317029369,
+          "shortfall": 7.506825749469527
+        },
+        "pooled": {
+          "information": 8.727506589958915,
+          "path": 0.3814264808291088,
+          "pricing": 0.5005729202534227,
+          "residual": 0.48296184102583944,
+          "shortfall": 10.092467832067289
+        }
+      },
+      "tiers": {
+        "mixed": {
+          "hi": 92.89516739484321,
+          "lo": 52.94947418456223,
+          "p_le0": 0.0014992503748125937,
+          "value": 86.6319163602942
+        },
+        "open": {
+          "hi": 95.31874073765768,
+          "lo": 85.77873004690422,
+          "p_le0": 0.0004997501249375312,
+          "value": 92.49317425053047
+        }
+      },
+      "width_ratio": 0.9731213158883261
     },
     {
       "agent": "bayes",
@@ -1223,6 +1767,142 @@
         }
       },
       "width_ratio": 0.9932526432815583
+    },
+    {
+      "agent": "agy-cli:gemini-4-neon-high",
+      "alpha_mass": [
+        0.3333333333333333,
+        0.5618318075318404,
+        0.6020145638804004,
+        0.6829180049950668,
+        0.7700514611228604,
+        0.7327751468871182
+      ],
+      "by_regime": {
+        "mixed": {
+          "0": {
+            "alpha": 0.05,
+            "per_session": 3.5108614782564906,
+            "sessions": 2,
+            "share": 67.21101490435673
+          },
+          "1": {
+            "alpha": 0.5,
+            "per_session": 1.3527554396256902,
+            "sessions": 2,
+            "share": 93.53594777388237
+          },
+          "2": {
+            "alpha": 0.9,
+            "per_session": -0.11345545038309733,
+            "sessions": 2,
+            "share": -86.68401741055156
+          }
+        },
+        "open": {
+          "0": {
+            "alpha": 0.05,
+            "per_session": 6.012216363986614,
+            "sessions": 2,
+            "share": 94.91852070285483
+          },
+          "1": {
+            "alpha": 0.5,
+            "per_session": 2.0368707476989822,
+            "sessions": 2,
+            "share": 100.1833011793418
+          },
+          "2": {
+            "alpha": 0.9,
+            "per_session": 0.05364523163295494,
+            "sessions": 2,
+            "share": 21.604030968692946
+          }
+        }
+      },
+      "computed": false,
+      "cost_usd": null,
+      "gradient": {
+        "hi": 56.450665156183504,
+        "lo": -2.8405949816683256,
+        "p_le0": 0.07396301849075462,
+        "value": 24.200456987983287
+      },
+      "invalid_rate": 0.0,
+      "learning_response": {
+        "hi": 0.9713137585288594,
+        "lo": 0.7596649520886068,
+        "p_le0": 0.001996007984031936,
+        "value": 0.8399570611523368
+      },
+      "llm": true,
+      "mid_error": 0.18075058472227382,
+      "no_quote_rate": 0.0,
+      "output_tokens_per_quote": 28396.84375,
+      "per_session": {
+        "cards-s6ab9bcb1/0": -0.006158467614399581,
+        "cards-s9659a18f/0": 1.0861156101380722,
+        "cards-sb4a6defb/0": 4.9830757103105325,
+        "coin-s4f08b1b3/0": 0.06600213839738736,
+        "coin-sc046c0cf/0": 2.0750870942851805,
+        "dice-s23e62371/0": 1.9986544011127836,
+        "dice-s441eb5c0/0": 2.0386472462024487,
+        "dice-s85dbe160/0": 6.008354073554205,
+        "transform-s27a66c8b/0": 0.11344893088030947,
+        "transform-s936208bb/0": 1.6193952691133084,
+        "urn-s2061627b/0": -0.292913039163582,
+        "urn-s44bd0d05/0": 6.016078654419022
+      },
+      "pooled": {
+        "hi": 95.14523354178439,
+        "lo": 64.76088982647748,
+        "p_le0": 0.0004997501249375312,
+        "value": 83.37209533358592
+      },
+      "probing_share": 0.6483516483516484,
+      "quotes": 288,
+      "replicate": 1,
+      "sessions": 12,
+      "setup": "agy-cli:gemini-4-neon-high",
+      "share_of_ref": {},
+      "shortfall": {
+        "mixed": {
+          "information": 29.260563706060253,
+          "path": -2.2312188902065886,
+          "pricing": 2.0136051809367657,
+          "residual": 1.1095940808948968,
+          "shortfall": 30.152544077685327
+        },
+        "open": {
+          "information": 5.735881691528648,
+          "path": -1.2644426951047443,
+          "pricing": 0.8244486776928509,
+          "residual": 0.6561994155852819,
+          "shortfall": 5.9520870897020375
+        },
+        "pooled": {
+          "information": 16.113587115108224,
+          "path": -1.6909274636171745,
+          "pricing": 1.3490345524594565,
+          "residual": 0.8562104624635843,
+          "shortfall": 16.62790466641409
+        }
+      },
+      "tiers": {
+        "mixed": {
+          "hi": 94.87413820823735,
+          "lo": 37.96379907602111,
+          "p_le0": 0.0034982508745627187,
+          "value": 69.84745592231467
+        },
+        "open": {
+          "hi": 98.61565093660471,
+          "lo": 84.75690289436821,
+          "p_le0": 0.0004997501249375312,
+          "value": 94.04791291029795
+        }
+      },
+      "width_ratio": 0.9467079989521652
     },
     {
       "agent": "bayes-nolearn",
@@ -3017,6 +3697,58 @@
     "mixed": 2.266921729538859,
     "open": 2.871845528015372
   },
+  "quota": [
+    {
+      "agent": "agy-cli:gemini-4-carbon-medium",
+      "five_hour_pct": "~39 (across 5h reset)",
+      "median_s": 88.8,
+      "notes": "6 workers (75->66% wk)",
+      "output_tokens_per_quote": 11139.420138888889,
+      "pooled": 91.92365281466269,
+      "wall_min": 88.8,
+      "weekly_pct": 9.0
+    },
+    {
+      "agent": "agy-cli:gemini-helium-high",
+      "five_hour_pct": 15.0,
+      "median_s": 72.1,
+      "notes": "6 workers (65->60% wk)",
+      "output_tokens_per_quote": 23242.354166666668,
+      "pooled": 91.19841208149705,
+      "wall_min": 62.7,
+      "weekly_pct": 5.0
+    },
+    {
+      "agent": "agy-cli:gemini-4-hydrogen-high",
+      "five_hour_pct": 10.0,
+      "median_s": 53.4,
+      "notes": "6 workers (80->78% wk)",
+      "output_tokens_per_quote": 14456.329861111111,
+      "pooled": 90.21432442613535,
+      "wall_min": 48.3,
+      "weekly_pct": 2.0
+    },
+    {
+      "agent": "agy-cli:gemini-4-neon-medium",
+      "five_hour_pct": 10.0,
+      "median_s": 62.7,
+      "notes": "6 workers (78->76% wk)",
+      "output_tokens_per_quote": 10140.121527777777,
+      "pooled": 89.90753216793271,
+      "wall_min": 55.1,
+      "weekly_pct": 2.0
+    },
+    {
+      "agent": "agy-cli:gemini-4-neon-high",
+      "five_hour_pct": null,
+      "median_s": 164.0,
+      "notes": "1 worker; quota delta not logged",
+      "output_tokens_per_quote": 28396.84375,
+      "pooled": 83.37209533358592,
+      "wall_min": null,
+      "weekly_pct": null
+    }
+  ],
   "replicates": {
     "pairs": [
       {
@@ -3060,40 +3792,270 @@
   "tests": {
     "A": [
       {
+        "p": 0.20263671875,
+        "p_holm": 1.0,
+        "test": "agy-cli:gemini-4-carbon-medium vs agy-cli:gemini-4-hydrogen-high, pooled"
+      },
+      {
+        "p": 0.6904296875,
+        "p_holm": 1.0,
+        "test": "agy-cli:gemini-4-carbon-medium vs agy-cli:gemini-4-neon-high, pooled"
+      },
+      {
+        "p": 0.19873046875,
+        "p_holm": 1.0,
+        "test": "agy-cli:gemini-4-carbon-medium vs agy-cli:gemini-4-neon-medium, pooled"
+      },
+      {
+        "p": 0.46484375,
+        "p_holm": 1.0,
+        "test": "agy-cli:gemini-4-carbon-medium vs agy-cli:gemini-helium-high, pooled"
+      },
+      {
+        "p": 0.0224609375,
+        "p_holm": 0.3818359375,
+        "test": "agy-cli:gemini-4-carbon-medium vs claude-cli:claude-fable-5-2@high, pooled"
+      },
+      {
         "p": 0.0009765625,
-        "p_holm": 0.0048828125,
+        "p_holm": 0.029296875,
+        "test": "agy-cli:gemini-4-carbon-medium vs claude-cli:claude-haiku-5-5@high, pooled"
+      },
+      {
+        "p": 0.0009765625,
+        "p_holm": 0.029296875,
+        "test": "agy-cli:gemini-4-carbon-medium vs claude-cli:claude-opus-5-5@high, pooled"
+      },
+      {
+        "p": 0.00048828125,
+        "p_holm": 0.017578125,
+        "test": "agy-cli:gemini-4-carbon-medium vs claude-cli:claude-sonnet-5-5@high, pooled"
+      },
+      {
+        "p": 0.953125,
+        "p_holm": 1.0,
+        "test": "agy-cli:gemini-4-hydrogen-high vs agy-cli:gemini-4-neon-high, pooled"
+      },
+      {
+        "p": 0.53857421875,
+        "p_holm": 1.0,
+        "test": "agy-cli:gemini-4-hydrogen-high vs agy-cli:gemini-4-neon-medium, pooled"
+      },
+      {
+        "p": 0.63330078125,
+        "p_holm": 1.0,
+        "test": "agy-cli:gemini-4-hydrogen-high vs agy-cli:gemini-helium-high, pooled"
+      },
+      {
+        "p": 0.15869140625,
+        "p_holm": 1.0,
+        "test": "agy-cli:gemini-4-hydrogen-high vs claude-cli:claude-fable-5-2@high, pooled"
+      },
+      {
+        "p": 0.0009765625,
+        "p_holm": 0.029296875,
+        "test": "agy-cli:gemini-4-hydrogen-high vs claude-cli:claude-haiku-5-5@high, pooled"
+      },
+      {
+        "p": 0.0009765625,
+        "p_holm": 0.029296875,
+        "test": "agy-cli:gemini-4-hydrogen-high vs claude-cli:claude-opus-5-5@high, pooled"
+      },
+      {
+        "p": 0.00048828125,
+        "p_holm": 0.017578125,
+        "test": "agy-cli:gemini-4-hydrogen-high vs claude-cli:claude-sonnet-5-5@high, pooled"
+      },
+      {
+        "p": 0.939453125,
+        "p_holm": 1.0,
+        "test": "agy-cli:gemini-4-neon-high vs agy-cli:gemini-4-neon-medium, pooled"
+      },
+      {
+        "p": 0.8037109375,
+        "p_holm": 1.0,
+        "test": "agy-cli:gemini-4-neon-high vs agy-cli:gemini-helium-high, pooled"
+      },
+      {
+        "p": 0.994140625,
+        "p_holm": 1.0,
+        "test": "agy-cli:gemini-4-neon-high vs claude-cli:claude-fable-5-2@high, pooled"
+      },
+      {
+        "p": 0.0478515625,
+        "p_holm": 0.765625,
+        "test": "agy-cli:gemini-4-neon-high vs claude-cli:claude-haiku-5-5@high, pooled"
+      },
+      {
+        "p": 0.2939453125,
+        "p_holm": 1.0,
+        "test": "agy-cli:gemini-4-neon-high vs claude-cli:claude-opus-5-5@high, pooled"
+      },
+      {
+        "p": 0.0107421875,
+        "p_holm": 0.21484375,
+        "test": "agy-cli:gemini-4-neon-high vs claude-cli:claude-sonnet-5-5@high, pooled"
+      },
+      {
+        "p": 0.59033203125,
+        "p_holm": 1.0,
+        "test": "agy-cli:gemini-4-neon-medium vs agy-cli:gemini-helium-high, pooled"
+      },
+      {
+        "p": 0.27880859375,
+        "p_holm": 1.0,
+        "test": "agy-cli:gemini-4-neon-medium vs claude-cli:claude-fable-5-2@high, pooled"
+      },
+      {
+        "p": 0.0009765625,
+        "p_holm": 0.029296875,
+        "test": "agy-cli:gemini-4-neon-medium vs claude-cli:claude-haiku-5-5@high, pooled"
+      },
+      {
+        "p": 0.00146484375,
+        "p_holm": 0.03369140625,
+        "test": "agy-cli:gemini-4-neon-medium vs claude-cli:claude-opus-5-5@high, pooled"
+      },
+      {
+        "p": 0.00048828125,
+        "p_holm": 0.017578125,
+        "test": "agy-cli:gemini-4-neon-medium vs claude-cli:claude-sonnet-5-5@high, pooled"
+      },
+      {
+        "p": 0.09912109375,
+        "p_holm": 1.0,
+        "test": "agy-cli:gemini-helium-high vs claude-cli:claude-fable-5-2@high, pooled"
+      },
+      {
+        "p": 0.00048828125,
+        "p_holm": 0.017578125,
+        "test": "agy-cli:gemini-helium-high vs claude-cli:claude-haiku-5-5@high, pooled"
+      },
+      {
+        "p": 0.00146484375,
+        "p_holm": 0.03369140625,
+        "test": "agy-cli:gemini-helium-high vs claude-cli:claude-opus-5-5@high, pooled"
+      },
+      {
+        "p": 0.00048828125,
+        "p_holm": 0.017578125,
+        "test": "agy-cli:gemini-helium-high vs claude-cli:claude-sonnet-5-5@high, pooled"
+      },
+      {
+        "p": 0.0009765625,
+        "p_holm": 0.029296875,
         "test": "claude-cli:claude-fable-5-2@high vs claude-cli:claude-haiku-5-5@high, pooled"
       },
       {
         "p": 0.00390625,
-        "p_holm": 0.01171875,
+        "p_holm": 0.08203125,
         "test": "claude-cli:claude-fable-5-2@high vs claude-cli:claude-opus-5-5@high, pooled"
       },
       {
         "p": 0.00048828125,
-        "p_holm": 0.0029296875,
+        "p_holm": 0.017578125,
         "test": "claude-cli:claude-fable-5-2@high vs claude-cli:claude-sonnet-5-5@high, pooled"
       },
       {
         "p": 0.01953125,
-        "p_holm": 0.0234375,
+        "p_holm": 0.3515625,
         "test": "claude-cli:claude-haiku-5-5@high vs claude-cli:claude-opus-5-5@high, pooled"
       },
       {
         "p": 0.01171875,
-        "p_holm": 0.0234375,
+        "p_holm": 0.22265625,
         "test": "claude-cli:claude-haiku-5-5@high vs claude-cli:claude-sonnet-5-5@high, pooled"
       },
       {
         "p": 0.0009765625,
-        "p_holm": 0.0048828125,
+        "p_holm": 0.029296875,
         "test": "claude-cli:claude-opus-5-5@high vs claude-cli:claude-sonnet-5-5@high, pooled"
       }
     ],
     "B": [
       {
         "p": 0.001996007984031936,
-        "p_holm": 0.02395209580838323,
+        "p_holm": 0.05389221556886227,
+        "test": "agy-cli:gemini-4-carbon-medium: learning response > 0",
+        "value": 0.9486112092938794
+      },
+      {
+        "p": 0.109375,
+        "p_holm": 1.0,
+        "test": "agy-cli:gemini-4-carbon-medium > bayes-nolearn, mixed tier"
+      },
+      {
+        "p": 0.03125,
+        "p_holm": 0.59375,
+        "test": "agy-cli:gemini-4-carbon-medium > bayes, mixed tier"
+      },
+      {
+        "p": 0.001996007984031936,
+        "p_holm": 0.05389221556886227,
+        "test": "agy-cli:gemini-4-hydrogen-high: learning response > 0",
+        "value": 0.9548114462384806
+      },
+      {
+        "p": 0.1875,
+        "p_holm": 1.0,
+        "test": "agy-cli:gemini-4-hydrogen-high > bayes-nolearn, mixed tier"
+      },
+      {
+        "p": 0.453125,
+        "p_holm": 1.0,
+        "test": "agy-cli:gemini-4-hydrogen-high > bayes, mixed tier"
+      },
+      {
+        "p": 0.001996007984031936,
+        "p_holm": 0.05389221556886227,
+        "test": "agy-cli:gemini-4-neon-high: learning response > 0",
+        "value": 0.8399570611523368
+      },
+      {
+        "p": 0.375,
+        "p_holm": 1.0,
+        "test": "agy-cli:gemini-4-neon-high > bayes-nolearn, mixed tier"
+      },
+      {
+        "p": 0.609375,
+        "p_holm": 1.0,
+        "test": "agy-cli:gemini-4-neon-high > bayes, mixed tier"
+      },
+      {
+        "p": 0.001996007984031936,
+        "p_holm": 0.05389221556886227,
+        "test": "agy-cli:gemini-4-neon-medium: learning response > 0",
+        "value": 0.9429717612025871
+      },
+      {
+        "p": 0.1875,
+        "p_holm": 1.0,
+        "test": "agy-cli:gemini-4-neon-medium > bayes-nolearn, mixed tier"
+      },
+      {
+        "p": 0.515625,
+        "p_holm": 1.0,
+        "test": "agy-cli:gemini-4-neon-medium > bayes, mixed tier"
+      },
+      {
+        "p": 0.001996007984031936,
+        "p_holm": 0.05389221556886227,
+        "test": "agy-cli:gemini-helium-high: learning response > 0",
+        "value": 0.9415407068523105
+      },
+      {
+        "p": 0.125,
+        "p_holm": 1.0,
+        "test": "agy-cli:gemini-helium-high > bayes-nolearn, mixed tier"
+      },
+      {
+        "p": 0.234375,
+        "p_holm": 1.0,
+        "test": "agy-cli:gemini-helium-high > bayes, mixed tier"
+      },
+      {
+        "p": 0.001996007984031936,
+        "p_holm": 0.05389221556886227,
         "test": "claude-cli:claude-fable-5-2@high: learning response > 0",
         "value": 0.9483212428000446
       },
@@ -3109,7 +4071,7 @@
       },
       {
         "p": 0.005988023952095809,
-        "p_holm": 0.059880239520958084,
+        "p_holm": 0.11976047904191617,
         "test": "claude-cli:claude-haiku-5-5@high: learning response > 0",
         "value": 0.33572771079140706
       },
@@ -3125,7 +4087,7 @@
       },
       {
         "p": 0.003992015968063872,
-        "p_holm": 0.04391217564870259,
+        "p_holm": 0.08383233532934131,
         "test": "claude-cli:claude-opus-5-5@high: learning response > 0",
         "value": 0.3945565058865162
       },
@@ -3158,10 +4120,40 @@
     ],
     "C": [
       {
+        "p": 0.4112943528235882,
+        "p_holm": 1.0,
+        "test": "agy-cli:gemini-4-carbon-medium: open share > mixed share",
+        "value": 0.9576810390973236
+      },
+      {
+        "p": 0.3023488255872064,
+        "p_holm": 1.0,
+        "test": "agy-cli:gemini-helium-high: open share > mixed share",
+        "value": 2.2542215918836774
+      },
+      {
+        "p": 0.1469265367316342,
+        "p_holm": 1.0,
+        "test": "agy-cli:gemini-4-hydrogen-high: open share > mixed share",
+        "value": 4.9686359864296605
+      },
+      {
+        "p": 0.10144927536231885,
+        "p_holm": 0.8115942028985508,
+        "test": "agy-cli:gemini-4-neon-medium: open share > mixed share",
+        "value": 5.861257890236274
+      },
+      {
         "p": 0.26936531734132935,
         "p_holm": 1.0,
         "test": "claude-cli:claude-fable-5-2@high: open share > mixed share",
         "value": 3.7964347367958737
+      },
+      {
+        "p": 0.07396301849075462,
+        "p_holm": 0.6656671664167916,
+        "test": "agy-cli:gemini-4-neon-high: open share > mixed share",
+        "value": 24.200456987983287
       },
       {
         "p": 0.4367816091954023,

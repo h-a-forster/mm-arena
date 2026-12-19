@@ -1,0 +1,23 @@
+{
+  "agy-cli:gemini-4-neon-medium": {
+    "weekly_pct": 8.0,
+    "five_hour_pct": "~31 (across 5h reset)",
+    "median_s": 62.7,
+    "wall_min": 200.6,
+    "notes": "6 workers (57->49% wk)"
+  },
+  "agy-cli:gemini-4-carbon-medium": {
+    "weekly_pct": 36.0,
+    "five_hour_pct": "~143 (across 5h resets)",
+    "median_s": 92.2,
+    "wall_min": 327.0,
+    "notes": "6 workers, resumed across pauses (49->13% wk)"
+  },
+  "agy-cli:gemini-4-hydrogen-high": {
+    "weekly_pct": 3.0,
+    "five_hour_pct": "~24 (across 5h reset)",
+    "median_s": 53.3,
+    "wall_min": 173.3,
+    "notes": "6 workers (60->57% wk)"
+  }
+}

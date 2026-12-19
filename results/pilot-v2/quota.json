@@ -1,0 +1,37 @@
+{
+  "agy-cli:gemini-4-carbon-medium": {
+    "weekly_pct": 9.0,
+    "five_hour_pct": "~39 (across 5h reset)",
+    "median_s": 88.8,
+    "wall_min": 88.8,
+    "notes": "6 workers (75->66% wk)"
+  },
+  "agy-cli:gemini-helium-high": {
+    "weekly_pct": 5.0,
+    "five_hour_pct": 15.0,
+    "median_s": 72.1,
+    "wall_min": 62.7,
+    "notes": "6 workers (65->60% wk)"
+  },
+  "agy-cli:gemini-4-hydrogen-high": {
+    "weekly_pct": 2.0,
+    "five_hour_pct": 10.0,
+    "median_s": 53.4,
+    "wall_min": 48.3,
+    "notes": "6 workers (80->78% wk)"
+  },
+  "agy-cli:gemini-4-neon-medium": {
+    "weekly_pct": 2.0,
+    "five_hour_pct": 10.0,
+    "median_s": 62.7,
+    "wall_min": 55.1,
+    "notes": "6 workers (78->76% wk)"
+  },
+  "agy-cli:gemini-4-neon-high": {
+    "weekly_pct": null,
+    "five_hour_pct": null,
+    "median_s": 164.0,
+    "wall_min": null,
+    "notes": "1 worker; quota delta not logged"
+  }
+}

@@ -4,13 +4,60 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg)](pyproject.toml)
 
-A benchmark of Bayesian reasoning for LLM agents in market-making games with a fully disclosed
-trader model, scored exactly against a myopic Bayes quoter.
+**mm-arena** tests how well AI models make decisions under uncertainty when someone on the other
+side of a deal might know more than they do. Think of pricing a mystery box of dice or cards:
+you offer a price to buy and a higher price to sell, and after each trade or clue you have to
+update your estimate of what the box is really worth—and how sharp the people trading with you
+are. Because every game here has exact math behind it, we can score each model against a
+mathematically optimal baseline instead of noisy luck.
 
-"Make me a market on the sum of three dice" is a standard trading-interview game. You quote a bid
-and an ask, information arrives, some counterparties know more than you, and you settle at the
-true value. Doing it well takes two skills: updating a belief from reveals *and from who trades
-with you*, and pricing the risk of trading against someone better informed (adverse selection).
+- **Newer frontier reasoning models are nearly optimal on the main hidden-crowd benchmark
+  (`core-v2`):** Gemini 4 Neon @medium (`89.5`) and Gemini 4 Carbon @medium (`88.7`) sit within
+  ~1–2 points of the estimated `~91` theoretical ceiling (beating Fable 5.2 @high at `86.5` and
+  far ahead of Opus 5.5 @high at `64.6`), with `<1` point of single-step pricing error.
+- **Reasoning effort and active learning matter more than raw model size:** On `core-v2`,
+  Gemini 4 Neon @medium edges out the much heavier Carbon @medium (`89.5` vs. `88.7`) at 4.5x
+  lower subscription quota usage, while smaller fast models (`Hydrogen @high`, `83.2`) match
+  flagships on pure math (`open`) yet trail on noisy crowds (`mixed`) by quoting too cautiously
+  early on.
+- **More thinking tokens do not always help:** Pushing reasoning effort from medium to high on
+  `pilot-v2` actually hurt `Neon` (`83.4` vs. `89.9` at 2.8x more tokens), and `Helium @high`
+  used 61% more tokens than `Hydrogen @high` on hard probability arithmetic.
+
+<details>
+<summary>Key terms (plain English)</summary>
+
+- **Market maker:** A dealer who continuously offers both a buying price (**bid**) and a selling
+  price (**ask**), earning the gap (**spread**) when uninformed customers trade.
+- **Informed vs. noise traders:** Informed traders know the hidden true value and only trade when
+  a quote is mispriced; noise traders buy or sell randomly around fair value and provide the
+  market maker's profit.
+- **Adverse selection:** The loss a market maker suffers when better-informed traders pick off
+  stale or overly narrow quotes.
+- **Regime (informed share α):** The hidden fraction of counterparties in a session who are
+  informed (`0.05` mostly noise, `0.5` mixed, or `0.9` mostly informed); higher α requires wider
+  spreads.
+- **Myopic Bayes quoter (`bayes`):** A math baseline that computes exact probabilities from all
+  public clues and picks the quote that maximizes expected profit on the *current* step alone.
+- **Expected P&L / oracle share:** The exact average profit of a model's quotes (removing random
+  settlement luck), reported as a percentage of a reference baseline (`100` = reference, `0` =
+  never quoting, negative = expected loss).
+
+</details>
+
+---
+
+### Technical overview
+
+A benchmark of Bayesian reasoning for LLM agents in market-making games with a fully disclosed
+trader model, scored exactly against a myopic Bayes quoter (`core-v1`) and a known-regime oracle
+(`core-v2`).
+
+"Make me a market on the sum of three dice" is a classic quantitative market-making game. You
+quote a bid and an ask, information arrives, some counterparties know more than you, and you
+settle at the true value. Doing it well takes two skills: updating a belief from reveals *and
+from who trades with you*, and pricing the risk of trading against someone better informed
+(adverse selection).
 
 mm-arena puts an LLM in the market maker's seat. The prompt states the trader model, including
 the informed share α and the noise scale s, and the hidden state is small enough to enumerate,
@@ -596,29 +643,130 @@ One run gives no run-level variance, and runs are the unit here (see
 
 ## Session suites (core-v2)
 
-A second suite family sits beside core-v1. In `core-v2` the market maker plays each game for six
-rounds against the same crowd, and the informed share is hidden: one of 0.05, 0.5 and 0.9 with
-a disclosed prior, to be learned from fills, quiet quotes and settlements. Scores are shares of
-a quoter that is told the informed share, with an estimated ceiling printed beside them.
-Design and scoring: [docs/methodology-v2.md](docs/methodology-v2.md); pre-registration:
-[docs/prereg-core-v2.md](docs/prereg-core-v2.md). core-v1 and its results are unchanged.
+A second suite family sits beside `core-v1`. In `core-v2` (45 sessions: 15 `open` + 30 `mixed`,
+1,080 quotes per run) the market maker plays each game for six rounds against the same crowd,
+and the informed share α is hidden: one of `0.05`, `0.5`, and `0.9` with a disclosed prior, to
+be learned from fills, quiet quotes, and settlements. Scores are shares of a known-regime
+`oracle` (`100` = optimal myopic quoter told the true α), with an estimated theoretical ceiling
+(`ce-1`, about `91`) printed beside them. Design and scoring:
+[docs/methodology-v2.md](docs/methodology-v2.md); pre-registration:
+[docs/prereg-core-v2.md](docs/prereg-core-v2.md). `core-v1` and its results are unchanged.
 
-First results, part of the pre-registered run plan (the rest follows; see the 2026-11-22
-amendment), pooled share of the oracle on `core-v2`:
+![core-v2 Leaderboard](docs/figures/core-v2/leaderboard.png)
 
-| setup | runs | pooled |
-| --- | ---: | --- |
-| Fable 5.2 @high | 2 | 86.5, 86.0 |
-| `bayes` (myopic Bayesian learner) | - | 78.2 |
-| Opus 5.5 @high | 3 | 64.6, 60.5, 68.2 |
-| Haiku 5.5 @high | 1 | 54.8 |
-| Opus 5.5 @low | 1 | 17.0 |
-| Sonnet 5.5 @high | 1 | -1.2 |
+| setup | runs | pooled [95% CI] | open | mixed | learning response | output tokens / quote |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `oracle` (told true α) | - | 100.0 | 100.0 | 100.0 | 0.87 | - |
+| `bayes-lookahead` | - | 90.2 [86.9, 92.9] | 92.3 | 88.8 | 0.85 | - |
+| **Gemini 4 Neon @medium** | 1 | **89.5** [85.9, 92.3] | 94.0 | 86.5 | 0.93 | 10,165 |
+| **Gemini 4 Carbon @medium** | 1 | **88.7** [85.1, 91.5] | 92.2 | 86.4 | 0.96 | 11,407 |
+| **Fable 5.2 @high** | 2 | 86.5, 86.0 | 90.0, 89.6 | 84.1, 83.6 | 0.94 | 3,534 / 3,472 |
+| **Gemini 4 Hydrogen @high** | 1 | **83.2** [75.5, 89.6] | 91.9 | 77.4 | 0.94 | 14,858 |
+| `bayes` (myopic Bayesian learner) | - | 78.2 [70.1, 85.5] | 91.6 | 69.3 | 1.00 | - |
+| `bayes-nolearn` | - | 69.1 [63.1, 75.8] | 81.4 | 61.0 | 0.12 | - |
+| **Opus 5.5 @high** | 3 | 64.6, 60.5, 68.2 | 74.9 | 57.8 | 0.44 | 1,710 |
+| **Haiku 5.5 @high** | 1 | 54.8 [33.1, 67.0] | 58.8 | 52.2 | 0.47 | 11,747 |
+| **Opus 5.5 @low** | 1 | 17.0 [-30.5, 44.2] | 24.4 | 12.2 | 0.08 | 465 |
+| **Sonnet 5.5 @high** | 1 | -1.2 [-64.5, 33.7] | 23.3 | -17.5 | 0.08 | 1,718 |
 
-The ceiling estimate is about 91. Fable 5.2 and Opus 5.5 @high are separated (gap 21.8 pooled
-points, Welch p = 0.010); the confirmatory tests are provisional until the deferred runs are in.
+Every Gemini 4 arm completed 45/45 sessions with `0` invalid quotes (`3,240` quotes). Gemini 4
+Neon @medium, Carbon @medium, and Hydrogen @high all separate cleanly above Opus 5.5 @high,
+Haiku 5.5 @high, Opus 5.5 @low, and Sonnet 5.5 @high (Family A Holm `p <= 0.013`). Both Neon
+@medium and Carbon @medium beat `bayes-nolearn` on `mixed` (Holm `p = 0.028` and `0.026`),
+show positive learning response (Holm `p = 0.044`), and sit statistically tied with each other
+(`p = 0.425`).
+
+![core-v2 Efficiency Pareto frontier](docs/figures/core-v2/pareto.png)
+
+Because subscription-metered CLI runs do not have per-token USD billing, the Pareto chart plots
+score against output tokens/quote and median provider latency, and `REPORT.md` logs measured
+account-quota deltas directly:
+
+| Gemini arm (`core-v2`, 45 sessions) | pooled | tokens / quote | median s / quote | weekly quota Δ | 5h quota Δ |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| `agy-cli:gemini-4-neon-medium` | 89.5 | 10,165 | 62.7 | 8.0% | ~31% (across reset) |
+| `agy-cli:gemini-4-carbon-medium` | 88.7 | 11,407 | 92.2 | 36.0% | ~143% (across resets) |
+| `agy-cli:gemini-4-hydrogen-high` | 83.2 | 14,858 | 53.3 | 3.0% | ~24% (across reset) |
+
 Full report: [results/core-v2/REPORT.md](results/core-v2/REPORT.md); baseline extension:
-`results/tight-v2/`; pilot traces, which enter no test: `results/pilot-v2/`.
+`results/tight-v2/`; 12-session pilot (including `gemini-helium-high` at `91.2` and
+`gemini-4-neon-high` at `83.4`, which enter no `core-v2` test):
+[results/pilot-v2/REPORT.md](results/pilot-v2/REPORT.md).
+
+### Prior Expectations vs. Observed Results (and Diagnostic Hypotheses)
+
+Standard scaling priors predicted monotonic gains with model tier (`carbon > neon > hydrogen`),
+higher reasoning effort (`neon@high > neon@medium`), lower token use from `helium` vs.
+`hydrogen`, and stable rankings from `pilot-v2` to `core-v2`. Trace decompositions reveal four
+empirical inversions—separating what the step-level traces directly prove from what remains a
+testable hypothesis:
+
+1. **Effort inversion on `pilot-v2` (`neon@high` 83.4 vs. `neon@medium` 89.9 at 2.8x tokens):**
+   *Proved from traces:* `neon@high` averaged `28,397` output tokens/quote (`27,806` thinking)
+   yet scored `94.0` on `open` (#1 LLM on `pilot-v2`, pricing shortfall `1.3` pts); its entire
+   drop came on `mixed, alpha = 0.05` (`67.2` vs. `93.4`, information shortfall `29.3` vs.
+   `11.6`), driven overwhelmingly by one session (`dice-s441eb5c0`, `-2.81` prior-sd) where two
+   round-1 fills pushed `P(0.05)` to `0.03` and `neon@high` mirrored wide myopic spreads for four
+   straight zero-fill rounds. *Hypothesis:* Extra thinking may reinforce strict myopic
+   conservatism after pessimistic updates, or `n = 12` path variance may dominate; a full
+   `core-v2` run of `neon@high` would separate the two.
+2. **Fast vs. flagship models matched on `open`, then split on `mixed` (`hydrogen@high` 83.2 vs.
+   `neon@medium` 89.5 on `core-v2`):** *Proved from traces:* Both achieved identical single-step
+   pricing shortfall (`0.7` pooled pts, vs. `2.6` for Fable 5.2 @high) and matched on `open`
+   (`91.9` vs. `94.0`). The `9.1`-point `mixed` gap (`77.4` vs. `86.5`) comes almost entirely
+   from the **information gap** (`21.4` vs. `12.8` pts) and `mixed` expected fill rate (`15.6%`
+   vs. `19.2%`; myopic `bayes` `13.1%`): on three `mixed, alpha = 0.05` sessions
+   (`dice-s4cd36679`, `urn-s1a338c29`, `transform-s156859d7`), `hydrogen@high` tracked myopic
+   `bayes` into a zero-fill freeze-out (`+7.56` vs. `+7.79` on `dice-s4cd36679`), while
+   `neon@medium` and `carbon@medium` probed tighter in round 1 (`9.5–10.1` vs. myopic
+   `16.1–16.4`), revealed `alpha = 0.05`, and earned `+29.30` and `+29.19`. (Inventory risk is
+   unpriced beyond the `+/-3` cap, so inventory penalties play no role.) *Hypothesis:* Faithfully
+   solving single-step myopic Bayes causes fast models to inherit `bayes`'s freeze-out trap,
+   whereas larger tiers implicitly probe like one-step lookahead.
+3. **`carbon@medium` (88.7) did not beat `neon@medium` (89.5) on `core-v2` despite 4.5x higher
+   weekly quota:** *Proved from traces:* After leading `pilot-v2` (`91.9` vs. `89.9`),
+   `carbon@medium` tied `neon@medium` on `core-v2` `mixed` (`86.4` vs. `86.5`) with slightly
+   tighter pricing error (`0.5` vs. `0.7` pts), while trailing by `1.8` pts on `open` (`92.2`
+   vs. `94.0`, higher adverse selection `1.63` vs. `1.20 sd/session`; paired `p = 0.425`).
+   *Hypothesis:* Both sit within ~1–2 points of the `~91` information ceiling, so the `0.7`-point
+   flip is consistent with single-run variance near saturation.
+4. **`helium@high` used +61% more tokens than `hydrogen@high` on `pilot-v2`:** *Proved from
+   traces:* `gemini-helium-high` averaged `23,242` output tokens/quote (`22,485` thinking, `-5%`
+   weekly quota) vs. `14,456` (`14,035` thinking, `-2%` weekly) for `hydrogen@high`, scoring
+   `91.2` vs. `90.2` (`+2.5` on `mixed`). *Hypothesis:* General token-efficiency gains do not
+   automatically carry over to `@high`-effort discrete Bayesian arithmetic; `@medium` effort
+   likely recovers token efficiency.
+
+#### What It Takes to Do Well & Predictions for Future Models
+
+Across all 11 `core-v2` LLM setups, scores are governed by four separable capabilities:
+(1) exact Bayesian fair-value and spread-width calibration (`<1` pt pricing shortfall for Gemini
+4 vs. `28–33` pts for weaker models), (2) cross-round regime learning (`learning_response`
+`0.93–0.96`), (3) early-round probing without defensive freeze-out (`~19–21%` `mixed` fill rate
+vs. `13.1%` for myopic `bayes`), and (4) calibrated reasoning budgets (`3.5k–11.4k` tokens/quote;
+returns flatten or invert past `23k+`).
+
+Because `core-v2` has an estimated theoretical ceiling of **~91** (`bayes-lookahead` `90.2`) and
+frontier Gemini 4 models already sit within **~1–2 points of ceiling** with **`<1` point of
+pricing shortfall** on both `open` and `mixed`, `core-v2` cleanly separates current models across
+a ~90-point ladder and remains a strong yardstick for smaller, fast, and local open-weight
+models—while separating next-generation frontier models will require a harder **v3** benchmark
+(non-stationary mid-session regime switches, explicit inventory risk and skew pricing, and
+linked multi-asset or options quoting).
+
+**Falsifiable predictions for future runs:**
+- Future small reasoning models will cross `>=91` on `open` (`<1.5` pricing error) before
+  closing their `mixed, alpha = 0.05` gap unless they sustain `>=18%` expected fill rate on
+  `mixed`.
+- Running `carbon@high` or `neon@high` on full `core-v2` will gain `<=1.5` points over
+  `neon@medium` (`89.5`) while staying Pareto-dominated on tokens/quote and latency.
+- `gemini-helium@medium` will cut output tokens/quote by `>=40%` vs. `helium@high` (`23.2k`)
+  while remaining within `~2` points on `pilot-v2`.
+- Prompting `hydrogen@high` to probe tighter in round 1 will close more than half of its
+  `9.1`-point `mixed` gap to `neon@medium` without pushing pricing error above `2.0`.
+
+Full trace-level breakdown and per-session diagnostics:
+[results/core-v2/REPORT.md](results/core-v2/REPORT.md#prior-expectations-vs-observed-results-and-diagnostic-hypotheses).
 
 ## Related work
 
