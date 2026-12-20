@@ -34,6 +34,7 @@ The ceiling line (`ce-1`) is an estimate of the best score a quoter that does no
 | `glosten-milgrom` | 8.6 [-29.3, 24.4] | 12.8 [-44.4, 24.4] | 3.3 [-111.1, 32.9] | 1.22 [1.19, 1.29] | 0.0 | - | - |
 | `claude-cli:claude-sonnet-5-5@high` | 3.1 [-162.5, 60.4] | -17.3 [-518.0, 68.6] | 28.9 [-229.2, 75.5] | 0.05 [-0.07, 0.13] | 0.0 | 1715 | 6.58 |
 | `static` | 0.2 [-167.2, 54.8] | 3.3 [-336.7, 66.6] | -3.8 [-363.2, 61.5] | 0.00 [-0.00, 0.02] | 0.0 | - | - |
+| `openai:qwen4-35b-a3b-iq4xs` | -52.1 [-298.6, 31.4] | -40.7 [-485.2, 64.4] | -66.5 [-555.3, 36.5] | -0.01 [-0.11, 0.22] | 0.7 | 8430 | - |
 | `random` | -273.3 [-781.5, -103.9] | -236.0 [-1164.2, -57.9] | -320.7 [-1597.3, -84.8] | 0.03 [-0.01, 0.07] | 0.0 | - | - |
 | ceiling (estimate, `ce-1`) | about 91 (90 to 96) | about 92 (92 to 97) | about 90 (89 to 95) | - | - | - | - |
 
@@ -71,6 +72,7 @@ Share of the oracle within each regime, and for the most informed regime the exp
 | `glosten-milgrom` | 26.7 | -2.0 | -0.55 | 33.8 | -82.2 | -0.35 |
 | `claude-cli:claude-sonnet-5-5@high` | 81.7 | -3.7 | -6.59 | 83.1 | 23.9 | -2.72 |
 | `static` | 78.2 | -1.3 | -4.64 | 59.1 | 65.7 | -4.30 |
+| `openai:qwen4-35b-a3b-iq4xs` | 79.8 | -148.1 | -5.55 | 48.8 | -113.5 | -5.43 |
 | `random` | -6.3 | -431.0 | -11.17 | -58.6 | -274.2 | -14.78 |
 
 ## Shortfall to the oracle
@@ -157,6 +159,9 @@ In oracle points: shortfall = pricing + information + path + residual, exactly. 
 | `static` | open | 96.7 | 91.1 | 6.8 | -2.2 | 1.1 |
 | `static` | mixed | 103.8 | 95.8 | 8.3 | -2.0 | 1.7 |
 | `static` | pooled | 99.8 | 93.2 | 7.5 | -2.2 | 1.3 |
+| `openai:qwen4-35b-a3b-iq4xs` | open | 140.7 | 141.7 | 10.9 | -3.9 | -8.1 |
+| `openai:qwen4-35b-a3b-iq4xs` | mixed | 166.5 | 155.7 | 10.6 | -1.5 | 1.7 |
+| `openai:qwen4-35b-a3b-iq4xs` | pooled | 152.1 | 147.9 | 10.8 | -2.9 | -3.8 |
 | `random` | open | 336.0 | 334.8 | 4.9 | -1.4 | -2.3 |
 | `random` | mixed | 420.7 | 409.1 | 9.6 | -1.5 | 3.4 |
 | `random` | pooled | 373.3 | 367.6 | 7.0 | -1.4 | 0.2 |
@@ -193,6 +198,7 @@ Learning response: coefficient on the myopic Bayes quote's half-width when the a
 | `glosten-milgrom` | 1.22 [1.19, 1.29] | 0.33 / 0.68 / 0.72 / 0.80 / 0.84 / 0.88 | 94 | 0.67 | 0.24 |
 | `claude-cli:claude-sonnet-5-5@high` | 0.05 [-0.07, 0.13] | 0.33 / 0.62 / 0.71 / 0.82 / 0.84 / 0.84 | 65 | 0.65 | 0.50 |
 | `static` | 0.00 [-0.00, 0.02] | 0.33 / 0.55 / 0.69 / 0.77 / 0.79 / 0.78 | 28 | 1.00 | 1.09 |
+| `openai:qwen4-35b-a3b-iq4xs` | -0.01 [-0.11, 0.22] | 0.33 / 0.53 / 0.59 / 0.65 / 0.70 / 0.74 | 62 | 0.60 | 0.79 |
 | `random` | 0.03 [-0.01, 0.07] | 0.33 / 0.60 / 0.69 / 0.79 / 0.84 / 0.87 | 78 | 0.51 | 1.33 |
 
 ## Subscription quota usage
@@ -230,70 +236,82 @@ Family A (separation)
 | agy-cli:gemini-4-carbon-medium vs agy-cli:gemini-4-neon-high, pooled | - | 0.690 | 1.000 |
 | agy-cli:gemini-4-carbon-medium vs agy-cli:gemini-4-neon-medium, pooled | - | 0.199 | 1.000 |
 | agy-cli:gemini-4-carbon-medium vs agy-cli:gemini-helium-high, pooled | - | 0.465 | 1.000 |
-| agy-cli:gemini-4-carbon-medium vs claude-cli:claude-fable-5-2@high, pooled | - | 0.022 | 0.382 |
-| agy-cli:gemini-4-carbon-medium vs claude-cli:claude-haiku-5-5@high, pooled | - | <0.001 | 0.029 |
-| agy-cli:gemini-4-carbon-medium vs claude-cli:claude-opus-5-5@high, pooled | - | <0.001 | 0.029 |
-| agy-cli:gemini-4-carbon-medium vs claude-cli:claude-sonnet-5-5@high, pooled | - | <0.001 | 0.018 |
+| agy-cli:gemini-4-carbon-medium vs claude-cli:claude-fable-5-2@high, pooled | - | 0.022 | 0.404 |
+| agy-cli:gemini-4-carbon-medium vs claude-cli:claude-haiku-5-5@high, pooled | - | <0.001 | 0.032 |
+| agy-cli:gemini-4-carbon-medium vs claude-cli:claude-opus-5-5@high, pooled | - | <0.001 | 0.032 |
+| agy-cli:gemini-4-carbon-medium vs claude-cli:claude-sonnet-5-5@high, pooled | - | <0.001 | 0.022 |
+| agy-cli:gemini-4-carbon-medium vs openai:qwen4-35b-a3b-iq4xs, pooled | - | <0.001 | 0.022 |
 | agy-cli:gemini-4-hydrogen-high vs agy-cli:gemini-4-neon-high, pooled | - | 0.953 | 1.000 |
 | agy-cli:gemini-4-hydrogen-high vs agy-cli:gemini-4-neon-medium, pooled | - | 0.539 | 1.000 |
 | agy-cli:gemini-4-hydrogen-high vs agy-cli:gemini-helium-high, pooled | - | 0.633 | 1.000 |
 | agy-cli:gemini-4-hydrogen-high vs claude-cli:claude-fable-5-2@high, pooled | - | 0.159 | 1.000 |
-| agy-cli:gemini-4-hydrogen-high vs claude-cli:claude-haiku-5-5@high, pooled | - | <0.001 | 0.029 |
-| agy-cli:gemini-4-hydrogen-high vs claude-cli:claude-opus-5-5@high, pooled | - | <0.001 | 0.029 |
-| agy-cli:gemini-4-hydrogen-high vs claude-cli:claude-sonnet-5-5@high, pooled | - | <0.001 | 0.018 |
+| agy-cli:gemini-4-hydrogen-high vs claude-cli:claude-haiku-5-5@high, pooled | - | <0.001 | 0.032 |
+| agy-cli:gemini-4-hydrogen-high vs claude-cli:claude-opus-5-5@high, pooled | - | <0.001 | 0.032 |
+| agy-cli:gemini-4-hydrogen-high vs claude-cli:claude-sonnet-5-5@high, pooled | - | <0.001 | 0.022 |
+| agy-cli:gemini-4-hydrogen-high vs openai:qwen4-35b-a3b-iq4xs, pooled | - | <0.001 | 0.022 |
 | agy-cli:gemini-4-neon-high vs agy-cli:gemini-4-neon-medium, pooled | - | 0.939 | 1.000 |
 | agy-cli:gemini-4-neon-high vs agy-cli:gemini-helium-high, pooled | - | 0.804 | 1.000 |
 | agy-cli:gemini-4-neon-high vs claude-cli:claude-fable-5-2@high, pooled | - | 0.994 | 1.000 |
-| agy-cli:gemini-4-neon-high vs claude-cli:claude-haiku-5-5@high, pooled | - | 0.048 | 0.766 |
+| agy-cli:gemini-4-neon-high vs claude-cli:claude-haiku-5-5@high, pooled | - | 0.048 | 0.813 |
 | agy-cli:gemini-4-neon-high vs claude-cli:claude-opus-5-5@high, pooled | - | 0.294 | 1.000 |
-| agy-cli:gemini-4-neon-high vs claude-cli:claude-sonnet-5-5@high, pooled | - | 0.011 | 0.215 |
+| agy-cli:gemini-4-neon-high vs claude-cli:claude-sonnet-5-5@high, pooled | - | 0.011 | 0.226 |
+| agy-cli:gemini-4-neon-high vs openai:qwen4-35b-a3b-iq4xs, pooled | - | 0.002 | 0.056 |
 | agy-cli:gemini-4-neon-medium vs agy-cli:gemini-helium-high, pooled | - | 0.590 | 1.000 |
 | agy-cli:gemini-4-neon-medium vs claude-cli:claude-fable-5-2@high, pooled | - | 0.279 | 1.000 |
-| agy-cli:gemini-4-neon-medium vs claude-cli:claude-haiku-5-5@high, pooled | - | <0.001 | 0.029 |
-| agy-cli:gemini-4-neon-medium vs claude-cli:claude-opus-5-5@high, pooled | - | 0.001 | 0.034 |
-| agy-cli:gemini-4-neon-medium vs claude-cli:claude-sonnet-5-5@high, pooled | - | <0.001 | 0.018 |
+| agy-cli:gemini-4-neon-medium vs claude-cli:claude-haiku-5-5@high, pooled | - | <0.001 | 0.032 |
+| agy-cli:gemini-4-neon-medium vs claude-cli:claude-opus-5-5@high, pooled | - | 0.001 | 0.038 |
+| agy-cli:gemini-4-neon-medium vs claude-cli:claude-sonnet-5-5@high, pooled | - | <0.001 | 0.022 |
+| agy-cli:gemini-4-neon-medium vs openai:qwen4-35b-a3b-iq4xs, pooled | - | <0.001 | 0.022 |
 | agy-cli:gemini-helium-high vs claude-cli:claude-fable-5-2@high, pooled | - | 0.099 | 1.000 |
-| agy-cli:gemini-helium-high vs claude-cli:claude-haiku-5-5@high, pooled | - | <0.001 | 0.018 |
-| agy-cli:gemini-helium-high vs claude-cli:claude-opus-5-5@high, pooled | - | 0.001 | 0.034 |
-| agy-cli:gemini-helium-high vs claude-cli:claude-sonnet-5-5@high, pooled | - | <0.001 | 0.018 |
-| claude-cli:claude-fable-5-2@high vs claude-cli:claude-haiku-5-5@high, pooled | - | <0.001 | 0.029 |
-| claude-cli:claude-fable-5-2@high vs claude-cli:claude-opus-5-5@high, pooled | - | 0.004 | 0.082 |
-| claude-cli:claude-fable-5-2@high vs claude-cli:claude-sonnet-5-5@high, pooled | - | <0.001 | 0.018 |
-| claude-cli:claude-haiku-5-5@high vs claude-cli:claude-opus-5-5@high, pooled | - | 0.020 | 0.352 |
-| claude-cli:claude-haiku-5-5@high vs claude-cli:claude-sonnet-5-5@high, pooled | - | 0.012 | 0.223 |
-| claude-cli:claude-opus-5-5@high vs claude-cli:claude-sonnet-5-5@high, pooled | - | <0.001 | 0.029 |
+| agy-cli:gemini-helium-high vs claude-cli:claude-haiku-5-5@high, pooled | - | <0.001 | 0.022 |
+| agy-cli:gemini-helium-high vs claude-cli:claude-opus-5-5@high, pooled | - | 0.001 | 0.038 |
+| agy-cli:gemini-helium-high vs claude-cli:claude-sonnet-5-5@high, pooled | - | <0.001 | 0.022 |
+| agy-cli:gemini-helium-high vs openai:qwen4-35b-a3b-iq4xs, pooled | - | <0.001 | 0.022 |
+| claude-cli:claude-fable-5-2@high vs claude-cli:claude-haiku-5-5@high, pooled | - | <0.001 | 0.032 |
+| claude-cli:claude-fable-5-2@high vs claude-cli:claude-opus-5-5@high, pooled | - | 0.004 | 0.086 |
+| claude-cli:claude-fable-5-2@high vs claude-cli:claude-sonnet-5-5@high, pooled | - | <0.001 | 0.022 |
+| claude-cli:claude-fable-5-2@high vs openai:qwen4-35b-a3b-iq4xs, pooled | - | <0.001 | 0.022 |
+| claude-cli:claude-haiku-5-5@high vs claude-cli:claude-opus-5-5@high, pooled | - | 0.020 | 0.371 |
+| claude-cli:claude-haiku-5-5@high vs claude-cli:claude-sonnet-5-5@high, pooled | - | 0.012 | 0.234 |
+| claude-cli:claude-haiku-5-5@high vs openai:qwen4-35b-a3b-iq4xs, pooled | - | 0.001 | 0.038 |
+| claude-cli:claude-opus-5-5@high vs claude-cli:claude-sonnet-5-5@high, pooled | - | <0.001 | 0.032 |
+| claude-cli:claude-opus-5-5@high vs openai:qwen4-35b-a3b-iq4xs, pooled | - | <0.001 | 0.022 |
+| claude-cli:claude-sonnet-5-5@high vs openai:qwen4-35b-a3b-iq4xs, pooled | - | 0.125 | 1.000 |
 
 Family B (learning and probing)
 
 | test | value | p | p (Holm) |
 | --- | ---: | ---: | ---: |
-| agy-cli:gemini-4-carbon-medium: learning response > 0 | 0.9 | 0.002 | 0.054 |
+| agy-cli:gemini-4-carbon-medium: learning response > 0 | 0.9 | 0.002 | 0.060 |
 | agy-cli:gemini-4-carbon-medium > bayes-nolearn, mixed tier | - | 0.109 | 1.000 |
-| agy-cli:gemini-4-carbon-medium > bayes, mixed tier | - | 0.031 | 0.594 |
-| agy-cli:gemini-4-hydrogen-high: learning response > 0 | 1.0 | 0.002 | 0.054 |
+| agy-cli:gemini-4-carbon-medium > bayes, mixed tier | - | 0.031 | 0.688 |
+| agy-cli:gemini-4-hydrogen-high: learning response > 0 | 1.0 | 0.002 | 0.060 |
 | agy-cli:gemini-4-hydrogen-high > bayes-nolearn, mixed tier | - | 0.188 | 1.000 |
 | agy-cli:gemini-4-hydrogen-high > bayes, mixed tier | - | 0.453 | 1.000 |
-| agy-cli:gemini-4-neon-high: learning response > 0 | 0.8 | 0.002 | 0.054 |
+| agy-cli:gemini-4-neon-high: learning response > 0 | 0.8 | 0.002 | 0.060 |
 | agy-cli:gemini-4-neon-high > bayes-nolearn, mixed tier | - | 0.375 | 1.000 |
 | agy-cli:gemini-4-neon-high > bayes, mixed tier | - | 0.609 | 1.000 |
-| agy-cli:gemini-4-neon-medium: learning response > 0 | 0.9 | 0.002 | 0.054 |
+| agy-cli:gemini-4-neon-medium: learning response > 0 | 0.9 | 0.002 | 0.060 |
 | agy-cli:gemini-4-neon-medium > bayes-nolearn, mixed tier | - | 0.188 | 1.000 |
 | agy-cli:gemini-4-neon-medium > bayes, mixed tier | - | 0.516 | 1.000 |
-| agy-cli:gemini-helium-high: learning response > 0 | 0.9 | 0.002 | 0.054 |
+| agy-cli:gemini-helium-high: learning response > 0 | 0.9 | 0.002 | 0.060 |
 | agy-cli:gemini-helium-high > bayes-nolearn, mixed tier | - | 0.125 | 1.000 |
 | agy-cli:gemini-helium-high > bayes, mixed tier | - | 0.234 | 1.000 |
-| claude-cli:claude-fable-5-2@high: learning response > 0 | 0.9 | 0.002 | 0.054 |
+| claude-cli:claude-fable-5-2@high: learning response > 0 | 0.9 | 0.002 | 0.060 |
 | claude-cli:claude-fable-5-2@high > bayes-nolearn, mixed tier | - | 0.188 | 1.000 |
 | claude-cli:claude-fable-5-2@high > bayes, mixed tier | - | 0.312 | 1.000 |
-| claude-cli:claude-haiku-5-5@high: learning response > 0 | 0.3 | 0.006 | 0.120 |
+| claude-cli:claude-haiku-5-5@high: learning response > 0 | 0.3 | 0.006 | 0.138 |
 | claude-cli:claude-haiku-5-5@high > bayes-nolearn, mixed tier | - | 0.656 | 1.000 |
 | claude-cli:claude-haiku-5-5@high > bayes, mixed tier | - | 1.000 | 1.000 |
-| claude-cli:claude-opus-5-5@high: learning response > 0 | 0.4 | 0.004 | 0.084 |
+| claude-cli:claude-opus-5-5@high: learning response > 0 | 0.4 | 0.004 | 0.096 |
 | claude-cli:claude-opus-5-5@high > bayes-nolearn, mixed tier | - | 0.453 | 1.000 |
 | claude-cli:claude-opus-5-5@high > bayes, mixed tier | - | 0.984 | 1.000 |
 | claude-cli:claude-sonnet-5-5@high: learning response > 0 | 0.1 | 0.144 | 1.000 |
 | claude-cli:claude-sonnet-5-5@high > bayes-nolearn, mixed tier | - | 0.891 | 1.000 |
 | claude-cli:claude-sonnet-5-5@high > bayes, mixed tier | - | 1.000 | 1.000 |
+| openai:qwen4-35b-a3b-iq4xs: learning response > 0 | -0.0 | 0.553 | 1.000 |
+| openai:qwen4-35b-a3b-iq4xs > bayes-nolearn, mixed tier | - | 0.984 | 1.000 |
+| openai:qwen4-35b-a3b-iq4xs > bayes, mixed tier | - | 1.000 | 1.000 |
 
 Family C (gradient and effort)
 
@@ -302,9 +320,10 @@ Family C (gradient and effort)
 | agy-cli:gemini-4-carbon-medium: open share > mixed share | 1.0 | 0.411 | 1.000 |
 | agy-cli:gemini-helium-high: open share > mixed share | 2.3 | 0.302 | 1.000 |
 | agy-cli:gemini-4-hydrogen-high: open share > mixed share | 5.0 | 0.147 | 1.000 |
-| agy-cli:gemini-4-neon-medium: open share > mixed share | 5.9 | 0.101 | 0.812 |
+| agy-cli:gemini-4-neon-medium: open share > mixed share | 5.9 | 0.101 | 0.913 |
 | claude-cli:claude-fable-5-2@high: open share > mixed share | 3.8 | 0.269 | 1.000 |
-| agy-cli:gemini-4-neon-high: open share > mixed share | 24.2 | 0.074 | 0.666 |
+| agy-cli:gemini-4-neon-high: open share > mixed share | 24.2 | 0.074 | 0.740 |
 | claude-cli:claude-opus-5-5@high: open share > mixed share | 3.5 | 0.437 | 1.000 |
 | claude-cli:claude-haiku-5-5@high: open share > mixed share | -7.0 | 0.565 | 1.000 |
 | claude-cli:claude-sonnet-5-5@high: open share > mixed share | -46.3 | 0.712 | 1.000 |
+| openai:qwen4-35b-a3b-iq4xs: open share > mixed share | 25.8 | 0.428 | 1.000 |

@@ -182,15 +182,23 @@ Full trace-level diagnostics: [results/core-v2/analysis.md](results/core-v2/anal
 ### Pilot Suite (`pilot-v2`, 12 sessions) & Extensions
 
 The 12-session `pilot-v2` suite (288 quotes/arm, separate from `core-v2` Holm families) includes
-two additional arms—**`gemini-helium-high` (91.2)** and **`gemini-4-neon-high` (83.4)**:
+three additional arms beyond `core-v2`—**`gemini-helium-high` (91.2)**,
+**`gemini-4-neon-high` (83.4)**, and a local open-weight run, **Qwen4-35B-A3B (Spellbreaker
+IQ4_XS, local) (`-52.1`)**:
 
-| `pilot-v2` Gemini arm (12 sessions) | pooled [95% CI] | open | mixed | tokens / quote | weekly quota Δ |
+| `pilot-v2` arm (12 sessions) | pooled [95% CI] | open | mixed | tokens / quote | weekly quota Δ |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | `agy-cli:gemini-4-carbon-medium` | **91.9** [85.8, 95.8] | 91.9 | 91.9 | 11,013 | - |
 | `agy-cli:gemini-helium-high` | **91.2** [84.9, 95.7] | 92.2 | 89.9 | 23,242 | 5.0% |
 | `agy-cli:gemini-4-hydrogen-high` | **90.2** [82.6, 95.3] | 92.5 | 87.4 | 14,456 | 2.0% |
 | `agy-cli:gemini-4-neon-medium` | **89.9** [82.7, 94.9] | 92.5 | 86.6 | 10,140 | 3.0% |
 | `agy-cli:gemini-4-neon-high` | **83.4** [61.5, 95.8] | 94.0 | 69.8 | 28,397 | - |
+| **Qwen4-35B-A3B (Spellbreaker IQ4_XS, local)** | **-52.1** [-298.6, 31.4] | -40.7 | -66.5 | 8,430 | - (local) |
+
+`openai:qwen4-35b-a3b-iq4xs` is a local 4-bit quantized uncensored fine-tune (Spellbreaker IQ4_XS,
+8,192 thinking-token cap; `0.7%` invalid quotes, `-0.01` learning response, `147.9` pricing
+shortfall), not official FP16 Qwen 4 weights; it stays strictly in `pilot-v2` and is never mixed
+into `core-v2`.
 
 Full pilot report & figures: [results/pilot-v2/REPORT.md](results/pilot-v2/REPORT.md) · High-probe
 extension (`tight-v2` baselines): [results/tight-v2/REPORT.md](results/tight-v2/REPORT.md).

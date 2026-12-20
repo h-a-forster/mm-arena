@@ -29,6 +29,7 @@ def test_short_v2_formats_claude_and_agy_names() -> None:
     assert mod.short_v2("agy-cli:gemini-4-hydrogen-high") == "gemini 4 hydrogen@high"
     assert mod.short_v2("agy-cli:gemini-4-carbon-medium") == "gemini 4 carbon@medium"
     assert mod.short_v2("agy-cli:gemini-helium-high") == "gemini helium@high"
+    assert mod.short_v2("openai:qwen4-35b-a3b-iq4xs") == "qwen4-35b-a3b-iq4xs"
     assert mod.short_v2("bayes-lookahead") == "bayes-lookahead"
 
 

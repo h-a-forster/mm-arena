@@ -276,6 +276,8 @@ def short_v2(name: str) -> str:
             if m2:
                 tier, eff, rep = m2.groups()
                 s = f"gemini {tier}@{eff}{rep or ''}"
+    elif s.startswith("openai:"):
+        s = s.removeprefix("openai:")
     return re.sub(r"#r(\d+)$", r" r\1", s)
 
 
