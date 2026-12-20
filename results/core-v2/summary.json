@@ -1015,6 +1015,175 @@
       "width_ratio": 0.9800587737668414
     },
     {
+      "agent": "agy-cli:gemini-4-neon-medium#r2",
+      "alpha_mass": [
+        0.33333333333333337,
+        0.47044663616558696,
+        0.5511695166375138,
+        0.6019547585992251,
+        0.6261294926690048,
+        0.6978916114937067
+      ],
+      "by_regime": {
+        "mixed": {
+          "0": {
+            "alpha": 0.05,
+            "per_session": 4.7378095391462125,
+            "sessions": 10,
+            "share": 88.21125153574133
+          },
+          "1": {
+            "alpha": 0.5,
+            "per_session": 0.9948171818225084,
+            "sessions": 10,
+            "share": 90.96659306727409
+          },
+          "2": {
+            "alpha": 0.9,
+            "per_session": 0.0024991741834531874,
+            "sessions": 10,
+            "share": 1.3940431416316728
+          }
+        },
+        "open": {
+          "0": {
+            "alpha": 0.05,
+            "per_session": 6.063040954404591,
+            "sessions": 5,
+            "share": 94.76618727517489
+          },
+          "1": {
+            "alpha": 0.5,
+            "per_session": 1.961622285149866,
+            "sessions": 5,
+            "share": 90.33241163661872
+          },
+          "2": {
+            "alpha": 0.9,
+            "per_session": 0.0926186362049587,
+            "sessions": 5,
+            "share": 34.87810734473145
+          }
+        }
+      },
+      "computed": false,
+      "cost_usd": null,
+      "gradient": {
+        "hi": 11.87694742155579,
+        "lo": -1.8043977777153146,
+        "p_le0": 0.05547226386806597,
+        "value": 5.554227428408652
+      },
+      "invalid_rate": 0.0,
+      "learning_response": {
+        "hi": 0.9775371090902099,
+        "lo": 0.9018924268006542,
+        "p_le0": 0.001996007984031936,
+        "value": 0.9473921666895501
+      },
+      "llm": true,
+      "mid_error": 0.19280042340516967,
+      "no_quote_rate": 0.0,
+      "output_tokens_per_quote": 10238.783333333333,
+      "per_session": {
+        "cards-s00a01494/0": 6.000357388690468,
+        "cards-s02c40e85/0": 2.0548904389515745,
+        "cards-s1af5a0b6/0": -0.12554506442743643,
+        "cards-s1e9c93a8/0": 0.10201934132314029,
+        "cards-s6d95d1de/0": 4.8334190298595585,
+        "cards-s9a45264d/0": 0.084186025463961,
+        "cards-sd1848fb8/0": 1.1163464554539173,
+        "cards-sd8bae405/0": 4.97947027550613,
+        "cards-se0594d19/0": 0.8031249229080627,
+        "coin-s2831744a/0": -0.3673942113024924,
+        "coin-s386c47ad/0": 4.006995325394641,
+        "coin-s405c7bc7/0": 1.3851721410739037,
+        "coin-s674071ba/0": 6.093424323226609,
+        "coin-s853044e6/0": 2.482713156369454,
+        "coin-s884d2ddc/0": 0.0853146334129504,
+        "coin-sc87cc579/0": 1.2054693090517432,
+        "coin-sd88995fe/0": 4.445203764001771,
+        "coin-sf915020d/0": 0.13199990076375953,
+        "dice-s0b689917/0": -0.0537050138444015,
+        "dice-s2c69ade9/0": -0.5686302543037491,
+        "dice-s368eb9f0/0": 5.91321044019304,
+        "dice-s4529b8f8/0": 0.3901557367296559,
+        "dice-s4cd36679/0": 4.846309321213435,
+        "dice-s4f0baaab/0": 0.7017048362684132,
+        "dice-s63a29e02/0": 5.098570623041165,
+        "dice-sa9da5cbb/0": 0.4147359169763511,
+        "dice-se21bb256/0": 1.8059010910863158,
+        "transform-s018a8bc0/0": 0.3838365070209663,
+        "transform-s136ddc8d/0": 0.34609652133791324,
+        "transform-s156859d7/0": 4.815006157208937,
+        "transform-s394cc800/0": 0.8371459827983329,
+        "transform-s47ea29de/0": 0.22788875580894977,
+        "transform-s4a0e1a5c/0": 1.9527230471187391,
+        "transform-s8d2a25b2/0": 6.211767537433238,
+        "transform-sd74e1acf/0": 4.723828041210427,
+        "transform-sde0e5385/0": 1.367631066745492,
+        "urn-s1a338c29/0": 4.702473672696249,
+        "urn-s210d6220/0": 1.1678001304501155,
+        "urn-s3ec2a850/0": 1.5118836922232464,
+        "urn-s42744d5a/0": -0.045524192746476635,
+        "urn-s46f9da45/0": -0.007148945280423588,
+        "urn-s6378eff6/0": 6.096445082479599,
+        "urn-s69c85863/0": 4.926819181329813,
+        "urn-s77f6ec8d/0": -0.09546481709699141,
+        "urn-sf5abfde1/0": 0.9490410564987524
+      },
+      "pooled": {
+        "hi": 91.61209511303916,
+        "lo": 84.58446594963921,
+        "p_le0": 0.0004997501249375312,
+        "value": 88.54030660154737
+      },
+      "probing_share": 0.3305084745762712,
+      "quotes": 1080,
+      "replicate": 2,
+      "sessions": 45,
+      "setup": "agy-cli:gemini-4-neon-medium",
+      "share_of_ref": {},
+      "shortfall": {
+        "mixed": {
+          "information": 13.243726968881667,
+          "path": 0.21116665787685154,
+          "pricing": 0.7673866385212346,
+          "residual": -0.5444329633717641,
+          "shortfall": 13.67784730190799
+        },
+        "open": {
+          "information": 8.411079964057391,
+          "path": -0.5628242860756515,
+          "pricing": 0.282736919130556,
+          "residual": -0.007372723612954305,
+          "shortfall": 8.123619873499344
+        },
+        "pooled": {
+          "information": 11.313745714793173,
+          "path": -0.09793682333569886,
+          "pricing": 0.5738353875630096,
+          "residual": -0.32995088056785693,
+          "shortfall": 11.459693398452629
+        }
+      },
+      "tiers": {
+        "mixed": {
+          "hi": 90.59407450593649,
+          "lo": 80.61998441605503,
+          "p_le0": 0.0004997501249375312,
+          "value": 86.32215269809201
+        },
+        "open": {
+          "hi": 94.85616502145866,
+          "lo": 85.77241727152463,
+          "p_le0": 0.0004997501249375312,
+          "value": 91.87638012650066
+        }
+      },
+      "width_ratio": 0.9828597621686203
+    },
+    {
       "agent": "bayes-lookahead-w8",
       "alpha_mass": [
         0.33333333333333337,
@@ -4610,6 +4779,16 @@
       "weekly_pct": 36.0
     },
     {
+      "agent": "agy-cli:gemini-4-neon-medium#r2",
+      "five_hour_pct": "~34 (across 5h reset)",
+      "median_s": 63.4,
+      "notes": "6 workers, --no-cache, resumed across pause (12->4% wk)",
+      "output_tokens_per_quote": 10238.783333333333,
+      "pooled": 88.54030660154737,
+      "wall_min": 217.7,
+      "weekly_pct": 8.0
+    },
+    {
       "agent": "agy-cli:gemini-4-hydrogen-high",
       "five_hour_pct": "~24 (across 5h reset)",
       "median_s": 53.3,
@@ -4623,6 +4802,24 @@
   "replicates": {
     "pairs": [
       {
+        "a": "agy-cli:gemini-4-neon-medium",
+        "b": "claude-cli:claude-fable-5-2@high",
+        "df": 1.445894370228326,
+        "gap": 2.7481378653259583,
+        "p": 0.06388087672264643,
+        "pooled_sd": 0.5159494768538425,
+        "t": 5.32637009748233
+      },
+      {
+        "a": "agy-cli:gemini-4-neon-medium",
+        "b": "claude-cli:claude-opus-5-5@high",
+        "df": 2.1715959964068454,
+        "gap": 24.563751992725756,
+        "p": 0.006224989610766155,
+        "pooled_sd": 2.7488609557870753,
+        "t": 10.867082870243264
+      },
+      {
         "a": "claude-cli:claude-fable-5-2@high",
         "b": "claude-cli:claude-opus-5-5@high",
         "df": 2.0412203115853456,
@@ -4633,6 +4830,14 @@
       }
     ],
     "setups": {
+      "agy-cli:gemini-4-neon-medium": {
+        "runs": 2,
+        "scores": [
+          89.46874424104088,
+          88.54030660154737
+        ],
+        "sd": 0.6565045507946916
+      },
       "claude-cli:claude-fable-5-2@high": {
         "runs": 2,
         "scores": [
@@ -4665,17 +4870,17 @@
     "A": [
       {
         "p": 0.12398760123987601,
-        "p_holm": 0.3815618438156184,
+        "p_holm": 0.3949605039496051,
         "test": "agy-cli:gemini-4-carbon-medium vs agy-cli:gemini-4-hydrogen-high, pooled"
       },
       {
-        "p": 0.42455754424557546,
-        "p_holm": 0.8491150884911509,
+        "p": 0.7609239076092391,
+        "p_holm": 1.0,
         "test": "agy-cli:gemini-4-carbon-medium vs agy-cli:gemini-4-neon-medium, pooled"
       },
       {
         "p": 0.0221977802219778,
-        "p_holm": 0.1553844615538446,
+        "p_holm": 0.1775822417758224,
         "test": "agy-cli:gemini-4-carbon-medium vs claude-cli:claude-fable-5-2@high, pooled"
       },
       {
@@ -4699,13 +4904,13 @@
         "test": "agy-cli:gemini-4-carbon-medium vs claude-cli:claude-sonnet-5-5@high, pooled"
       },
       {
-        "p": 0.0575942405759424,
-        "p_holm": 0.287971202879712,
+        "p": 0.07899210078992101,
+        "p_holm": 0.3949605039496051,
         "test": "agy-cli:gemini-4-hydrogen-high vs agy-cli:gemini-4-neon-medium, pooled"
       },
       {
         "p": 0.5089491050894911,
-        "p_holm": 0.8491150884911509,
+        "p_holm": 1.0,
         "test": "agy-cli:gemini-4-hydrogen-high vs claude-cli:claude-fable-5-2@high, pooled"
       },
       {
@@ -4729,8 +4934,8 @@
         "test": "agy-cli:gemini-4-hydrogen-high vs claude-cli:claude-sonnet-5-5@high, pooled"
       },
       {
-        "p": 0.010998900109989001,
-        "p_holm": 0.08799120087991201,
+        "p": 0.0263973602639736,
+        "p_holm": 0.1847815218478152,
         "test": "agy-cli:gemini-4-neon-medium vs claude-cli:claude-fable-5-2@high, pooled"
       },
       {
@@ -4800,7 +5005,7 @@
       },
       {
         "p": 0.0953904609539046,
-        "p_holm": 0.3815618438156184,
+        "p_holm": 0.3949605039496051,
         "test": "claude-cli:claude-opus-5-5@low vs claude-cli:claude-sonnet-5-5@high, pooled"
       }
     ],
@@ -4813,12 +5018,12 @@
       },
       {
         "p": 0.0010998900109989002,
-        "p_holm": 0.026397360263973605,
+        "p_holm": 0.025297470252974706,
         "test": "agy-cli:gemini-4-carbon-medium > bayes-nolearn, mixed tier"
       },
       {
         "p": 0.012198780121987801,
-        "p_holm": 0.17078292170782922,
+        "p_holm": 0.1665833416658334,
         "test": "agy-cli:gemini-4-carbon-medium > bayes, mixed tier"
       },
       {
@@ -4844,13 +5049,13 @@
         "value": 0.9300036555121026
       },
       {
-        "p": 0.0011998800119988001,
-        "p_holm": 0.027597240275972403,
+        "p": 0.000999900009999,
+        "p_holm": 0.023997600239976002,
         "test": "agy-cli:gemini-4-neon-medium > bayes-nolearn, mixed tier"
       },
       {
-        "p": 0.0124987501249875,
-        "p_holm": 0.17078292170782922,
+        "p": 0.011898810118988102,
+        "p_holm": 0.1665833416658334,
         "test": "agy-cli:gemini-4-neon-medium > bayes, mixed tier"
       },
       {

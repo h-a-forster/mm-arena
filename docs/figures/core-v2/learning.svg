@@ -2709,8 +2709,8 @@ L 634.379606 290.588974
 L 634.379606 167.900126 
 L 714.215035 167.900126 
 L 714.215035 111.523141 
-L 781.235959 111.523141 
-L 781.235959 103.819312 
+L 782.218928 111.523141 
+L 782.218928 103.819312 
 L 875.39976 103.819312 
 L 875.39976 103.819312 
 " clip-path="url(#pf41853a354)" style="fill: none; stroke-dasharray: 4.07,1.76; stroke-dashoffset: 0; stroke: #52514e; stroke-width: 1.1"/>
@@ -2939,7 +2939,7 @@ z
 " style="stroke: #d97706; stroke-width: 1.6"/>
     </defs>
     <g clip-path="url(#pf41853a354)">
-     <use xlink:href="#m05947adb6c" x="781.235959" y="103.819312" style="fill: #d97706; stroke: #d97706; stroke-width: 1.6"/>
+     <use xlink:href="#m05947adb6c" x="782.218928" y="103.819312" style="fill: #d97706; stroke: #d97706; stroke-width: 1.6"/>
     </g>
    </g>
    <g id="PathCollection_20">
@@ -2984,13 +2984,13 @@ z
     </g>
    </g>
    <g id="patch_14">
-    <path d="M 754.552108 94.684957 
-Q 766.003167 98.604858 777.454227 102.524758 
+    <path d="M 755.535077 94.684957 
+Q 766.986137 98.604858 778.437196 102.524758 
 " style="fill: none; opacity: 0.75; stroke: #898781; stroke-width: 0.7; stroke-linecap: round"/>
    </g>
    <g id="text_46">
     <!-- gemini 4 neon@medium -->
-    <g style="fill: #0b0b0b" transform="translate(684.230515 90.209832) scale(0.076 -0.076)">
+    <g style="fill: #0b0b0b" transform="translate(685.213484 90.209832) scale(0.076 -0.076)">
      <use xlink:href="#DejaVuSans-Bold-4a"/>
      <use xlink:href="#DejaVuSans-Bold-48" transform="translate(71.578125 0)"/>
      <use xlink:href="#DejaVuSans-Bold-50" transform="translate(139.40625 0)"/>

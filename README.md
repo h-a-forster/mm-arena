@@ -12,15 +12,16 @@ are. Because every game here has exact math behind it, we can score each model a
 mathematically optimal baseline instead of noisy luck.
 
 - **Frontier reasoning models are now near the mathematical ceiling on `core-v2` (hidden crowd
-  toxicity α):** Gemini 4 Neon @medium (**89.5**) and Gemini 4 Carbon @medium (**88.7**) sit within
-  ~1–2 points of the estimated **~91** theoretical ceiling (`bayes-lookahead` **90.2**), ahead of
-  Fable 5.2 @high (**86.5**) and far ahead of Opus 5.5 @high (**64.6**), with **`<1` point** of
-  single-step pricing error and `0%` invalid quotes.
+  toxicity α):** Gemini 4 Neon @medium (**89.5**, **88.5**; mean **89.0**) and Gemini 4 Carbon
+  @medium (**88.7**) sit within ~1–2 points of the estimated **~91** theoretical ceiling
+  (`bayes-lookahead` **90.2**), ahead of Fable 5.2 @high (**86.5**, **86.0**) and far ahead of
+  Opus 5.5 @high (**64.6**), with **`<1` point** of single-step pricing error and `0%` invalid
+  quotes.
 - **Active probing separates top models better than raw size:** On `core-v2`, Gemini 4 Neon
-  @medium edges out the much heavier Carbon @medium (`89.5` vs. `88.7`) at **4.5x lower
-  subscription quota usage**, while smaller fast models (`Hydrogen @high`, `83.2`) match flagships
-  on pure math (`open`, `91.9`) yet lose 9 points on noisy crowds (`mixed`, `77.4`) by quoting too
-  cautiously early on and freezing themselves out of learning.
+  @medium edges out the much heavier Carbon @medium (`89.0` two-run mean vs. `88.7`) at **4.5x
+  lower subscription quota usage**, while smaller fast models (`Hydrogen @high`, `83.2`) match
+  flagships on pure math (`open`, `91.9`) yet lose ~9 points on noisy crowds (`mixed`, `77.4`) by
+  quoting too cautiously early on and freezing themselves out of learning.
 - **More thinking tokens do not always help:** Raising reasoning effort from medium to high on
   `pilot-v2` actually hurt `Neon` (`83.4` vs. `89.9` at `2.8x` more tokens), and `Helium @high`
   used `61%` more tokens than `Hydrogen @high` on hard discrete probability arithmetic.
@@ -70,7 +71,7 @@ Design & scoring: [docs/methodology-v2.md](docs/methodology-v2.md) · Pre-regist
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | `oracle` (told true α) | - | 100.0 | 100.0 | 100.0 | 0.87 | - |
 | `bayes-lookahead` | - | 90.2 [86.9, 92.9] | 92.3 | 88.8 | 0.85 | - |
-| **Gemini 4 Neon @medium** | 1 | **89.5** [85.9, 92.3] | 94.0 | 86.5 | 0.93 | 10,165 |
+| **Gemini 4 Neon @medium** | 2 | 89.5, 88.5 | 94.0, 91.9 | 86.5, 86.3 | 0.93, 0.95 | 10,165 / 10,239 |
 | **Gemini 4 Carbon @medium** | 1 | **88.7** [85.1, 91.5] | 92.2 | 86.4 | 0.96 | 11,407 |
 | **Fable 5.2 @high** | 2 | 86.5, 86.0 | 90.0, 89.6 | 84.1, 83.6 | 0.94 | 3,534 / 3,472 |
 | **Gemini 4 Hydrogen @high** | 1 | **83.2** [75.5, 89.6] | 91.9 | 77.4 | 0.94 | 14,858 |
@@ -81,12 +82,15 @@ Design & scoring: [docs/methodology-v2.md](docs/methodology-v2.md) · Pre-regist
 | **Opus 5.5 @low** | 1 | 17.0 [-30.5, 44.2] | 24.4 | 12.2 | 0.08 | 465 |
 | **Sonnet 5.5 @high** | 1 | -1.2 [-64.5, 33.7] | 23.3 | -17.5 | 0.08 | 1,718 |
 
-Every Gemini 4 arm completed 45/45 sessions with `0` invalid quotes (`3,240` quotes). Gemini 4
-Neon @medium, Carbon @medium, and Hydrogen @high all separate cleanly above Opus 5.5 @high,
-Haiku 5.5 @high, Opus 5.5 @low, and Sonnet 5.5 @high (Family A Holm `p <= 0.013`). Both Neon
-@medium and Carbon @medium beat `bayes-nolearn` on `mixed` (Holm `p = 0.028` and `0.026`),
-show positive learning response (Holm `p = 0.044`), and sit statistically tied with each other
-(`p = 0.425`).
+Every Gemini 4 run completed 45/45 sessions with `0` invalid quotes (`4,320` quotes across four
+runs). Gemini 4 Neon @medium, Carbon @medium, and Hydrogen @high all separate cleanly above Opus
+5.5 @high, Haiku 5.5 @high, Opus 5.5 @low, and Sonnet 5.5 @high (Family A Holm `p <= 0.013`).
+Both Neon @medium and Carbon @medium beat `bayes-nolearn` on `mixed` (Holm `p = 0.024` and
+`0.025`), show positive learning response (Holm `p = 0.044`), and sit statistically tied with each
+other (`p = 0.761`, Holm `p = 1.000`). Across two independent `--no-cache` runs, Neon @medium
+scored `89.5` and `88.5` (mean `89.0`, `0.93`-point spread, run SD `0.66`; `mixed` `86.5` vs.
+`86.3`), both beating Fable 5.2 @high (`86.5`, `86.0`; Welch `t = 5.33`, `df = 1.4`,
+`p = 0.064`).
 
 ### Efficiency & Shortfall Breakdown
 
@@ -99,6 +103,7 @@ account-quota deltas directly:
 | Gemini arm (`core-v2`, 45 sessions) | pooled | tokens / quote | median s / quote | weekly quota Δ | 5h quota Δ |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | `agy-cli:gemini-4-neon-medium` | 89.5 | 10,165 | 62.7 | 8.0% | ~31% (across reset) |
+| `agy-cli:gemini-4-neon-medium#r2` | 88.5 | 10,239 | 63.4 | 8.0% | ~34% (across reset) |
 | `agy-cli:gemini-4-carbon-medium` | 88.7 | 11,407 | 92.2 | 36.0% | ~143% (across resets) |
 | `agy-cli:gemini-4-hydrogen-high` | 83.2 | 14,858 | 53.3 | 3.0% | ~24% (across reset) |
 
@@ -122,25 +127,28 @@ testable hypothesis:
    conservatism after pessimistic updates, or `n = 12` path variance may dominate; a full
    `core-v2` run of `neon@high` would separate the two.
 2. **Fast vs. flagship models matched on `open`, then split on `mixed` (`hydrogen@high` 83.2 vs.
-   `neon@medium` 89.5 on `core-v2`):** *Proved from traces:* Both achieved identical single-step
-   pricing shortfall (`0.7` pooled pts, vs. `2.6` for Fable 5.2 @high) and matched on `open`
-   (`91.9` vs. `94.0`). The `9.1`-point `mixed` gap (`77.4` vs. `86.5`) comes almost entirely
-   from the **information gap** (`21.4` vs. `12.8` pts) and `mixed` expected fill rate (`15.6%`
-   vs. `19.2%`; myopic `bayes` `13.1%`): on three `mixed, alpha = 0.05` sessions
-   (`dice-s4cd36679`, `urn-s1a338c29`, `transform-s156859d7`), `hydrogen@high` tracked myopic
-   `bayes` into a zero-fill freeze-out (`+7.56` vs. `+7.79` on `dice-s4cd36679`), while
-   `neon@medium` and `carbon@medium` probed tighter in round 1 (`9.5–10.1` vs. myopic
-   `16.1–16.4`), revealed `alpha = 0.05`, and earned `+29.30` and `+29.19`. (Inventory risk is
-   unpriced beyond the `+/-3` cap, so inventory penalties play no role.) *Hypothesis:* Faithfully
-   solving single-step myopic Bayes causes fast models to inherit `bayes`'s freeze-out trap,
-   whereas larger tiers implicitly probe like one-step lookahead.
-3. **`carbon@medium` (88.7) did not beat `neon@medium` (89.5) on `core-v2` despite 4.5x higher
-   weekly quota:** *Proved from traces:* After leading `pilot-v2` (`91.9` vs. `89.9`),
-   `carbon@medium` tied `neon@medium` on `core-v2` `mixed` (`86.4` vs. `86.5`) with slightly
-   tighter pricing error (`0.5` vs. `0.7` pts), while trailing by `1.8` pts on `open` (`92.2`
-   vs. `94.0`, higher adverse selection `1.63` vs. `1.20 sd/session`; paired `p = 0.425`).
-   *Hypothesis:* Both sit within ~1–2 points of the `~91` information ceiling, so the `0.7`-point
-   flip is consistent with single-run variance near saturation.
+   `neon@medium` 89.5 / 88.5 on `core-v2`):** *Proved from traces:* Both achieved near-identical
+   single-step pricing shortfall (`0.7` pooled pts for `hydrogen@high` and `neon@medium` `#r1`, `0.6`
+   for `#r2`, vs. `2.5–2.6` for Fable 5.2 @high) and matched on `open` (`91.9` vs. `94.0` /
+   `91.9`). The `~9`-point `mixed` gap (`77.4` vs. `86.5` / `86.3`; run-averaged Family A paired
+   `p = 0.079`, Holm `p = 0.395`) comes almost entirely from the **information gap** (`21.4` vs.
+   `12.8` / `13.2` pts) and `mixed` expected fill rate (`15.6%` vs. `19.2%`; myopic `bayes`
+   `13.1%`): on three `mixed, alpha = 0.05` sessions (`dice-s4cd36679`, `urn-s1a338c29`,
+   `transform-s156859d7`), `hydrogen@high` tracked myopic `bayes` into a zero-fill freeze-out
+   (`+7.56` vs. `+7.79` on `dice-s4cd36679`), while `neon@medium` and `carbon@medium` probed
+   tighter in round 1 (`9.5–10.1` vs. myopic `16.1–16.4`), revealed `alpha = 0.05`, and earned
+   `+29.30` and `+29.19`. (Inventory risk is unpriced beyond the `+/-3` cap, so inventory penalties
+   play no role.) *Hypothesis:* Faithfully solving single-step myopic Bayes causes fast models to
+   inherit `bayes`'s freeze-out trap, whereas larger tiers implicitly probe like one-step
+   lookahead.
+3. **`carbon@medium` (88.7) did not beat `neon@medium` (89.5 / 88.5, mean 89.0) on `core-v2`
+   despite 4.5x higher weekly quota:** *Proved from traces:* After leading `pilot-v2` (`91.9` vs.
+   `89.9`), `carbon@medium` tied `neon@medium` on `core-v2` `mixed` (`86.4` vs. `86.5` / `86.3`)
+   with slightly tighter pricing error (`0.5` vs. `0.7` / `0.6` pts), while `neon@medium` reproduced
+   within `0.93` points (`89.5` `#r1` vs. `88.5` `#r2`, run SD `0.66`, `open` `94.0` vs. `91.9`;
+   paired vs. `carbon@medium` `p = 0.761`, Holm `p = 1.000`). *Hypothesis:* Both sit within ~1–2
+   points of the `~91` information ceiling, so the `0.7`-point ordering flip between `pilot-v2` and
+   `core-v2` is consistent with single-run variance near saturation.
 4. **`helium@high` used +61% more tokens than `hydrogen@high` on `pilot-v2`:** *Proved from
    traces:* `gemini-helium-high` averaged `23,242` output tokens/quote (`22,485` thinking, `-5%`
    weekly quota) vs. `14,456` (`14,035` thinking, `-2%` weekly) for `hydrogen@high`, scoring
@@ -331,9 +339,11 @@ frontiers, and episode plots are preserved verbatim in **[docs/core-v1.md](docs/
   frontier Gemini 4 arms now sit within `~1–2` points of `core-v2`'s `~91` theoretical ceiling.
   Both suites remain sharp for small, fast, and local models, while future frontier separation will
   need non-stationary regimes, inventory risk/skew, and linked multi-asset or options quoting (`v3`).
-- **Single-run variance on new arms:** Gemini 4 and Helium arms currently have one run each; as
-  `core-v1` and `core-v2` Fable/Opus replicates showed, run-to-run drift is ~1–4 points, so small
-  gaps near the top (such as `89.5` vs. `88.7`) are not settled by a single run.
+- **Limited replicates on new arms:** Gemini 4 Neon @medium now has two `core-v2` runs (`89.5`
+  and `88.5`, `0.93`-point spread, run SD `0.66`), whereas Carbon @medium, Hydrogen @high, and
+  Helium @high have one run each; as `core-v1` and `core-v2` Fable/Opus replicates showed,
+  run-to-run drift is ~0.3–4 points, so small gaps near the top (such as `89.0` vs. `88.7`) are
+  not settled without multi-run replicates.
 - **Disclosed noise model:** Even in `core-v2` where α is hidden, the discrete α grid and noise
   scale `s` are disclosed in the prompt.
 

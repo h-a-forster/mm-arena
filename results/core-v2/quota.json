@@ -6,6 +6,13 @@
     "wall_min": 200.6,
     "notes": "6 workers (57->49% wk)"
   },
+  "agy-cli:gemini-4-neon-medium#r2": {
+    "weekly_pct": 8.0,
+    "five_hour_pct": "~34 (across 5h reset)",
+    "median_s": 63.4,
+    "wall_min": 217.7,
+    "notes": "6 workers, --no-cache, resumed across pause (12->4% wk)"
+  },
   "agy-cli:gemini-4-carbon-medium": {
     "weekly_pct": 36.0,
     "five_hour_pct": "~143 (across 5h resets)",
