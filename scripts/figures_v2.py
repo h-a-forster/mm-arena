@@ -53,6 +53,10 @@ def _save_v2(fig: Any, path: Path) -> list[Path]:
         meta = {"Date": None} if ext == "svg" else None
         with matplotlib.rc_context({"svg.hashsalt": "mm-arena"}):
             fig.savefig(p, dpi=DPI_V2, facecolor=SURFACE, metadata=meta)
+        if ext == "svg":
+            raw = p.read_bytes()
+            if b"\r\n" in raw:
+                p.write_bytes(raw.replace(b"\r\n", b"\n"))
         out.append(p)
     return out
 
@@ -85,56 +89,148 @@ def _boxes_overlap(
     return not (a[2] <= b[0] or a[0] >= b[2] or a[3] <= b[1] or a[1] >= b[3])
 
 
+def _seg_intersects_box(
+    p0: tuple[float, float],
+    p1: tuple[float, float],
+    box: tuple[float, float, float, float],
+) -> bool:
+    """True if line segment p0->p1 intersects axis-aligned rectangle (x0, y0, x1, y1)."""
+    x0, y0, x1, y1 = box
+    dx = p1[0] - p0[0]
+    dy = p1[1] - p0[1]
+    t0, t1 = 0.0, 1.0
+    for p, q in (
+        (-dx, p0[0] - x0),
+        (dx, x1 - p0[0]),
+        (-dy, p0[1] - y0),
+        (dy, y1 - p0[1]),
+    ):
+        if p == 0.0:
+            if q < 0.0:
+                return False
+        else:
+            r = q / p
+            if p < 0.0:
+                if r > t1:
+                    return False
+                if r > t0:
+                    t0 = r
+            else:
+                if r < t0:
+                    return False
+                if r < t1:
+                    t1 = r
+    return t0 <= t1
+
+
+def _segs_cross(
+    a0: tuple[float, float],
+    a1: tuple[float, float],
+    b0: tuple[float, float],
+    b1: tuple[float, float],
+) -> bool:
+    """True if two line segments strictly cross or touch."""
+
+    def orient(p: tuple[float, float], q: tuple[float, float], r: tuple[float, float]) -> float:
+        return (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
+
+    o1, o2 = orient(a0, a1, b0), orient(a0, a1, b1)
+    o3, o4 = orient(b0, b1, a0), orient(b0, b1, a1)
+    return (o1 * o2 < 0.0) and (o3 * o4 < 0.0)
+
+
 def _place_labels(
     ax: Any,
     items: Sequence[Mapping[str, Any]],
     reserved: Sequence[tuple[float, float, float, float]] = (),
     fontsize: float = 7.8,
 ) -> None:
-    """Deterministically place scatter labels without box overlaps, adding leader lines if moved."""
+    """Deterministically place scatter labels without box or leader-line collisions."""
     if not items:
         return
-    # Approximate character width & line height in normalized axes coordinates.
-    bbox = ax.get_position()
-    fig_w, fig_h = ax.figure.get_size_inches()
-    ax_w = max(bbox.width * fig_w, 3.0)
-    ax_h = max(bbox.height * fig_h, 3.0)
-    char_w = (fontsize * 0.60 / 72.0) / ax_w
-    line_h = (fontsize * 1.65 / 72.0) / ax_h
+    # Trigger layout with an Agg canvas so get_window_extent() reflects exact rendered text sizes.
+    if not hasattr(ax.figure.canvas, "get_renderer"):
+        from matplotlib.backends.backend_agg import FigureCanvasAgg
+
+        FigureCanvasAgg(ax.figure)
+    ax.figure.canvas.draw()
+    renderer = ax.figure.canvas.get_renderer()
+    inv = ax.transAxes.inverted()
     pad_x = 0.012
     pad_y = 0.010
 
     occupied: list[tuple[float, float, float, float]] = list(reserved)
+    leader_segs: list[tuple[tuple[float, float], tuple[float, float]]] = []
     pts_norm = [_data_to_norm(ax, it["x"], it["y"]) for it in items]
-    # Reserve exclusion zones around every scatter point so labels never sit on markers.
-    dot_r_x = 0.020
-    dot_r_y = 0.024
+    # Reserve exclusion zones so labels never sit on or steal another marker's close slot.
+    own_r_x, own_r_y = 0.014, 0.018
+    dot_r_x, dot_r_y = 0.032, 0.052
+    own_boxes = [(ux - own_r_x, uy - own_r_y, ux + own_r_x, uy + own_r_y) for ux, uy in pts_norm]
     dot_boxes = [(ux - dot_r_x, uy - dot_r_y, ux + dot_r_x, uy + dot_r_y) for ux, uy in pts_norm]
+    # Marker disc for leader-line clearance checks (matches actual rendered scatter radius).
+    disc_r_x, disc_r_y = 0.011, 0.014
+    disc_boxes = [
+        (ux - disc_r_x, uy - disc_r_y, ux + disc_r_x, uy + disc_r_y) for ux, uy in pts_norm
+    ]
 
     # Candidate offsets in normalized axes coordinates: (dux, duy, ha).
     # Close offsets clear both the point's own dot and horizontal dashed Pareto segments.
     candidates: list[tuple[float, float, str]] = [
-        (0.026, 0.022, "left"),
-        (-0.026, 0.022, "right"),
-        (0.026, -0.028, "left"),
-        (-0.026, -0.028, "right"),
-        (0.0, 0.044, "center"),
-        (0.0, -0.046, "center"),
-        (0.015, -0.052, "right"),
-        (-0.015, -0.052, "left"),
-        (0.015, 0.052, "right"),
-        (-0.015, 0.052, "left"),
+        (0.024, 0.030, "left"),
+        (-0.024, 0.030, "right"),
+        (0.024, -0.034, "left"),
+        (-0.024, -0.034, "right"),
+        (0.0, 0.048, "center"),
+        (0.0, -0.050, "center"),
+        (0.018, -0.056, "right"),
+        (-0.018, -0.056, "left"),
+        (0.018, 0.056, "right"),
+        (-0.018, 0.056, "left"),
     ]
-    for ring in (0.062, 0.102, 0.148, 0.198, 0.252, 0.312):
-        for dy in (0.024, -0.032, 0.065, -0.068, 0.110, -0.112, 0.155, -0.158, 0.200, -0.202):
+    for ring in (0.062, 0.100, 0.145, 0.195, 0.250, 0.310, 0.375, 0.445):
+        for dy in (
+            0.034,
+            -0.038,
+            0.072,
+            -0.075,
+            0.115,
+            -0.118,
+            0.162,
+            -0.165,
+            0.212,
+            -0.215,
+            0.268,
+            -0.272,
+            0.330,
+            -0.335,
+        ):
             candidates.append((ring, dy, "left"))
             candidates.append((-ring, dy, "right"))
+            candidates.append((ring, dy, "center"))
+            candidates.append((-ring, dy, "center"))
         candidates.append((0.0, ring, "center"))
         candidates.append((0.0, -ring, "center"))
-        candidates.append((0.015, -ring, "right"))
-        candidates.append((0.015, ring, "right"))
-        candidates.append((-0.015, -ring, "left"))
-        candidates.append((-0.015, ring, "left"))
+        for dx_shift in (0.020, 0.055, 0.095, 0.140):
+            candidates.append((dx_shift, -ring, "right"))
+            candidates.append((dx_shift, ring, "right"))
+            candidates.append((-dx_shift, -ring, "left"))
+            candidates.append((-dx_shift, ring, "left"))
+
+    # Measure exact rendered text widths/heights in axes-fraction coordinates.
+    sizes: list[tuple[float, float]] = []
+    for it in items:
+        probe = ax.text(
+            0.5,
+            0.5,
+            str(it["text"]),
+            transform=ax.transAxes,
+            fontsize=fontsize,
+            fontweight="bold" if it.get("bold") else "normal",
+            alpha=0.0,
+        )
+        bb = inv.transform_bbox(probe.get_window_extent(renderer=renderer))
+        probe.remove()
+        sizes.append((float(bb.width) + 2 * pad_x, float(bb.height) + 2 * pad_y))
 
     # Place highest-priority (e.g. Pareto front) and highest-y items first.
     order = sorted(
@@ -146,13 +242,21 @@ def _place_labels(
         it = items[idx]
         ux, uy = pts_norm[idx]
         text = str(it["text"])
-        w = len(text) * char_w + 2 * pad_x
-        h = line_h + pad_y
+        w, h = sizes[idx]
+        own_box = own_boxes[idx]
+        other_dots = [db for j, db in enumerate(dot_boxes) if j != idx]
+        other_discs = [db for j, db in enumerate(disc_boxes) if j != idx]
+
+        # Also allow cleanly aligned margin slots if local rings are crowded.
+        cand_list = list(candidates)
+        for ty_m in (0.94, 0.86, 0.78, 0.70, 0.62, 0.54, 0.46, 0.38, 0.30, 0.22):
+            cand_list.append((0.985 - ux, ty_m - uy, "right"))
+            cand_list.append((0.015 - ux, ty_m - uy, "left"))
 
         best: tuple[float, float, str, tuple[float, float, float, float]] | None = None
         best_penalty = math.inf
-        # Pass 1: strictly avoid both occupied label boxes AND all marker discs.
-        for dux, duy, ha in candidates:
+        # Pass 1: strictly avoid label boxes, marker discs, and leader-line intersections.
+        for dux, duy, ha in cand_list:
             tx = ux + dux
             ty = uy + duy
             if ha == "left":
@@ -162,23 +266,44 @@ def _place_labels(
             else:
                 bx0, bx1 = tx - w / 2, tx + w / 2
             by0, by1 = ty - h / 2, ty + h / 2
-            if bx0 < 0.01 or bx1 > 0.99 or by0 < 0.02 or by1 > 0.98:
+            if bx0 < 0.01 or bx1 > 0.995 or by0 < 0.02 or by1 > 0.99:
                 continue
             box = (bx0, by0, bx1, by1)
             if any(_boxes_overlap(box, o) for o in occupied):
                 continue
-            if any(_boxes_overlap(box, db) for db in dot_boxes):
+            if _boxes_overlap(box, own_box) or any(_boxes_overlap(box, db) for db in other_dots):
+                continue
+            if any(_seg_intersects_box(s0, s1, box) for s0, s1 in leader_segs):
                 continue
             dist = math.hypot(dux, duy)
-            if dist < best_penalty:
-                best_penalty = dist
+            if dist > 0.044:
+                seg_ends = (((bx0 + bx1) / 2.0, (by0 + by1) / 2.0), (tx, ty))
+                if any(_seg_intersects_box((ux, uy), se, o) for se in seg_ends for o in occupied):
+                    continue
+                if any(
+                    _seg_intersects_box((ux, uy), se, db) for se in seg_ends for db in other_discs
+                ):
+                    continue
+                if any(
+                    _segs_cross((ux, uy), se, s0, s1) for se in seg_ends for s0, s1 in leader_segs
+                ):
+                    continue
+            # Prefer placements that do not park directly above/below another marker and trap it.
+            trap_pen = 0.30 * sum(
+                1
+                for j, (ox, oy) in enumerate(pts_norm)
+                if j != idx and bx0 <= ox <= bx1 and abs(oy - ty) < 0.12
+            )
+            score = dist + trap_pen
+            if score < best_penalty:
+                best_penalty = score
                 best = (tx, ty, ha, box)
-                if dist <= 0.045:
+                if score <= 0.044:
                     break
 
         if best is None:
-            # Pass 2: allow dot overlap only if strictly unavoidable, minimizing hits + distance.
-            for dux, duy, ha in candidates:
+            # Pass 2: minimize all collision penalties + distance.
+            for dux, duy, ha in cand_list:
                 tx, ty = ux + dux, uy + duy
                 if ha == "left":
                     bx0, bx1 = tx, tx + w
@@ -191,8 +316,39 @@ def _place_labels(
                     continue
                 box = (bx0, by0, bx1, by1)
                 lbl_hits = sum(1 for o in occupied if _boxes_overlap(box, o))
-                dot_hits = sum(1 for db in dot_boxes if _boxes_overlap(box, db))
-                penalty = lbl_hits * 10.0 + dot_hits * 2.0 + math.hypot(dux, duy)
+                dot_hits = int(_boxes_overlap(box, own_box)) + sum(
+                    1 for db in other_dots if _boxes_overlap(box, db)
+                )
+                seg_box_hits = sum(1 for s0, s1 in leader_segs if _seg_intersects_box(s0, s1, box))
+                dist = math.hypot(dux, duy)
+                own_box_hits = 0
+                own_disc_hits = 0
+                own_cross_hits = 0
+                if dist > 0.044:
+                    seg_ends = (((bx0 + bx1) / 2.0, (by0 + by1) / 2.0), (tx, ty))
+                    own_box_hits = sum(
+                        1
+                        for o in occupied
+                        if any(_seg_intersects_box((ux, uy), se, o) for se in seg_ends)
+                    )
+                    own_disc_hits = sum(
+                        1
+                        for db in other_discs
+                        if any(_seg_intersects_box((ux, uy), se, db) for se in seg_ends)
+                    )
+                    own_cross_hits = sum(
+                        1
+                        for s0, s1 in leader_segs
+                        if any(_segs_cross((ux, uy), se, s0, s1) for se in seg_ends)
+                    )
+                penalty = (
+                    lbl_hits * 25.0
+                    + dot_hits * 25.0
+                    + (seg_box_hits + own_box_hits) * 20.0
+                    + own_disc_hits * 12.0
+                    + own_cross_hits * 4.0
+                    + dist
+                )
                 if penalty < best_penalty:
                     best_penalty = penalty
                     best = (tx, ty, ha, box)
@@ -201,6 +357,9 @@ def _place_labels(
         tx, ty, ha, box = best
         occupied.append(box)
         dist = math.hypot(tx - ux, ty - uy)
+        if dist > 0.044:
+            leader_segs.append(((ux, uy), ((box[0] + box[2]) / 2.0, (box[1] + box[3]) / 2.0)))
+            leader_segs.append(((ux, uy), (tx, ty)))
         arrow = (
             {
                 "arrowstyle": "-",
@@ -210,7 +369,7 @@ def _place_labels(
                 "shrinkA": 2,
                 "shrinkB": 4,
             }
-            if dist > 0.042
+            if dist > 0.044
             else None
         )
         ax.annotate(
@@ -531,6 +690,12 @@ def plot_v2_learning(
     rows = _primary_rows(summary)
     extra: dict[str, str] = {}
     fig, (ax1, ax2) = _figure(12.2, 5.4, ncols=2)
+    _header(
+        fig,
+        f"{summary['suite']}: Learning and speed trade-offs",
+        "Primary LLM runs alongside key baselines; "
+        "right-panel bold labels sit on the latency frontier",
+    )
 
     # Panel 1: score vs learning response
     p1_items: list[dict[str, Any]] = []
@@ -565,9 +730,9 @@ def plot_v2_learning(
     ax1.axhline(0, color=INK_2, linewidth=0.8)
     ax1.axvline(0, color=MUTED, linewidth=0.8, linestyle=":")
     ax1.axvline(1.0, color=SERIES_2, linewidth=0.9, linestyle="--")
-    ax1.set_xlim(-0.15, 1.32)
+    ax1.set_xlim(-0.15, 1.48)
     y1_lo = min(-8.0, min(p1_scores) - 8.0) if p1_scores else -8.0
-    y1_hi = max(107.0, max(p1_scores) + 8.0) if p1_scores else 107.0
+    y1_hi = max(110.0, max(p1_scores) + 10.0) if p1_scores else 110.0
     ax1.set_ylim(y1_lo, y1_hi)
     ax1.set_xlabel("learning response (1 = tracks Bayes half-width)")
     ax1.set_ylabel("pooled score, % of oracle")
@@ -651,12 +816,6 @@ def plot_v2_learning(
     ax2.set_xlabel("seconds per quote (mean provider latency, log)")
     ax2.set_ylabel("pooled score, % of oracle")
     _panel_title(ax2, "Score vs mean latency (dashed: Pareto frontier)")
-
-    _header(
-        fig,
-        f"{summary['suite']}: Learning and speed trade-offs",
-        "Primary LLM runs alongside key baselines; bold labels sit on the latency frontier",
-    )
     _save_v2(fig, path)
 
 
@@ -740,6 +899,14 @@ def plot_v2_pareto(
         return
     extra: dict[str, str] = {}
     fig, axes = _figure(12.6, 5.5, ncols=2)
+    has_reps = any(r["runs"] > 1 for r in rows)
+    rep_note = " *mean across replicate runs." if has_reps else ""
+    _header(
+        fig,
+        f"{summary['suite']}: Efficiency Pareto frontier",
+        "Filled markers & bold labels sit on the Pareto frontier; hollow markers are dominated "
+        f"(no invented USD pricing).{rep_note}",
+    )
     panels = (
         (
             "out_tokens",
@@ -772,7 +939,7 @@ def plot_v2_pareto(
         x_max = max(p[xkey] for p in pts) * 1.45
         x_min = min(p[xkey] for p in pts) * 0.72
         y_lo = min(-8.0, min(p["score"] for p in pts) - 8.0)
-        y_hi = max(108.0, max(p["score"] for p in pts) + 14.0)
+        y_hi = max(112.0, max(p["score"] for p in pts) + 18.0)
 
         ax.set_xscale("log")
         ax.set_xlim(x_min, x_max)
@@ -784,16 +951,16 @@ def plot_v2_pareto(
             ax.axhline(ceil["value"], color=MUTED, linewidth=0.9, linestyle=":", zorder=2)
             _, cu = _data_to_norm(ax, x_max, ceil["hi"])
             ax.text(
-                0.99,
+                0.015,
                 ceil["hi"] + 0.8,
                 f"ceiling ~{ceil['value']:.0f}",
                 transform=ax.get_yaxis_transform(),
-                ha="right",
+                ha="left",
                 va="bottom",
                 fontsize=7.5,
                 color=INK_2,
             )
-            reserved.append((0.76, cu, 1.0, cu + 0.055))
+            reserved.append((0.0, cu, 0.24, cu + 0.055))
         if bayes_sc is not None:
             ax.axhline(bayes_sc, color=MUTED, linewidth=0.8, linestyle=":", zorder=2)
             _, bu = _data_to_norm(ax, x_min, bayes_sc)
@@ -858,14 +1025,6 @@ def plot_v2_pareto(
         _panel_title(ax, title)
         _place_labels(ax, label_items, reserved=reserved, fontsize=7.6)
 
-    has_reps = any(r["runs"] > 1 for r in rows)
-    rep_note = " *mean across replicate runs." if has_reps else ""
-    _header(
-        fig,
-        f"{summary['suite']}: Efficiency Pareto frontier",
-        "Filled markers & bold labels sit on the Pareto frontier; hollow markers are dominated "
-        f"(no invented USD pricing).{rep_note}",
-    )
     _save_v2(fig, path)
 
 

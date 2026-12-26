@@ -677,6 +677,344 @@
       "width_ratio": 0.9819487217037035
     },
     {
+      "agent": "agy-cli:gemini-4-neon-high",
+      "alpha_mass": [
+        0.33333333333333337,
+        0.5311830101401112,
+        0.5846049949003118,
+        0.6506956184473893,
+        0.7046086973745237,
+        0.7784932387645449
+      ],
+      "by_regime": {
+        "mixed": {
+          "0": {
+            "alpha": 0.05,
+            "per_session": 4.8679293326545245,
+            "sessions": 10,
+            "share": 90.63389637616878
+          },
+          "1": {
+            "alpha": 0.5,
+            "per_session": 0.9262878142181625,
+            "sessions": 10,
+            "share": 84.70023256412951
+          },
+          "2": {
+            "alpha": 0.9,
+            "per_session": -0.020150019814105434,
+            "sessions": 10,
+            "share": -11.23971154614888
+          }
+        },
+        "open": {
+          "0": {
+            "alpha": 0.05,
+            "per_session": 6.181130315695182,
+            "sessions": 5,
+            "share": 96.61194068694098
+          },
+          "1": {
+            "alpha": 0.5,
+            "per_session": 1.8759051991025486,
+            "sessions": 5,
+            "share": 86.38515269704864
+          },
+          "2": {
+            "alpha": 0.9,
+            "per_session": 0.16392124513150405,
+            "sessions": 5,
+            "share": 61.729075465187435
+          }
+        }
+      },
+      "computed": false,
+      "cost_usd": null,
+      "gradient": {
+        "hi": 13.523343161610706,
+        "lo": -1.7973440797510736,
+        "p_le0": 0.063968015992004,
+        "value": 6.141560112905367
+      },
+      "invalid_rate": 0.0,
+      "learning_response": {
+        "hi": 0.9092364365048061,
+        "lo": 0.654444968986909,
+        "p_le0": 0.001996007984031936,
+        "value": 0.7836149751454892
+      },
+      "llm": true,
+      "mid_error": 0.17820578124334988,
+      "no_quote_rate": 0.0,
+      "output_tokens_per_quote": 26786.92685185185,
+      "per_session": {
+        "cards-s00a01494/0": 6.1487766965351005,
+        "cards-s02c40e85/0": 2.1311944571113624,
+        "cards-s1af5a0b6/0": -0.2079786556905276,
+        "cards-s1e9c93a8/0": 0.11510423490214546,
+        "cards-s6d95d1de/0": 4.959433719241487,
+        "cards-s9a45264d/0": -0.019053163416851635,
+        "cards-sd1848fb8/0": 0.7363214701280996,
+        "cards-sd8bae405/0": 5.0021588847842535,
+        "cards-se0594d19/0": 0.8317426899399024,
+        "coin-s2831744a/0": 0.03774782673574315,
+        "coin-s386c47ad/0": 4.620435405785393,
+        "coin-s405c7bc7/0": 1.4105176522761622,
+        "coin-s674071ba/0": 6.267299573969326,
+        "coin-s853044e6/0": 2.457627650484408,
+        "coin-s884d2ddc/0": 0.19712516161016844,
+        "coin-sc87cc579/0": 0.4059172875793483,
+        "coin-sd88995fe/0": 4.627308882065675,
+        "coin-sf915020d/0": 0.062280561059703116,
+        "dice-s0b689917/0": -0.10398681661967658,
+        "dice-s2c69ade9/0": -0.5258045161789497,
+        "dice-s368eb9f0/0": 6.053160227162359,
+        "dice-s4529b8f8/0": 0.23843186103216893,
+        "dice-s4cd36679/0": 4.61120305028223,
+        "dice-s4f0baaab/0": 0.9606749256787065,
+        "dice-s63a29e02/0": 5.023170593897044,
+        "dice-sa9da5cbb/0": 0.5664997252034407,
+        "dice-se21bb256/0": 1.7700955976065633,
+        "transform-s018a8bc0/0": 0.39599232830340203,
+        "transform-s136ddc8d/0": 0.33504298433054175,
+        "transform-s156859d7/0": 4.914634624070482,
+        "transform-s394cc800/0": 0.7727776016215968,
+        "transform-s47ea29de/0": 0.2519528977991216,
+        "transform-s4a0e1a5c/0": 1.9768774974987753,
+        "transform-s8d2a25b2/0": 6.22828061702305,
+        "transform-sd74e1acf/0": 4.845219713770092,
+        "transform-sde0e5385/0": 1.3691899858377092,
+        "urn-s1a338c29/0": 5.1216461794620205,
+        "urn-s210d6220/0": 1.3713994371808573,
+        "urn-s3ec2a850/0": 1.0437307928116337,
+        "urn-s42744d5a/0": 0.03232997468406072,
+        "urn-s46f9da45/0": -0.14463425893226883,
+        "urn-s6378eff6/0": 6.208134463786073,
+        "urn-s69c85863/0": 4.9540822731865735,
+        "urn-s77f6ec8d/0": -0.04644439210231485,
+        "urn-sf5abfde1/0": 0.8378373667358019
+      },
+      "pooled": {
+        "hi": 92.69260207760057,
+        "lo": 84.80239187722317,
+        "p_le0": 0.0004997501249375312,
+        "value": 89.36098895646771
+      },
+      "probing_share": 0.729050279329609,
+      "quotes": 1080,
+      "replicate": 1,
+      "sessions": 45,
+      "setup": "agy-cli:gemini-4-neon-high",
+      "share_of_ref": {},
+      "shortfall": {
+        "mixed": {
+          "information": 13.985151968971817,
+          "path": -2.878557787290807,
+          "pricing": 1.619320009045093,
+          "residual": 0.36580980223793247,
+          "shortfall": 13.091723992964035
+        },
+        "open": {
+          "information": 9.085400326028768,
+          "path": -2.7614099866741295,
+          "pricing": 0.5327875807707002,
+          "residual": 0.09338595993333308,
+          "shortfall": 6.950163880058675
+        },
+        "pooled": {
+          "information": 12.028371593511055,
+          "path": -2.8317732696295375,
+          "pricing": 1.1853989681671904,
+          "residual": 0.2570137514835996,
+          "shortfall": 10.639011043532308
+        }
+      },
+      "tiers": {
+        "mixed": {
+          "hi": 91.59551091470888,
+          "lo": 80.55566165146507,
+          "p_le0": 0.0004997501249375312,
+          "value": 86.90827600703597
+        },
+        "open": {
+          "hi": 96.45321319164755,
+          "lo": 85.78230517763991,
+          "p_le0": 0.0004997501249375312,
+          "value": 93.04983611994133
+        }
+      },
+      "width_ratio": 0.9408034760861931
+    },
+    {
+      "agent": "agy-cli:gemini-4-neon-medium#r3",
+      "alpha_mass": [
+        0.33333333333333337,
+        0.48753329680793467,
+        0.5699074026675718,
+        0.6361486742253646,
+        0.679619253355745,
+        0.7452657335587304
+      ],
+      "by_regime": {
+        "mixed": {
+          "0": {
+            "alpha": 0.05,
+            "per_session": 4.74134343955909,
+            "sessions": 10,
+            "share": 88.27704771763655
+          },
+          "1": {
+            "alpha": 0.5,
+            "per_session": 0.9930208436429206,
+            "sessions": 10,
+            "share": 90.80233498329687
+          },
+          "2": {
+            "alpha": 0.9,
+            "per_session": 0.0393741086108511,
+            "sessions": 10,
+            "share": 21.962937369565584
+          }
+        },
+        "open": {
+          "0": {
+            "alpha": 0.05,
+            "per_session": 6.030398629290794,
+            "sessions": 5,
+            "share": 94.25598311886219
+          },
+          "1": {
+            "alpha": 0.5,
+            "per_session": 1.9554447289994201,
+            "sessions": 5,
+            "share": 90.0479361036301
+          },
+          "2": {
+            "alpha": 0.9,
+            "per_session": 0.1708709746547882,
+            "sessions": 5,
+            "share": 64.34618820039931
+          }
+        }
+      },
+      "computed": false,
+      "cost_usd": null,
+      "gradient": {
+        "hi": 10.53621268381479,
+        "lo": 0.16807705828230085,
+        "p_le0": 0.02348825587206397,
+        "value": 5.419372833791812
+      },
+      "invalid_rate": 0.0,
+      "learning_response": {
+        "hi": 0.981336112216253,
+        "lo": 0.8714303241575074,
+        "p_le0": 0.001996007984031936,
+        "value": 0.9242780674076021
+      },
+      "llm": true,
+      "mid_error": 0.20172893820723856,
+      "no_quote_rate": 0.0,
+      "output_tokens_per_quote": 10329.172222222222,
+      "per_session": {
+        "cards-s00a01494/0": 6.047395948946252,
+        "cards-s02c40e85/0": 2.058166104816468,
+        "cards-s1af5a0b6/0": -0.152085320329148,
+        "cards-s1e9c93a8/0": 0.08751868618783469,
+        "cards-s6d95d1de/0": 4.865203491599001,
+        "cards-s9a45264d/0": 0.06840205547938548,
+        "cards-sd1848fb8/0": 0.899782947096086,
+        "cards-sd8bae405/0": 4.928192032729682,
+        "cards-se0594d19/0": 0.7939874162000372,
+        "coin-s2831744a/0": 0.03874317883156859,
+        "coin-s386c47ad/0": 4.454943205370581,
+        "coin-s405c7bc7/0": 1.384959895259378,
+        "coin-s674071ba/0": 6.1007731266640475,
+        "coin-s853044e6/0": 2.4002102777031706,
+        "coin-s884d2ddc/0": 0.17912181242042563,
+        "coin-sc87cc579/0": 1.1888775272289387,
+        "coin-sd88995fe/0": 4.356784512014023,
+        "coin-sf915020d/0": 0.13498626834634236,
+        "dice-s0b689917/0": -0.06572324897262359,
+        "dice-s2c69ade9/0": -0.1839099751891151,
+        "dice-s368eb9f0/0": 5.870894853316252,
+        "dice-s4529b8f8/0": 0.3952194558445461,
+        "dice-s4cd36679/0": 4.868761285774777,
+        "dice-s4f0baaab/0": 0.7364497916662184,
+        "dice-s63a29e02/0": 5.128452900782204,
+        "dice-sa9da5cbb/0": 0.3804697704998693,
+        "dice-se21bb256/0": 1.813630264121445,
+        "transform-s018a8bc0/0": 0.4132926892656191,
+        "transform-s136ddc8d/0": 0.345351164247295,
+        "transform-s156859d7/0": 4.7858038722888985,
+        "transform-s394cc800/0": 1.0966769836783894,
+        "transform-s47ea29de/0": 0.2405721652598879,
+        "transform-s4a0e1a5c/0": 1.9580889049545669,
+        "transform-s8d2a25b2/0": 6.137655056129695,
+        "transform-sd74e1acf/0": 4.566824924589205,
+        "transform-sde0e5385/0": 1.3623372705842165,
+        "urn-s1a338c29/0": 4.605254392661726,
+        "urn-s210d6220/0": 1.2298833734109895,
+        "urn-s3ec2a850/0": 1.5471280934014509,
+        "urn-s42744d5a/0": -0.08041913685562745,
+        "urn-s46f9da45/0": -0.05532562899048803,
+        "urn-s6378eff6/0": 5.995274161397722,
+        "urn-s69c85863/0": 4.8532137777808,
+        "urn-s77f6ec8d/0": -0.11764820616345065,
+        "urn-sf5abfde1/0": 0.8567834608050835
+      },
+      "pooled": {
+        "hi": 91.5932732677536,
+        "lo": 86.03627321286169,
+        "p_le0": 0.0004997501249375312,
+        "value": 89.06762599822756
+      },
+      "probing_share": 0.34269662921348315,
+      "quotes": 1080,
+      "replicate": 3,
+      "sessions": 45,
+      "setup": "agy-cli:gemini-4-neon-medium",
+      "share_of_ref": {},
+      "shortfall": {
+        "mixed": {
+          "information": 12.596084246446804,
+          "path": 0.08035897472182782,
+          "pricing": 0.7377421691098655,
+          "residual": -0.3175134441923995,
+          "shortfall": 13.096671946086095
+        },
+        "open": {
+          "information": 7.26689881293626,
+          "path": -0.057971599862567544,
+          "pricing": 0.25553352495862636,
+          "residual": 0.21283837426197302,
+          "shortfall": 7.67729911229429
+        },
+        "pooled": {
+          "information": 10.467803828702781,
+          "path": 0.025114837182160583,
+          "pricing": 0.5451657937109838,
+          "residual": -0.10571045782346199,
+          "shortfall": 10.932374001772464
+        }
+      },
+      "tiers": {
+        "mixed": {
+          "hi": 90.5787877834305,
+          "lo": 82.30613958057775,
+          "p_le0": 0.0004997501249375312,
+          "value": 86.9033280539139
+        },
+        "open": {
+          "hi": 94.28164563329835,
+          "lo": 88.59431617261059,
+          "p_le0": 0.0004997501249375312,
+          "value": 92.32270088770571
+        }
+      },
+      "width_ratio": 0.9815071083175199
+    },
+    {
       "agent": "bayes-lookahead-w4",
       "alpha_mass": [
         0.33333333333333337,
@@ -1013,6 +1351,175 @@
         }
       },
       "width_ratio": 0.9800587737668414
+    },
+    {
+      "agent": "agy-cli:gemini-4-carbon-medium#r2",
+      "alpha_mass": [
+        0.33333333333333337,
+        0.49100606620563525,
+        0.5485351511963851,
+        0.6111712706248865,
+        0.6469197108582743,
+        0.7126001739609445
+      ],
+      "by_regime": {
+        "mixed": {
+          "0": {
+            "alpha": 0.05,
+            "per_session": 4.787862334141735,
+            "sessions": 10,
+            "share": 89.14316314023623
+          },
+          "1": {
+            "alpha": 0.5,
+            "per_session": 0.922532270742896,
+            "sessions": 10,
+            "share": 84.35682374359108
+          },
+          "2": {
+            "alpha": 0.9,
+            "per_session": 0.04972175760219449,
+            "sessions": 10,
+            "share": 27.73487163645312
+          }
+        },
+        "open": {
+          "0": {
+            "alpha": 0.05,
+            "per_session": 6.061244252861644,
+            "sessions": 5,
+            "share": 94.73810457605128
+          },
+          "1": {
+            "alpha": 0.5,
+            "per_session": 1.8832163859094302,
+            "sessions": 5,
+            "share": 86.72183175151858
+          },
+          "2": {
+            "alpha": 0.9,
+            "per_session": 0.14335815509151661,
+            "sessions": 5,
+            "share": 53.9854755684351
+          }
+        }
+      },
+      "computed": false,
+      "cost_usd": null,
+      "gradient": {
+        "hi": 10.778566404031025,
+        "lo": -2.0565796312777183,
+        "p_le0": 0.07146426786606697,
+        "value": 4.844602571346385
+      },
+      "invalid_rate": 0.0,
+      "learning_response": {
+        "hi": 0.9835674942201841,
+        "lo": 0.8863828265690831,
+        "p_le0": 0.001996007984031936,
+        "value": 0.9445573354242088
+      },
+      "llm": true,
+      "mid_error": 0.19322129993653395,
+      "no_quote_rate": 0.0,
+      "output_tokens_per_quote": 11406.669444444444,
+      "per_session": {
+        "cards-s00a01494/0": 6.062580884817229,
+        "cards-s02c40e85/0": 2.0783947445973423,
+        "cards-s1af5a0b6/0": -0.10559445323911708,
+        "cards-s1e9c93a8/0": 0.14724064244801033,
+        "cards-s6d95d1de/0": 4.820011842799103,
+        "cards-s9a45264d/0": 0.008036051284535856,
+        "cards-sd1848fb8/0": 0.8678377842727933,
+        "cards-sd8bae405/0": 4.918875750242436,
+        "cards-se0594d19/0": 0.8616009594881576,
+        "coin-s2831744a/0": -0.04300370022399029,
+        "coin-s386c47ad/0": 4.70492866953778,
+        "coin-s405c7bc7/0": 1.345195266593537,
+        "coin-s674071ba/0": 6.096814169229145,
+        "coin-s853044e6/0": 2.3483516180832344,
+        "coin-s884d2ddc/0": 0.14908010239398,
+        "coin-sc87cc579/0": 0.4429388405333273,
+        "coin-sd88995fe/0": 4.272758351277892,
+        "coin-sf915020d/0": 0.13061614865611476,
+        "dice-s0b689917/0": -0.008798737656173445,
+        "dice-s2c69ade9/0": -0.10872846200641796,
+        "dice-s368eb9f0/0": 6.009924818228252,
+        "dice-s4529b8f8/0": 0.3062133022028785,
+        "dice-s4cd36679/0": 4.780937698309719,
+        "dice-s4f0baaab/0": 0.842267920970476,
+        "dice-s63a29e02/0": 5.091493113179566,
+        "dice-sa9da5cbb/0": 0.4836657802895077,
+        "dice-se21bb256/0": 1.6455382302840116,
+        "transform-s018a8bc0/0": 0.36988150985318047,
+        "transform-s136ddc8d/0": 0.34735308392084946,
+        "transform-s156859d7/0": 4.723975903665599,
+        "transform-s394cc800/0": 0.835213070260136,
+        "transform-s47ea29de/0": 0.20693025222342745,
+        "transform-s4a0e1a5c/0": 1.9605882706034183,
+        "transform-s8d2a25b2/0": 6.207680557010558,
+        "transform-sd74e1acf/0": 4.9750083394013815,
+        "transform-sde0e5385/0": 1.3660467847692155,
+        "urn-s1a338c29/0": 4.7830087832318045,
+        "urn-s210d6220/0": 1.209678266309391,
+        "urn-s3ec2a850/0": 1.3832090659791438,
+        "urn-s42744d5a/0": -0.06354097882249597,
+        "urn-s46f9da45/0": -0.025928335959551557,
+        "urn-s6378eff6/0": 5.929220835023037,
+        "urn-s69c85863/0": 4.807624889772073,
+        "urn-s77f6ec8d/0": -0.09574807359570263,
+        "urn-sf5abfde1/0": 0.9708780339424187
+      },
+      "pooled": {
+        "hi": 91.58365222345371,
+        "lo": 84.84907566813808,
+        "p_le0": 0.0004997501249375312,
+        "value": 88.6330521715743
+      },
+      "probing_share": 0.4117647058823529,
+      "quotes": 1080,
+      "replicate": 2,
+      "sessions": 45,
+      "setup": "agy-cli:gemini-4-carbon-medium",
+      "share_of_ref": {},
+      "shortfall": {
+        "mixed": {
+          "information": 13.146052446950632,
+          "path": -0.5762452605312586,
+          "pricing": 0.5720570854872185,
+          "residual": 0.15983942361919928,
+          "shortfall": 13.301703695525791
+        },
+        "open": {
+          "information": 8.990504696098085,
+          "path": -1.10427214646119,
+          "pricing": 0.3247371593768644,
+          "residual": 0.24613141516564632,
+          "shortfall": 8.45710112417941
+        },
+        "pooled": {
+          "information": 11.486479701080972,
+          "path": -0.7871197544643297,
+          "pricing": 0.4732866144225952,
+          "residual": 0.1943012673864664,
+          "shortfall": 11.366947828425705
+        }
+      },
+      "tiers": {
+        "mixed": {
+          "hi": 91.00719784507923,
+          "lo": 81.60610102259227,
+          "p_le0": 0.0004997501249375312,
+          "value": 86.69829630447421
+        },
+        "open": {
+          "hi": 94.30214645814036,
+          "lo": 86.12461212860315,
+          "p_le0": 0.0004997501249375312,
+          "value": 91.5428988758206
+        }
+      },
+      "width_ratio": 0.9837421236370163
     },
     {
       "agent": "agy-cli:gemini-4-neon-medium#r2",
@@ -4769,6 +5276,26 @@
       "weekly_pct": 8.0
     },
     {
+      "agent": "agy-cli:gemini-4-neon-high",
+      "five_hour_pct": "~91 (across 5h reset)",
+      "median_s": 156.8,
+      "notes": "10 workers, --no-cache (90->66% wk; agy 1.6.4)",
+      "output_tokens_per_quote": 26786.92685185185,
+      "pooled": 89.36098895646771,
+      "wall_min": 336.6,
+      "weekly_pct": 24.0
+    },
+    {
+      "agent": "agy-cli:gemini-4-neon-medium#r3",
+      "five_hour_pct": 37.0,
+      "median_s": 69.1,
+      "notes": "8 workers, --no-cache, resumed across pauses (98->90% wk; 37% in-run 5h, 96->58% overall; agy 1.6.1/1.6.4)",
+      "output_tokens_per_quote": 10329.172222222222,
+      "pooled": 89.06762599822756,
+      "wall_min": 176.3,
+      "weekly_pct": 8.0
+    },
+    {
       "agent": "agy-cli:gemini-4-carbon-medium",
       "five_hour_pct": "~143 (across 5h resets)",
       "median_s": 92.2,
@@ -4777,6 +5304,16 @@
       "pooled": 88.72607676501549,
       "wall_min": 327.0,
       "weekly_pct": 36.0
+    },
+    {
+      "agent": "agy-cli:gemini-4-carbon-medium#r2",
+      "five_hour_pct": "~139 (across 5h resets)",
+      "median_s": 97.3,
+      "notes": "6-8 workers, --no-cache, resumed across 5h resets (66->32% wk; agy 1.6.4)",
+      "output_tokens_per_quote": 11406.669444444444,
+      "pooled": 88.6330521715743,
+      "wall_min": 277.7,
+      "weekly_pct": 34.0
     },
     {
       "agent": "agy-cli:gemini-4-neon-medium#r2",
@@ -4802,22 +5339,49 @@
   "replicates": {
     "pairs": [
       {
+        "a": "agy-cli:gemini-4-carbon-medium",
+        "b": "agy-cli:gemini-4-neon-medium",
+        "df": 2.1177276117552775,
+        "gap": -0.3459944786437035,
+        "p": 0.32630746573879826,
+        "pooled_sd": 0.332530545741763,
+        "t": -1.2681463282714365
+      },
+      {
+        "a": "agy-cli:gemini-4-carbon-medium",
+        "b": "claude-cli:claude-fable-5-2@high",
+        "df": 1.0851779209823846,
+        "gap": 2.4231769123267384,
+        "p": 0.050188703273063004,
+        "pooled_sd": 0.22993073697291616,
+        "t": 10.53872546240813
+      },
+      {
+        "a": "agy-cli:gemini-4-carbon-medium",
+        "b": "claude-cli:claude-opus-5-5@high",
+        "df": 2.001767872563174,
+        "gap": 24.238791039726536,
+        "p": 0.0082051132480528,
+        "pooled_sd": 2.7097787428847004,
+        "t": 10.954454771823224
+      },
+      {
         "a": "agy-cli:gemini-4-neon-medium",
         "b": "claude-cli:claude-fable-5-2@high",
-        "df": 1.445894370228326,
-        "gap": 2.7481378653259583,
-        "p": 0.06388087672264643,
-        "pooled_sd": 0.5159494768538425,
-        "t": 5.32637009748233
+        "df": 2.9181150898891497,
+        "gap": 2.769171390970442,
+        "p": 0.0046720978562215165,
+        "pooled_sd": 0.39889587634340634,
+        "t": 7.896456446222262
       },
       {
         "a": "agy-cli:gemini-4-neon-medium",
         "b": "claude-cli:claude-opus-5-5@high",
-        "df": 2.1715959964068454,
-        "gap": 24.563751992725756,
-        "p": 0.006224989610766155,
-        "pooled_sd": 2.7488609557870753,
-        "t": 10.867082870243264
+        "df": 2.059061929202471,
+        "gap": 24.58478551837024,
+        "p": 0.007318910244170879,
+        "pooled_sd": 2.729313212467315,
+        "t": 11.032112342528274
       },
       {
         "a": "claude-cli:claude-fable-5-2@high",
@@ -4830,13 +5394,22 @@
       }
     ],
     "setups": {
-      "agy-cli:gemini-4-neon-medium": {
+      "agy-cli:gemini-4-carbon-medium": {
         "runs": 2,
         "scores": [
-          89.46874424104088,
-          88.54030660154737
+          88.72607676501549,
+          88.6330521715743
         ],
-        "sd": 0.6565045507946916
+        "sd": 0.06577832083938408
+      },
+      "agy-cli:gemini-4-neon-medium": {
+        "runs": 3,
+        "scores": [
+          89.46874424104088,
+          88.54030660154737,
+          89.06762599822756
+        ],
+        "sd": 0.4656461534364699
       },
       "claude-cli:claude-fable-5-2@high": {
         "runs": 2,
@@ -4869,43 +5442,53 @@
   "tests": {
     "A": [
       {
-        "p": 0.12398760123987601,
-        "p_holm": 0.3949605039496051,
+        "p": 0.12638736126387362,
+        "p_holm": 0.6677332266773323,
         "test": "agy-cli:gemini-4-carbon-medium vs agy-cli:gemini-4-hydrogen-high, pooled"
       },
       {
-        "p": 0.7609239076092391,
+        "p": 0.46495350464953505,
+        "p_holm": 1.0,
+        "test": "agy-cli:gemini-4-carbon-medium vs agy-cli:gemini-4-neon-high, pooled"
+      },
+      {
+        "p": 0.6821317868213179,
         "p_holm": 1.0,
         "test": "agy-cli:gemini-4-carbon-medium vs agy-cli:gemini-4-neon-medium, pooled"
       },
       {
-        "p": 0.0221977802219778,
-        "p_holm": 0.1775822417758224,
+        "p": 0.0235976402359764,
+        "p_holm": 0.2595740425957404,
         "test": "agy-cli:gemini-4-carbon-medium vs claude-cli:claude-fable-5-2@high, pooled"
       },
       {
         "p": 0.00019998000199980003,
-        "p_holm": 0.005599440055994401,
+        "p_holm": 0.007199280071992801,
         "test": "agy-cli:gemini-4-carbon-medium vs claude-cli:claude-haiku-5-5@high, pooled"
       },
       {
         "p": 0.00019998000199980003,
-        "p_holm": 0.005599440055994401,
+        "p_holm": 0.007199280071992801,
         "test": "agy-cli:gemini-4-carbon-medium vs claude-cli:claude-opus-5-5@high, pooled"
       },
       {
         "p": 0.00019998000199980003,
-        "p_holm": 0.005599440055994401,
+        "p_holm": 0.007199280071992801,
         "test": "agy-cli:gemini-4-carbon-medium vs claude-cli:claude-opus-5-5@low, pooled"
       },
       {
         "p": 0.00019998000199980003,
-        "p_holm": 0.005599440055994401,
+        "p_holm": 0.007199280071992801,
         "test": "agy-cli:gemini-4-carbon-medium vs claude-cli:claude-sonnet-5-5@high, pooled"
       },
       {
-        "p": 0.07899210078992101,
-        "p_holm": 0.3949605039496051,
+        "p": 0.10158984101589841,
+        "p_holm": 0.6677332266773323,
+        "test": "agy-cli:gemini-4-hydrogen-high vs agy-cli:gemini-4-neon-high, pooled"
+      },
+      {
+        "p": 0.064993500649935,
+        "p_holm": 0.51994800519948,
         "test": "agy-cli:gemini-4-hydrogen-high vs agy-cli:gemini-4-neon-medium, pooled"
       },
       {
@@ -4915,120 +5498,150 @@
       },
       {
         "p": 0.00019998000199980003,
-        "p_holm": 0.005599440055994401,
+        "p_holm": 0.007199280071992801,
         "test": "agy-cli:gemini-4-hydrogen-high vs claude-cli:claude-haiku-5-5@high, pooled"
       },
       {
         "p": 0.0013998600139986002,
-        "p_holm": 0.012598740125987402,
+        "p_holm": 0.018198180181981802,
         "test": "agy-cli:gemini-4-hydrogen-high vs claude-cli:claude-opus-5-5@high, pooled"
       },
       {
         "p": 0.00019998000199980003,
-        "p_holm": 0.005599440055994401,
+        "p_holm": 0.007199280071992801,
         "test": "agy-cli:gemini-4-hydrogen-high vs claude-cli:claude-opus-5-5@low, pooled"
       },
       {
         "p": 0.00019998000199980003,
-        "p_holm": 0.005599440055994401,
+        "p_holm": 0.007199280071992801,
         "test": "agy-cli:gemini-4-hydrogen-high vs claude-cli:claude-sonnet-5-5@high, pooled"
       },
       {
-        "p": 0.0263973602639736,
-        "p_holm": 0.1847815218478152,
+        "p": 0.805919408059194,
+        "p_holm": 1.0,
+        "test": "agy-cli:gemini-4-neon-high vs agy-cli:gemini-4-neon-medium, pooled"
+      },
+      {
+        "p": 0.029197080291970802,
+        "p_holm": 0.291970802919708,
+        "test": "agy-cli:gemini-4-neon-high vs claude-cli:claude-fable-5-2@high, pooled"
+      },
+      {
+        "p": 0.00019998000199980003,
+        "p_holm": 0.007199280071992801,
+        "test": "agy-cli:gemini-4-neon-high vs claude-cli:claude-haiku-5-5@high, pooled"
+      },
+      {
+        "p": 0.00019998000199980003,
+        "p_holm": 0.007199280071992801,
+        "test": "agy-cli:gemini-4-neon-high vs claude-cli:claude-opus-5-5@high, pooled"
+      },
+      {
+        "p": 0.00019998000199980003,
+        "p_holm": 0.007199280071992801,
+        "test": "agy-cli:gemini-4-neon-high vs claude-cli:claude-opus-5-5@low, pooled"
+      },
+      {
+        "p": 0.00019998000199980003,
+        "p_holm": 0.007199280071992801,
+        "test": "agy-cli:gemini-4-neon-high vs claude-cli:claude-sonnet-5-5@high, pooled"
+      },
+      {
+        "p": 0.013598640135986401,
+        "p_holm": 0.16318368163183683,
         "test": "agy-cli:gemini-4-neon-medium vs claude-cli:claude-fable-5-2@high, pooled"
       },
       {
         "p": 0.00019998000199980003,
-        "p_holm": 0.005599440055994401,
+        "p_holm": 0.007199280071992801,
         "test": "agy-cli:gemini-4-neon-medium vs claude-cli:claude-haiku-5-5@high, pooled"
       },
       {
         "p": 0.00019998000199980003,
-        "p_holm": 0.005599440055994401,
+        "p_holm": 0.007199280071992801,
         "test": "agy-cli:gemini-4-neon-medium vs claude-cli:claude-opus-5-5@high, pooled"
       },
       {
         "p": 0.00019998000199980003,
-        "p_holm": 0.005599440055994401,
+        "p_holm": 0.007199280071992801,
         "test": "agy-cli:gemini-4-neon-medium vs claude-cli:claude-opus-5-5@low, pooled"
       },
       {
         "p": 0.00019998000199980003,
-        "p_holm": 0.005599440055994401,
+        "p_holm": 0.007199280071992801,
         "test": "agy-cli:gemini-4-neon-medium vs claude-cli:claude-sonnet-5-5@high, pooled"
       },
       {
         "p": 0.00019998000199980003,
-        "p_holm": 0.005599440055994401,
+        "p_holm": 0.007199280071992801,
         "test": "claude-cli:claude-fable-5-2@high vs claude-cli:claude-haiku-5-5@high, pooled"
       },
       {
         "p": 0.00019998000199980003,
-        "p_holm": 0.005599440055994401,
+        "p_holm": 0.007199280071992801,
         "test": "claude-cli:claude-fable-5-2@high vs claude-cli:claude-opus-5-5@high, pooled"
       },
       {
         "p": 0.00019998000199980003,
-        "p_holm": 0.005599440055994401,
+        "p_holm": 0.007199280071992801,
         "test": "claude-cli:claude-fable-5-2@high vs claude-cli:claude-opus-5-5@low, pooled"
       },
       {
         "p": 0.00019998000199980003,
-        "p_holm": 0.005599440055994401,
+        "p_holm": 0.007199280071992801,
         "test": "claude-cli:claude-fable-5-2@high vs claude-cli:claude-sonnet-5-5@high, pooled"
       },
       {
         "p": 0.043795620437956206,
-        "p_holm": 0.26277372262773724,
+        "p_holm": 0.39416058394160586,
         "test": "claude-cli:claude-haiku-5-5@high vs claude-cli:claude-opus-5-5@high, pooled"
       },
       {
         "p": 0.00019998000199980003,
-        "p_holm": 0.005599440055994401,
+        "p_holm": 0.007199280071992801,
         "test": "claude-cli:claude-haiku-5-5@high vs claude-cli:claude-opus-5-5@low, pooled"
       },
       {
         "p": 0.00019998000199980003,
-        "p_holm": 0.005599440055994401,
+        "p_holm": 0.007199280071992801,
         "test": "claude-cli:claude-haiku-5-5@high vs claude-cli:claude-sonnet-5-5@high, pooled"
       },
       {
         "p": 0.00019998000199980003,
-        "p_holm": 0.005599440055994401,
+        "p_holm": 0.007199280071992801,
         "test": "claude-cli:claude-opus-5-5@high vs claude-cli:claude-opus-5-5@low, pooled"
       },
       {
         "p": 0.00019998000199980003,
-        "p_holm": 0.005599440055994401,
+        "p_holm": 0.007199280071992801,
         "test": "claude-cli:claude-opus-5-5@high vs claude-cli:claude-sonnet-5-5@high, pooled"
       },
       {
         "p": 0.0953904609539046,
-        "p_holm": 0.3949605039496051,
+        "p_holm": 0.6677332266773323,
         "test": "claude-cli:claude-opus-5-5@low vs claude-cli:claude-sonnet-5-5@high, pooled"
       }
     ],
     "B": [
       {
         "p": 0.001996007984031936,
-        "p_holm": 0.04391217564870259,
+        "p_holm": 0.04790419161676646,
         "test": "agy-cli:gemini-4-carbon-medium: learning response > 0",
         "value": 0.9596319101300566
       },
       {
-        "p": 0.0010998900109989002,
-        "p_holm": 0.025297470252974706,
+        "p": 0.0011998800119988001,
+        "p_holm": 0.031196880311968805,
         "test": "agy-cli:gemini-4-carbon-medium > bayes-nolearn, mixed tier"
       },
       {
-        "p": 0.012198780121987801,
-        "p_holm": 0.1665833416658334,
+        "p": 0.011698830116988301,
+        "p_holm": 0.16378362163783622,
         "test": "agy-cli:gemini-4-carbon-medium > bayes, mixed tier"
       },
       {
         "p": 0.001996007984031936,
-        "p_holm": 0.04391217564870259,
+        "p_holm": 0.04790419161676646,
         "test": "agy-cli:gemini-4-hydrogen-high: learning response > 0",
         "value": 0.9440896669533192
       },
@@ -5044,29 +5657,45 @@
       },
       {
         "p": 0.001996007984031936,
-        "p_holm": 0.04391217564870259,
+        "p_holm": 0.04790419161676646,
+        "test": "agy-cli:gemini-4-neon-high: learning response > 0",
+        "value": 0.7836149751454892
+      },
+      {
+        "p": 0.0012998700129987,
+        "p_holm": 0.0324967503249675,
+        "test": "agy-cli:gemini-4-neon-high > bayes-nolearn, mixed tier"
+      },
+      {
+        "p": 0.0136986301369863,
+        "p_holm": 0.1780821917808219,
+        "test": "agy-cli:gemini-4-neon-high > bayes, mixed tier"
+      },
+      {
+        "p": 0.001996007984031936,
+        "p_holm": 0.04790419161676646,
         "test": "agy-cli:gemini-4-neon-medium: learning response > 0",
         "value": 0.9300036555121026
       },
       {
-        "p": 0.000999900009999,
-        "p_holm": 0.023997600239976002,
+        "p": 0.0007999200079992001,
+        "p_holm": 0.021597840215978402,
         "test": "agy-cli:gemini-4-neon-medium > bayes-nolearn, mixed tier"
       },
       {
-        "p": 0.011898810118988102,
-        "p_holm": 0.1665833416658334,
+        "p": 0.009299070092990702,
+        "p_holm": 0.13948605139486053,
         "test": "agy-cli:gemini-4-neon-medium > bayes, mixed tier"
       },
       {
         "p": 0.001996007984031936,
-        "p_holm": 0.04391217564870259,
+        "p_holm": 0.04790419161676646,
         "test": "claude-cli:claude-fable-5-2@high: learning response > 0",
         "value": 0.935143098172333
       },
       {
         "p": 0.0036996300369963003,
-        "p_holm": 0.05549445055494451,
+        "p_holm": 0.059194080591940805,
         "test": "claude-cli:claude-fable-5-2@high > bayes-nolearn, mixed tier"
       },
       {
@@ -5076,7 +5705,7 @@
       },
       {
         "p": 0.001996007984031936,
-        "p_holm": 0.04391217564870259,
+        "p_holm": 0.04790419161676646,
         "test": "claude-cli:claude-haiku-5-5@high: learning response > 0",
         "value": 0.4660653734201695
       },
@@ -5092,7 +5721,7 @@
       },
       {
         "p": 0.001996007984031936,
-        "p_holm": 0.04391217564870259,
+        "p_holm": 0.04790419161676646,
         "test": "claude-cli:claude-opus-5-5@high: learning response > 0",
         "value": 0.4377222272575923
       },
@@ -5108,7 +5737,7 @@
       },
       {
         "p": 0.001996007984031936,
-        "p_holm": 0.04391217564870259,
+        "p_holm": 0.04790419161676646,
         "test": "claude-cli:claude-opus-5-5@low: learning response > 0",
         "value": 0.0801831149314153
       },
@@ -5142,25 +5771,31 @@
     "C": [
       {
         "p": 0.0029985007496251873,
-        "p_holm": 0.020989505247376312,
+        "p_holm": 0.0239880059970015,
         "test": "agy-cli:gemini-4-neon-medium: open share > mixed share",
         "value": 7.529337876913814
       },
       {
+        "p": 0.063968015992004,
+        "p_holm": 0.383808095952024,
+        "test": "agy-cli:gemini-4-neon-high: open share > mixed share",
+        "value": 6.141560112905367
+      },
+      {
         "p": 0.03648175912043978,
-        "p_holm": 0.21889055472263869,
+        "p_holm": 0.25537231384307846,
         "test": "agy-cli:gemini-4-carbon-medium: open share > mixed share",
         "value": 5.829258354680277
       },
       {
         "p": 0.06846576711644178,
-        "p_holm": 0.34232883558220895,
+        "p_holm": 0.383808095952024,
         "test": "claude-cli:claude-fable-5-2@high: open share > mixed share",
         "value": 5.852229311961452
       },
       {
         "p": 0.0024987506246876563,
-        "p_holm": 0.01999000499750125,
+        "p_holm": 0.022488755622188907,
         "test": "agy-cli:gemini-4-hydrogen-high: open share > mixed share",
         "value": 14.541579281070867
       },
@@ -5172,7 +5807,7 @@
       },
       {
         "p": 9.999000099990002e-05,
-        "p_holm": 0.0008999100089991002,
+        "p_holm": 0.000999900009999,
         "test": "claude-cli:claude-opus-5-5@high > claude-cli:claude-opus-5-5@low, pooled"
       },
       {

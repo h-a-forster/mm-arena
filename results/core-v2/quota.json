@@ -13,12 +13,33 @@
     "wall_min": 217.7,
     "notes": "6 workers, --no-cache, resumed across pause (12->4% wk)"
   },
+  "agy-cli:gemini-4-neon-medium#r3": {
+    "weekly_pct": 8.0,
+    "five_hour_pct": 37.0,
+    "median_s": 69.1,
+    "wall_min": 176.3,
+    "notes": "8 workers, --no-cache, resumed across pauses (98->90% wk; 37% in-run 5h, 96->58% overall; agy 1.6.1/1.6.4)"
+  },
+  "agy-cli:gemini-4-neon-high": {
+    "weekly_pct": 24.0,
+    "five_hour_pct": "~91 (across 5h reset)",
+    "median_s": 156.8,
+    "wall_min": 336.6,
+    "notes": "10 workers, --no-cache (90->66% wk; agy 1.6.4)"
+  },
   "agy-cli:gemini-4-carbon-medium": {
     "weekly_pct": 36.0,
     "five_hour_pct": "~143 (across 5h resets)",
     "median_s": 92.2,
     "wall_min": 327.0,
     "notes": "6 workers, resumed across pauses (49->13% wk)"
+  },
+  "agy-cli:gemini-4-carbon-medium#r2": {
+    "weekly_pct": 34.0,
+    "five_hour_pct": "~139 (across 5h resets)",
+    "median_s": 97.3,
+    "wall_min": 277.7,
+    "notes": "6-8 workers, --no-cache, resumed across 5h resets (66->32% wk; agy 1.6.4)"
   },
   "agy-cli:gemini-4-hydrogen-high": {
     "weekly_pct": 3.0,
